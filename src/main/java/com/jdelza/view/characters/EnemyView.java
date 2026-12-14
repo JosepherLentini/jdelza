@@ -18,31 +18,17 @@ public abstract class EnemyView extends CharacterView{
     protected ImageView tileImageView;          //Enemy imageView
     boolean frame = false;                    //This is used to switch player movement image
 
-    protected String enemyViewID;    //Enemy id
-
-    //Enemy previous position
-    protected double prevX;
-    protected double prevY;
 
     //Enemy direction
     protected Directions enemyDirection;
 
-    //Dead
-    private boolean dead = false;
-
-
+    //Movement animation
     private AnimationTimer movementAnimation;
-
 
 
     public EnemyView(String enemyViewID) {
 
-        this.enemyViewID = enemyViewID;
-        //Instance fields
-        //this.enemyViewMapPosition = enemyViewMapPosition;
-        //this.enemyViewZonePosition = enemyViewZonePosition;
-
-
+        this.setId(enemyViewID);        //set id to enemyView node
 
         /*
         this.setStyle(
@@ -53,11 +39,16 @@ public abstract class EnemyView extends CharacterView{
 
          */
 
+        //Initialize enemy RANDOM direction
+        Random random = new Random();
+        int directionIndex = random.nextInt(4);
+        this.enemyDirection = Directions.values()[directionIndex];
+
         this.movementAnimation = new AnimationTimer() {
 
             long current = 0;
             final long period = 200_000_000;
-            int imageIndex = 1;
+
 
             @Override
             public void handle(long l) {
@@ -75,30 +66,12 @@ public abstract class EnemyView extends CharacterView{
         this.toFront();
     }
 
-    //Get methods
-    public String getEnemyViewID() {return enemyViewID;}
-    public Directions getEnemyDirection() {return enemyDirection;}
-
-    public double getPrevX() {
-        return prevX;
-    }
-
-    public double getPrevY() {
-        return prevY;
-    }
-    public boolean isDead() {return dead;}
 
     //Set methods
-    public EnemyView setEnemyViewID(String id) {enemyViewID = id;return this;}
     public void setEnemyDirection(Directions enemyDirection) {this.enemyDirection = enemyDirection;}
-    public void setDead(boolean dead) {this.dead = dead;}
 
-    public void setPreviousPosition(double currX, double currY){
-        this.prevX = currX;
-        this.prevY = currY;
-    }
 
-    public void enemyDeath(Overworld ow){
+    public void enemyDeath(Pane world){
         movementAnimation.stop();
         Timer timer = new Timer();
         TimerTask collisionTask = new TimerTask() {
@@ -116,7 +89,7 @@ public abstract class EnemyView extends CharacterView{
                     count++;
 
                     if (count>= 5) {
-                        ow.getChildren().remove(EnemyView.this);
+                        world.getChildren().remove(EnemyView.this);
                         timer.cancel();
                     }
                 });
@@ -133,11 +106,10 @@ public abstract class EnemyView extends CharacterView{
 
     @Override
     public String toString(){
-        return "enemy: "+ this.enemyViewID;
+        return "enemy: " + this.getId();
     }
 
     public abstract void changeSprite(Directions direction);
-
 
 
 

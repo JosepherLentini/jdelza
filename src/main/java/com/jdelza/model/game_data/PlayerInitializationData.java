@@ -29,8 +29,8 @@ public class PlayerInitializationData {
         this.worldMap = new WorldMap();
         this.excludedZones = generateExcludedZone();
 
-        generate(EnemyType.OCTOROK,GameColor.BLUE, 3, 4, 4, 7, 14);
-        generate(EnemyType.TEKTITE,GameColor.BLUE, 3, 0, 2, 3, 9);
+        generate(EnemyType.OCTOROK, 3, 4, 4, 7, 14);
+        generate(EnemyType.TEKTITE, 3, 0, 2, 3, 9);
 
     }
 
@@ -85,7 +85,7 @@ public class PlayerInitializationData {
 
 
 
-    public void generate(EnemyType enemyType, GameColor color, int quantity,  int startRow, int startColumn, int endRow, int endColumn){
+    public void generate(EnemyType enemyType, int quantity,  int startRow, int startColumn, int endRow, int endColumn){
 
 
         for (int y = startRow; y < endRow; y++){
@@ -110,9 +110,11 @@ public class PlayerInitializationData {
 
                             boolean isCollocable = worldMap.getZone(currentCoordinates).getTile(cellCoordinates).isWalkable();
                             Coordinates finalCellCoordinates = cellCoordinates;
+
+
                             boolean enemyInSamePosition = worldMap.getZone(currentCoordinates).getEnemies()
                                     .stream()
-                                    .map(Entity::getPosition)
+                                    .map(enemy -> enemy.getPosition().getCellCoordinates())
                                     .anyMatch(p-> p.equals(finalCellCoordinates));
 
                             while (!isCollocable && !enemyInSamePosition){
@@ -125,19 +127,25 @@ public class PlayerInitializationData {
 
                         }
 
+                        Position enemyPosition = new Position(
+                                currentCoordinates,
+                                cellCoordinates
+
+                        );
+
 
 
                         switch (enemyType){
+
+
                             case OCTOROK ->  worldMap.getZone(currentCoordinates)
                                     .addEnemy(
-                                            new Octorock(cellCoordinates, color, enemyType)
-                                                    .setEnemyMapCoordinates(currentCoordinates)
+                                            new Octorock(enemyPosition)
                                                     .setEnemyID()
                                     );
                             case TEKTITE ->  worldMap.getZone(currentCoordinates)
                                     .addEnemy(
-                                            new Tektite(cellCoordinates, color, enemyType)
-                                                    .setEnemyMapCoordinates(currentCoordinates)
+                                            new Tektite(enemyPosition)
                                                     .setEnemyID()
                                     );
 

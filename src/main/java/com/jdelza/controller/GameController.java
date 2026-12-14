@@ -5,6 +5,7 @@ import com.jdelza.model.characters.Enemy;
 import com.jdelza.utils.enums.Directions;
 import com.jdelza.utils.enums.StartEndStatus;
 import com.jdelza.utils.events.*;
+import com.jdelza.view.AudioManager;
 import com.jdelza.view.GameView;
 import javafx.animation.AnimationTimer;
 import javafx.scene.input.KeyCode;
@@ -23,12 +24,8 @@ public class GameController implements Observer {
 
     private boolean upPressed, downPressed, leftPressed, rightPressed, spacePressed;
 
-
     private long lastMove = 0;
     private final long MOVE_DELAY = 160_000_000; // 200 ms
-
-    private long lastAnimation = 0;
-    private final long ANIMATION_DELAY = 100_000_000;
 
     private long enemyAnimation = 0;
     private final long ENEMY_MOVE_DELAY = 300_000_000;
@@ -36,8 +33,6 @@ public class GameController implements Observer {
     private long weaponAnimation = 0;
     private final long WEAPOM_DELAY = 100_000_000;
 
-    private long playerInjureAnimation = 0;
-    private final long INJURE_DELAY = 200_000_000;
 
     private long playerAttackAnimation = 0;
     private final long PLAYER_ATTACK_DELAY = 100_000_000;
@@ -71,7 +66,6 @@ public class GameController implements Observer {
             }
         };
         //gameLoop.start();
-
     }
 
 
@@ -103,14 +97,12 @@ public class GameController implements Observer {
     }
 
 
-
     /**
      * Method that is called when a key is released
      * @param ke
      */
     public void handleKeyReleased(KeyEvent ke){
-        List<Enemy> enemies = gameModel.getCurrentMap().getZone(gameModel.getPlayer().getPlayerMapPosition()).getEnemies();
-
+        List<Enemy> enemies = gameModel.getCurrentMap().getZone(gameModel.getPlayer().getPosition().getZoneCoordinates()).getEnemies();
 
         switch (ke.getCode()) {
             case UP -> upPressed = false;
@@ -128,7 +120,6 @@ public class GameController implements Observer {
      */
     public void movePlayer(long now){
 
-
         if (upPressed && now - lastMove >= MOVE_DELAY) {
             gameModel.movePlayer(Directions.UP);
             lastMove = now;
@@ -144,8 +135,6 @@ public class GameController implements Observer {
             lastMove = now;
         }
 
-
-
     }
 
     public void playerAttack(){
@@ -157,20 +146,21 @@ public class GameController implements Observer {
 
     public void update(long now){
 
-
         if ( !gameModel.getCurrentMap().isZoneChanging() && !gameModel.getPlayer().isAttacking()){movePlayer(now); }
 
         playerAttack();
 
         if (now - enemyAnimation >= ENEMY_MOVE_DELAY) {
-            gameModel.enemyActions();
-
+            //gameModel.enemyActions();
+            gameModel.enemyMovement();
             enemyAnimation = now;
-
         }
 
         if (now - weaponAnimation >= WEAPOM_DELAY){
-            gameModel.moveEnemyWeapons();
+            //gameModel.moveEnemyWeapons();
+            //gameModel.movementWep();
+            //gameModel.moveWeapons();
+            gameModel.provaAttacco();
             weaponAnimation = now;
         }
 
@@ -181,7 +171,6 @@ public class GameController implements Observer {
                 gameModel.playerAttack();
                 playerAttackAnimation = now;
             }
-
         }
 
 
@@ -193,8 +182,6 @@ public class GameController implements Observer {
                 swordThrowingAnimation = now;
             }
         }
-
-
 
     }
 
@@ -215,7 +202,7 @@ public class GameController implements Observer {
         }
 
         if (arg instanceof PlayerAttack){
-            gameModel.getPlayer().playerEndAttack();
+            gameModel.getPlayer().endAttack();
 
         }
 
@@ -223,7 +210,7 @@ public class GameController implements Observer {
 
             if(st.getStatus() == StartEndStatus.END){
 
-                gameModel.getPlayer().endPlayerWeaponThrowing();
+                gameModel.getPlayer().resetAttack();
             }else{
 
                 gameModel.getPlayer().setWeaponThrowing(true);

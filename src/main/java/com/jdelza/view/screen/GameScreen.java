@@ -1,7 +1,6 @@
 package com.jdelza.view.screen;
 
 import com.jdelza.model.characters.Enemy;
-import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Position;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.*;
@@ -11,10 +10,10 @@ import com.jdelza.view.characters.PlayerView;
 import com.jdelza.view.characters.TektiteView;
 import com.jdelza.view.items_objects.ItemView;
 import com.jdelza.view.status.StatusBar;
+import com.jdelza.view.weapons.BoomerangView;
 import com.jdelza.view.weapons.RockView;
 import com.jdelza.view.weapons.WeaponView;
 import com.jdelza.view.overworld.Overworld;
-import javafx.animation.ParallelTransition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -23,7 +22,6 @@ import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 public class GameScreen extends VBox {
@@ -40,13 +38,8 @@ public class GameScreen extends VBox {
     //Player
     private final PlayerView player;  //player view
 
-
     //Overworld
     private final Pane overworldWrapper;
-
-    //Animation control
-    private boolean isZoneChanging;
-    private boolean isPlayerMoving;
 
 
 
@@ -65,10 +58,7 @@ public class GameScreen extends VBox {
 
         this.currentEnvironment = overworld;
 
-        this.isZoneChanging = false;
 
-
-        // IMPEDISCE AL VBOX DI ESPANDERSI OLTRE LE SUE DIMENSIONI DESIDERATE
         this.setMinSize(gameScreenWidth, gameScreenHeight);
         this.setPrefSize(gameScreenWidth, gameScreenHeight);
         this.setMaxSize(gameScreenWidth, gameScreenHeight);
@@ -82,7 +72,6 @@ public class GameScreen extends VBox {
 
 
         //OverwoldWrapper contains overwold
-
         overworldWrapper.setPrefSize(gameScreenWidth, Dimensions.MAP_HEIGHT.get());
         overworldWrapper.setMinSize(gameScreenWidth, Dimensions.MAP_HEIGHT.get());
         overworldWrapper.setMaxSize(gameScreenWidth, Dimensions.MAP_HEIGHT.get());
@@ -96,15 +85,6 @@ public class GameScreen extends VBox {
         //If you set minimum and maximum dimensions, the component will not adapt to its parent
         p.setMinSize(gameScreenWidth, 208);
         p.setMaxSize(gameScreenWidth, 208);
-
-
-        overworldWrapper.setStyle(
-
-                "-fx-border-color: blue; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 2px; "
-                +"-fx-background-color:red;"
-        );
 
 
         this.getChildren().addAll(this.statusBar, overworldWrapper);
@@ -129,42 +109,10 @@ public class GameScreen extends VBox {
     public Pane getCurrentEnvironment() {return currentEnvironment;}
     public StatusBar getStatusBar() {return statusBar;}
 
-    //Set methods
-    public void setZoneChanging(boolean zoneChanging) {
-        isZoneChanging = zoneChanging;
-    }
-    public void setPlayerMoving(Boolean playerMoving) {
-        isPlayerMoving = playerMoving;
-    }
-    public Set<EnemyView> getAllEnemies() {
-        return overworld.getChildren().stream().filter(n -> n instanceof EnemyView).map(n -> (EnemyView) n).collect(Collectors.toSet());
-    }
 
     public void setCurrentEnvironment(Pane currentEnvironment) {
         this.currentEnvironment = currentEnvironment;
     }
-
-    //Enemies
-    public void addAndPlaceEnemy(EnemyView e, Coordinates modelEnemyMapCoordinates, Coordinates modelEnemyZoneCoordinates) {
-
-        int x = modelEnemyMapCoordinates.getX() * Dimensions.ZONE_COLUMNS.get() + modelEnemyZoneCoordinates.getX();
-        int y = modelEnemyMapCoordinates.getY() * Dimensions.ZONE_ROWS.get() + modelEnemyZoneCoordinates.getY();
-
-        int newX = e.getTileWidth() * x;
-        int newY = e.getTileHeight() * y;
-
-
-        e.setTranslateX(newX);
-        e.setTranslateY(newY);
-
-        e.setPreviousPosition(newX, newY);
-
-
-        this.overworld.getChildren().add(e);
-
-    }
-
-    //Player
 
     /**
      * Player movement and zone changing
@@ -175,7 +123,6 @@ public class GameScreen extends VBox {
 
         Directions dir = playerMovement.getDirection();
 
-            setPlayerMoving(true);  //Player is moving
             getPlayer().setPlayerDirection(dir);
             //Create transition
             TranslateTransition transition = new TranslateTransition();
@@ -204,102 +151,133 @@ public class GameScreen extends VBox {
             //Start transition
             transition.play();
 
-            //When transition ends
-            transition.setOnFinished(e -> setPlayerMoving(false));
-
     }
 
+    public void moveEnemy(Enemy enemy) {
+        if (enemy == null) {
+            return;
+        }
 
+
+        /*
+        EnemyView enemyView = overworldWrapper.getChildren().stream()
+                .filter(node -> node instanceof EnemyView)
+                .map(node -> (EnemyView) node)
+                .filter(ew -> ew.getEnemyViewID().equals(enemy.getEnemyID()))
+                .findFirst()
+                .orElse(null);
+
+         */
+
+        EnemyView enemyView = getEnemyViewById(enemy.getEnemyID());
+
+        if (enemyView != null) {
+
+            if (!(enemyView instanceof TektiteView)) {
+                enemyView.setEnemyDirection(enemy.getEnemyDirection());
+            }
+
+            int x = enemyView.getTileWidth() * enemy.getPosition().getCellCoordinates().getX();
+            int y = enemyView.getTileHeight() * enemy.getPosition().getCellCoordinates().getY();
+
+            double durationMs = (enemyView instanceof TektiteView) ? 300.0 : 250.0;
+            TranslateTransition transition = new TranslateTransition(Duration.millis(durationMs), enemyView);
+            transition.setToX(x);
+            transition.setToY(y);
+            transition.play();
+        }
+    }
+
+    /*
     public void moveEnemies(List<Enemy> enemies){
 
-      List<String> ids = enemies.stream().map(e-> e.getEnemyID()).collect(Collectors.toCollection(ArrayList::new));
+        List<String> ids = enemies.stream().map(e-> e.getEnemyID()).collect(Collectors.toCollection(ArrayList::new));
 
-      overworld.getChildren().stream().forEach(node-> {
-          if (node instanceof EnemyView){
-              EnemyView ew = (EnemyView) node;
+        overworldWrapper.getChildren().forEach(
+                node ->{
+                    if (node instanceof EnemyView ew && ids.contains(ew.getEnemyViewID())) {
 
-
-              if (ids.contains(ew.getEnemyViewID())){
-
-
-                  //System.out.println(ew);
-                  Enemy enemy = enemies.stream().reduce((e,f)-> e.getEnemyID().equals(ew.getEnemyViewID())  ? e : f).get();
-
-                  if (!(ew.getClass() == TektiteView.class))ew.setEnemyDirection(enemy.getEnemyDirection());
-
-                  int x = enemy.getEnemyMapCoordinates().getX()*Dimensions.ZONE_COLUMNS.get()+enemy.getPosition().getX();
-                  int y = enemy.getEnemyMapCoordinates().getY()*Dimensions.ZONE_ROWS.get()+enemy.getPosition().getY();
-
-                  x = ew.getTileWidth()*x;
-                  y = ew.getTileHeight()*y;
-
-                  double newX = x-ew.getTranslateX();
-                  double newY = y-ew.getTranslateY();
-
-                  if (ew.getClass() == TektiteView.class){
-                      TektiteView tk = (TektiteView)ew;
-
-                      //Transition creation
-                      TranslateTransition transition = new TranslateTransition();
-
-                      transition.setDuration(Duration.millis(300.0));
-                      transition.setByX(newX);
-                      transition.setByY(newY);
-                      transition.setNode(tk);
-
-                      //Start transition
-                      transition.play();
+                        Enemy currentEnemy = enemies.stream().filter(enemy -> enemy.getEnemyID().equals(ew.getEnemyViewID())).findFirst().get();
 
 
-                  }
-                  else{
-                      TranslateTransition transition = new TranslateTransition();
-                      transition.setNode(ew);
+                        if (!(ew.getClass() == TektiteView.class)) ew.setEnemyDirection(currentEnemy .getEnemyDirection());
 
-                      transition.setByX(newX);
-                      transition.setByY(newY);
+                        int x = currentEnemy .getPosition().getCellCoordinates().getX();
+                        int y = currentEnemy .getPosition().getCellCoordinates().getY();
 
-                      //Setting transition duration
-                      transition.setDuration(Duration.millis(250));
+                        x = ew.getTileWidth() * x;
+                        y = ew.getTileHeight() * y;
 
-                      //Start transition
-                      transition.play();
-                  }
+                        double newX = x - ew.getTranslateX();
+                        double newY = y - ew.getTranslateY();
+
+                        if (ew.getClass() == TektiteView.class) {
+                            TektiteView tk = (TektiteView) ew;
+
+                            //Transition creation
+                            TranslateTransition transition = new TranslateTransition();
+
+                            transition.setDuration(Duration.millis(300.0));
+                            transition.setToX(x);
+                            transition.setToY(y);
+                            transition.setNode(tk);
+
+                            //Start transition
+                            transition.play();
 
 
-              }
+                        } else {
+                            TranslateTransition transition = new TranslateTransition();
+                            transition.setNode(ew);
 
-          }
-      });
+                            transition.setToX(x);
+                            transition.setToY(y);
 
+                            //Setting transition duration
+                            transition.setDuration(Duration.millis(250));
 
+                            //Start transition
+                            transition.play();
+                        }
 
-  }
+                    }
+                }
+        );
+    }
 
+     */
 
-    public void addWeapon(Weapon weapon){
+    public void addWeapon(Weapon weapon, String enemyWeaponId){
+
+      getEnemyViewById(enemyWeaponId).setEnemyDirection(weapon.getWeaponDirection());
 
       WeaponView weaponView = null;
 
       switch (weapon.getWeaponType()){
           case ROCK -> weaponView  = new RockView(weapon.getWeaponID());
+          case BOOMERANG -> weaponView = new BoomerangView(weapon.getWeaponID());
       }
 
-      int x = weapon.getWeaponMapPosition().getX()*Dimensions.ZONE_COLUMNS.get()+weapon.getPosition().getX();
-      int y = weapon.getWeaponMapPosition().getY()*Dimensions.ZONE_ROWS.get()+weapon.getPosition().getY();
+      //int x = weapon.getWeaponMapPosition().getX()*Dimensions.ZONE_COLUMNS.get()+weapon.getPosition().getX();
+      //int y = weapon.getWeaponMapPosition().getY()*Dimensions.ZONE_ROWS.get()+weapon.getPosition().getY();
+
+        int x = weapon.getPosition().getCellCoordinates().getX();
+        int y = weapon.getPosition().getCellCoordinates().getY();
 
       weaponView.setTranslateX(Dimensions.TILE_WIDTH.get()*x);
       weaponView.setTranslateY(Dimensions.TILE_HEIGT.get()*y);
 
       weaponView.setWeaponDirection(weapon.getWeaponDirection());
-      this.overworld.getChildren().add(weaponView);
+      //this.overworld.getChildren().add(weaponView);
+        overworldWrapper.getChildren().add(weaponView);
   }
 
+    /*
     public void moveWeapons(List<Weapon> weapons) {
 
 
       if (!weapons.isEmpty()) {
-          overworld.getChildren().forEach(node -> {
+          overworldWrapper.getChildren().forEach(node -> {
               if (node instanceof WeaponView wv) {
 
                   // Find the weapon with the same ID directly in the list
@@ -311,6 +289,7 @@ public class GameScreen extends VBox {
                               // Create transition
                               TranslateTransition transition = new TranslateTransition(Duration.millis(100), wv);
 
+                              System.out.println(wv.getWeaponDirection());
                               //Apply the changes
                               switch (wv.getWeaponDirection()) {
                                   case UP -> transition.setByY(-Dimensions.TILE_HEIGT.get());
@@ -329,10 +308,42 @@ public class GameScreen extends VBox {
 
   }
 
-  /**
+     */
+
+    public void moveEnemyWeapon(Weapon weapon){
+        if (weapon == null) {
+            return;
+        }
+
+        WeaponView weaponView = overworldWrapper.getChildren().stream()
+                .filter(node -> node instanceof WeaponView)
+                .map(node -> (WeaponView) node)
+                .filter(wv -> wv.getWeaponID().equals(weapon.getWeaponID()))
+                .findFirst()
+                .orElse(null);
+
+
+
+        if (weaponView != null) {
+
+            //System.out.println("direzione che arriva alla view " + weaponView.getWeaponDirection());
+
+
+            TranslateTransition transition = new TranslateTransition(Duration.millis(100), weaponView);
+            switch (weapon.getWeaponDirection()) {
+                case UP -> transition.setByY(-Dimensions.TILE_HEIGT.get());
+                case DOWN -> transition.setByY(Dimensions.TILE_HEIGT.get());
+                case LEFT -> transition.setByX(-Dimensions.TILE_WIDTH.get());
+                case RIGHT -> transition.setByX(Dimensions.TILE_WIDTH.get());
+            }
+            transition.play();
+        }
+    }
+
+  /*
    * This function allows you to remove the required weapons
    * @param weapons      weapons from model
-   */
+
     public void removeEnemyWeapon(List<Weapon> weapons){
 
         //list of IDs from the model’s weapons to be removed
@@ -342,7 +353,7 @@ public class GameScreen extends VBox {
         List<WeaponView> removeWeaponViews = new ArrayList<>();
 
         //Find the weapons to be removed by their ID
-        overworld.getChildren().forEach(node-> {
+        overworldWrapper.getChildren().forEach(node-> {
             //cast node into a weapon
             if (node instanceof WeaponView) {
                 WeaponView w = (WeaponView)node;
@@ -354,7 +365,39 @@ public class GameScreen extends VBox {
         });
 
         // if list of enemies to be removed in not empty, remove the weapons contained
-        if (!removeWeaponViews.isEmpty()){overworld.getChildren().removeAll(removeWeaponViews);}
+        if (!removeWeaponViews.isEmpty()){overworldWrapper.getChildren().removeAll(removeWeaponViews);}
+    }
+     */
+
+    /**
+     * This function allows you to remove the required weapons
+     * @param weapon     weapon from model
+     */
+    public void removeEnemyWeapon(Weapon weapon){
+        WeaponView weaponToRemove = overworldWrapper.getChildren().stream()
+                .filter(node -> node instanceof WeaponView)
+                .map(node -> (WeaponView)node)
+                .filter(weaponView -> weaponView.getWeaponID().equals(weapon.getWeaponID())).findFirst().orElse(null);
+
+        if(weaponToRemove != null) overworldWrapper.getChildren().remove(weaponToRemove);
+
+
+    }
+
+    public void removeEnemyWeapon(){
+
+        List<WeaponView> removeWeaponViews = new ArrayList<>();
+        overworldWrapper.getChildren().forEach(node-> {
+            //cast node into a weapon
+            if (node instanceof WeaponView) {
+                WeaponView w = (WeaponView)node;
+                //Add to the list of enemies to be removed
+
+                    removeWeaponViews.add(w);
+
+            }
+        });
+        if (!removeWeaponViews.isEmpty()){overworldWrapper.getChildren().removeAll(removeWeaponViews);}
     }
 
     /**
@@ -363,8 +406,12 @@ public class GameScreen extends VBox {
      */
     public void removeEnemies(Enemy deathEnemy){
 
+
         //Find the corresponding enemy by ID
-        EnemyView deadEnemyView = overworld.getChildren().stream()
+        EnemyView deadEnemyView = getEnemyViewById(deathEnemy.getEnemyID());
+
+        /*
+        EnemyView deadEnemyView = overworldWrapper.getChildren().stream()
 
                 .filter(n -> n instanceof EnemyView)               //filter by enemy in the view
                 .map(n -> (EnemyView) n)                            //Cast it into an EnemyView
@@ -372,19 +419,30 @@ public class GameScreen extends VBox {
                 .findFirst()
                 .orElse(null);
 
+         */
+
+
+
         //if enemy from model and EnemyView aren't null
         if(deathEnemy != null && deadEnemyView != null){
             //Set enemy status to dead
-            deadEnemyView.setDead(true);
+
             //Call enemy death animation
-            deadEnemyView.enemyDeath((Overworld) overworld);
+            deadEnemyView.enemyDeath(overworldWrapper);
 
         }
 
 
     }
 
+    public void removeEnemies(){
 
+        List<EnemyView> enemies = new ArrayList<>();
+        overworldWrapper.getChildren().forEach(node -> {
+            if (node instanceof EnemyView)enemies.add((EnemyView) node);
+        });
+        overworldWrapper.getChildren().removeAll(enemies);
+    }
 
     public void enterOverworld(Position position, Directions direction){
 
@@ -455,7 +513,6 @@ public class GameScreen extends VBox {
         itemView.toFront();
     }
 
-
     public void deleteItem(Position position){
 
             List<ItemView> items = new ArrayList<>();
@@ -475,6 +532,21 @@ public class GameScreen extends VBox {
             }
 
             overworldWrapper.getChildren().removeAll(items);
+    }
+
+    /**
+     * This method is used to get enemy view using the id
+     * @param id
+     * @return
+     */
+    private EnemyView getEnemyViewById(String id){
+        return overworldWrapper.getChildren().stream()
+                .filter(n -> n instanceof EnemyView)               //filter by enemy in the view
+                .map(n -> (EnemyView) n)                            //Cast it into an EnemyView
+                .filter(ne -> ne.getId().equals(id))  //filter by id
+                .findFirst()
+                .orElse(null);
+
     }
 
 

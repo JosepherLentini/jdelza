@@ -10,37 +10,79 @@
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/controller/GameController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/GameModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/GameModel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Enemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/GameCharacter.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Moblin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Gorya.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Octorock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Octorock.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Tektite.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Tektite.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/entities/Coordinates.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/entities/Coordinates.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/entities/Entity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/entities/Entity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Bomb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Life.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/entities/Position.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/entities/Position.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/game_data/PlayerInitializationData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/game_data/PlayerInitializationData.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Rupie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Rupie.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Weapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Weapon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/DungeonMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/DungeonMap.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/GameMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/GameMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/ShopMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/ShopMap.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Tile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Tile.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/WorldMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/WorldMap.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Zone.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Zone.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Dimensions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Dimensions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Action.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Action.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Directions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Directions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/EnemyType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/EnemyType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/WeaponType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/WeaponType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/Attack.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/Attack.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/ChangeZone.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/ChangeZone.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyDeath.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyDeath.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyMovement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyMovement.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterDungeon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterDungeon.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterEnvironment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterEnvironment.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterOverworld.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterOverworld.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterTheShop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterTheShop.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerCollision.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerTakeDamage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerTakeItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerTakeItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Damageable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Damageable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Storable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Storable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/RemoveWeapons.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/RemoveWeapons.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/GameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/GameView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/MainView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/MainView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/UserView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/UserView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_DOWN_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_DOWN_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_DOWN_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_DOWN_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_LEFT_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_LEFT_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_LEFT_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_LEFT_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_RIGHT_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_RIGHT_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_RIGHT_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_RIGHT_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_UP_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_UP_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_UP_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_UP_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_RED_DOWN_0.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_RED_DOWN_1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_RED_LEFT_0.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/enemies/oktorock/OKTOROCK_RED_LEFT_1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/SWORD.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/SWORD.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_DOWN_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_DOWN_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_DOWN_2.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_DOWN_2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_DOWN_3.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_DOWN_3.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_LEFT_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_LEFT_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_LEFT_2.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_LEFT_2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_LEFT_3.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_LEFT_3.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_RIGHT_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_RIGHT_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_RIGHT_2.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_RIGHT_2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_RIGHT_3.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_RIGHT_3.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_DOWN_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_DOWN_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_DOWN_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_DOWN_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_LEFT_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_LEFT_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_LEFT_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_LEFT_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_RIGHT_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_RIGHT_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_RIGHT_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_RIGHT_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_UP_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_UP_0.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_THROWING_UP_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_UP_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_UP_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_UP_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_UP_2.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_UP_2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/items_objects/attack_sword/SWORD_UP_3.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_UP_3.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/EnemyView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/EnemyView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/OctorockView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/OctorockView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/PlayerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/PlayerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/TektiteView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/TektiteView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/items_objects/FIreView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/items_objects/FIreView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/items_objects/ItemView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/items_objects/ItemView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/overworld/Overworld.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/overworld/Overworld.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/DungeonScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/DungeonScreen.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/GameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/ShopScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/ShopScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/status/StatusWeaponBar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/status/StatusWeaponBar.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/user/SelectionBar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/user/SelectionBar.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,7 +112,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Application.Main.executor": "Run",
+    "Application.Main.executor": "Debug",
     "Application.TestFX.executor": "Coverage",
     "Application.jdelza.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -79,25 +121,26 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/game-status-bar",
+    "git-widget-placeholder": "feature/new__enemies",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Giuseppe Lentini/Documents/Progetti universitari Java/jdelza/src/main/java/com/jdelza/view/assets/status_bar_assets",
+    "last_opened_file_path": "C:/Users/Giuseppe Lentini/Documents/Progetti universitari Java/jdelza/src/main/java/com/jdelza/view/assets/soundtrack",
     "nodejs_package_manager_path": "npm",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "editor.preferences.tabs"
+    "settings.editor.selected.configurable": "preferences.intentionPowerPack"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\status_bar_assets" />
-      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\items_objects" />
-      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\items_objects\hearth" />
-      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\user_section" />
-      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\player" />
+      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\soundtrack" />
+      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\weapons" />
+      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\enemies\gorya" />
+      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\enemies\tektite" />
+      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\enemies\oktorock" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\weapons\sword" />
       <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\status_bar_assets" />
       <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\user_section" />
     </key>

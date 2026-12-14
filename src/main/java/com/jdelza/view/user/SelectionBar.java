@@ -20,7 +20,7 @@ public class SelectionBar extends StackPane {
         this.setMinSize(80, 600);
 
         //Initialize class imageView
-        this.selectImage = new ImageView(new Image("com/jdelza/view/assets/items_objects/SWORD.png"));
+        this.selectImage = new ImageView(new Image("com/jdelza/view/assets/weapons/sword/SWORD.png"));
         selectImage.setFitHeight(60);
         selectImage.setFitWidth(60);
 

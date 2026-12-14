@@ -22,9 +22,33 @@ public class Position {
     public Coordinates getZoneCoordinates() {
         return zoneCoordinates;
     }
-
     public Coordinates getCellCoordinates() {
         return cellCoordinates;
+    }
+
+    public void setZoneCoordinates(Coordinates zoneCoordinates) {this.zoneCoordinates = zoneCoordinates;}
+    public void setCellCoordinates(Coordinates cellCoordinates) {this.cellCoordinates = cellCoordinates;}
+
+    /**
+     * This function is used for return new instance of another object position
+     * @param position old position
+     * @return cloned position
+     */
+    public static Position clonePosition(Position position){
+
+        Coordinates clonedZoneCoordinates = new Coordinates(
+               position.getZoneCoordinates().getX(),
+               position.getZoneCoordinates().getY()
+        );
+        Coordinates clonedCellCoordinates = new Coordinates(
+               position.getCellCoordinates().getX(),
+               position.getCellCoordinates().getX()
+        );
+
+        return new Position(
+                clonedZoneCoordinates,
+                clonedCellCoordinates
+        );
     }
 
     @Override

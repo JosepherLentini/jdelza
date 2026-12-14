@@ -6,14 +6,26 @@ import java.util.List;
 
 public class Attack {
 
-    private final List<Weapon> weapons;
+    private List<Weapon> weapons;
+    private Weapon weapon;
 
     public Attack(List<Weapon> weapons) {
         this.weapons = weapons;
+    }
+
+    public Attack(Weapon weapon) {
+        this.weapon = weapon;
+
     }
 
     //Get methods
     public List<Weapon> getWeapons() {
         return weapons;
     }
+
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
+
 }

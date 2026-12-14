@@ -1,6 +1,7 @@
 package com.jdelza.model.world;
 
 import com.jdelza.model.characters.Enemy;
+import com.jdelza.model.enemies.Gorya;
 import com.jdelza.model.enemies.Octorock;
 import com.jdelza.model.enemies.Tektite;
 import com.jdelza.model.entities.Coordinates;
@@ -45,43 +46,38 @@ public class WorldMap extends GameMap implements Environment {
 
         setLogicMap();
 
-        this.getZone(new Coordinates(6, 6)).addEnemy(
-                new Octorock(new Coordinates(6, 6), GameColor.BLUE, EnemyType.OCTOROK)
-                        .setEnemyMapCoordinates(new Coordinates(6, 6)).setEnemyID("0")
-        );
+
 
         this.getZone(new Coordinates(6, 6)).addEnemy(
-                new Octorock(new Coordinates(10, 6), GameColor.BLUE, EnemyType.OCTOROK)
-                        .setEnemyMapCoordinates(new Coordinates(6, 6)).setEnemyID("1")
-        );
+                new Octorock(new Position(new Coordinates(6, 6), new Coordinates(10, 6))).setEnemyID("1"));
 
-        this.getZone(new Coordinates(6, 6)).addEnemy(
-                new Octorock(new Coordinates(8, 8), GameColor.BLUE, EnemyType.OCTOROK)
-                        .setEnemyMapCoordinates(new Coordinates(6, 6)).setEnemyID("8")
-        );
+
 
 
         /*
-        this.getZone(new Coordinates(6, 7)).addEnemy(
-                new Octorock(new Coordinates(3, 4), GameColor.BLUE, EnemyType.OCTOROK)
-                        .setEnemyMapCoordinates(new Coordinates(6, 7)).setEnemyID("2")
+
+                this.getZone(new Coordinates(6, 6)).addEnemy(
+                new Octorock(
+                        new Position(new Coordinates(6, 6), new Coordinates(8, 8))
+                ).setEnemyID("8")
         );
 
-         */
+           this.getZone(new Coordinates(6, 6)).addEnemy(
+                new Octorock(
+                        new Position(new Coordinates(6, 6), new Coordinates(6, 6))
+                ).setEnemyID("0")
+        );
+ */
 
         this.getZone(new Coordinates(6, 7)).addEnemy(
-                new Tektite(new Coordinates(3, 2), GameColor.BLUE, EnemyType.TEKTITE)
-                        .setEnemyMapCoordinates(new Coordinates(6, 7)).setEnemyID("3")
+                new Octorock(new Position(new Coordinates(6, 7), new Coordinates(3, 4))).setEnemyID()
+
         );
 
-        this.getZone(new Coordinates(6, 7)).addEnemy(
-                new Tektite(new Coordinates(7, 4), GameColor.BLUE, EnemyType.TEKTITE)
-                        .setEnemyMapCoordinates(new Coordinates(6, 7)).setEnemyID("4")
-        );
 
-        this.getZone(new Coordinates(6, 7)).addEnemy(
-                new Tektite(new Coordinates(3, 5), GameColor.BLUE, EnemyType.TEKTITE)
-                        .setEnemyMapCoordinates(new Coordinates(6, 7)).setEnemyID("5")
+
+        this.getZone(new Coordinates(8, 7)).addEnemy(
+                new Gorya(new Position(new Coordinates(8,7), new Coordinates(7,7))).setEnemyID()
         );
 
         //createEnemiesFromFile().stream().forEach(e-> this.getZone(e.getEnemyMapCoordinates()).addEnemy(e));
@@ -131,6 +127,21 @@ public class WorldMap extends GameMap implements Environment {
         );
 
 
+
+        addEnvironment(
+                new DungeonMap(
+                        new Position(new Coordinates(12,3), new Coordinates(7, 4)),
+                        Level.SECOND,
+                        new Position(new Coordinates(1,2), new Coordinates(7, 9)),
+                        new ArrayList<>(List.of(
+                                new Position(new Coordinates(1, 2), new Coordinates(7, 9)),
+                                new Position(new Coordinates(1, 2), new Coordinates(8, 9))
+                        ))
+                )
+
+        );
+
+
     }
 
 
@@ -163,83 +174,6 @@ public class WorldMap extends GameMap implements Environment {
         map[y][x] = zone;
     }
 
-    public List<Enemy> createEnemiesFromFile() throws IOException {
-        final String percorso =  "C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/Nuovo Documento di testo.txt";
-        ArrayList<List<Enemy>> enemies = new ArrayList<>();
-
-        try(BufferedReader br = Files.newBufferedReader(Paths.get(percorso))) {
-
-            String line = br.readLine();
-
-            while (line != null) {
-
-                //enemies.add(createEnemyListFromTxtFile(line.split("_")));
-
-                line = br.readLine();
-
-            }
-        }
-
-        return enemies.stream().flatMap(Collection::stream).collect(Collectors.toCollection(ArrayList::new));
-    }
-
-    public Coordinates randomEnemyZonePosition(Coordinates mapCoordinates){
-        int x,y;
-        Random random = new Random();
-
-        x = random.nextInt(14);
-        y = random.nextInt(9);
-
-        //if (!this.getZone(mapCoordinates).getZone()[y][x].isWalkable()){System.out.println("walkable"+"("+x+","+y+")");}
-
-        while (!this.getZone(mapCoordinates).getZone()[y][x].isWalkable()){
-            x = random.nextInt(14)+1;
-            y = random.nextInt(9)+1;
-        }
-
-        return new Coordinates(x,y);
-
-    }
-
-    public List<Enemy> createEnemyListFromTxtFile(String[] enemyTxTData){
-        List<Enemy> zoneEnemies = new ArrayList<>();
-
-        int numberOfEnemies = Integer.parseInt(enemyTxTData[1]);
-        String[] coordFromData = enemyTxTData[0].split(",");
-        Coordinates mapCoordinates = new Coordinates(Integer.parseInt(coordFromData[0]),Integer.parseInt(coordFromData[1]));
-        EnemyType enemyType = Arrays.stream(EnemyType.values()).filter(v->v.getName().equals(enemyTxTData[2])).findFirst().get();
-
-        //System.out.println(Arrays.toString(enemyTxTData));
-        //System.out.println(Arrays.toString(coordFromData));
-        //System.out.println(mapCoordinates);
-        //System.out.println(randomEnemyZonePosition(mapCoordinates));
-
-        String enemyIdBase = (mapCoordinates.getX() < 10 ? "0" : "") + Integer.toString(mapCoordinates.getX()) + (mapCoordinates.getY() < 10 ? "0" : "" ) + Integer.toString(mapCoordinates.getY());
-
-        for (int i = 0; i< numberOfEnemies; i++){
-            //System.out.println(enemyIdBase+Integer.toString(i));
-            Coordinates newZoneEnemyCoordinates = randomEnemyZonePosition(mapCoordinates);
-            GameColor enemyColor = enemyTxTData.equals("BLUE") ? GameColor.BLUE : GameColor.RED;
-
-            /*
-            Coordinates finalNewZoneEnemyCoordinates = newZoneEnemyCoordinates;
-
-            boolean enemySamePosition = zoneEnemies.stream().anyMatch(enemy -> enemy.getPosition().equals(finalNewZoneEnemyCoordinates));
-
-            while (!enemySamePosition){
-                newZoneEnemyCoordinates = randomEnemyZonePosition(mapCoordinates);
-
-            }
-
-             */
-
-            //zoneEnemies.add(new Enemy(newZoneEnemyCoordinates,enemyColor,enemyType).setEnemyMapCoordinates(mapCoordinates).setEnemyID(enemyIdBase+Integer.toString(i)));
-
-        }
-
-        return zoneEnemies;
-
-    }
 
 
 

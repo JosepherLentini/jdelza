@@ -1,6 +1,7 @@
 package com.jdelza.model.characters;
 
 import com.jdelza.model.entities.Entity;
+import com.jdelza.model.entities.Position;
 import com.jdelza.model.items.Item;
 import com.jdelza.model.items.Rupie;
 import com.jdelza.model.items.Sword;
@@ -18,7 +19,7 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * This class define the player of the game
  */
-public class Player extends GameCharacter implements Movable, Damageable {
+public class Player extends Entity implements Movable, Damageable {
 
 
     //Instance
@@ -60,13 +61,14 @@ public class Player extends GameCharacter implements Movable, Damageable {
     /**
      * Contructor
      *
-     * @param playerZonePosition player zone position expressed by Coordinates
+     * @param playerPosition player zone position expressed by Coordinates
      */
-    private Player(Coordinates playerZonePosition, Coordinates playerMapPosition) {
-        super(playerZonePosition);
+    private Player(Position playerPosition) {
+        super(playerPosition);
 
         //Position initialization
         this.playerMapPosition = playerMapPosition;
+
 
         //Direction initialization
         this.playerDirection = Directions.DOWN;
@@ -96,9 +98,11 @@ public class Player extends GameCharacter implements Movable, Damageable {
         if (playerInstance == null){
 
             playerInstance= new Player(
-                    new Coordinates(7,7),
-                    //new Coordinates(7,3));
-                    new Coordinates(7,7));
+                        new Position(
+                            new Coordinates(7,7),
+                            //new Coordinates(7,3));
+                            new Coordinates(7,7))
+           );
 
         }
         return playerInstance;
@@ -106,7 +110,7 @@ public class Player extends GameCharacter implements Movable, Damageable {
 
     //Get methods
     public int getNumberOfRupies() {return numberOfRupies;}
-    public Coordinates getPlayerMapPosition() {return playerMapPosition;}
+    //public Coordinates getPlayerMapPosition() {return playerMapPosition;}
     public Directions getPlayerDirection() {return playerDirection;}
     public boolean isHasPlayerInjuring() {return hasPlayerInjuring;}
     public boolean isAttacking() {return attacking;}
@@ -124,6 +128,7 @@ public class Player extends GameCharacter implements Movable, Damageable {
     public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
     public void setMoving(boolean moving) { isMoving = moving; }
     public void setHasPlayerInjuring(boolean hasPlayerInjuring) {this.hasPlayerInjuring = hasPlayerInjuring;}
+
     public void setAttacking(boolean attacking) {this.attacking = attacking;}
     public void setPlayerWeapon(Weapon playerWeapon) {this.playerWeapon = playerWeapon;}
     public void setWeaponThrowing(boolean weaponThrowing) {this.weaponThrowing = weaponThrowing;}
@@ -141,117 +146,43 @@ public class Player extends GameCharacter implements Movable, Damageable {
 
         switch (direction){
             case UP: {
-                super.setPosition(new Coordinates(super.getPosition().getX(), Dimensions.ZONE_ROWS.get()-1  - dungeonAddPosition ));
-                playerMapPosition.setY(playerMapPosition.getY()-1);
+
+                getPosition().setCellCoordinates(new Coordinates(getPosition().getCellCoordinates().getX(), Dimensions.ZONE_ROWS.get()-1  - dungeonAddPosition ));
+                getPosition().getZoneCoordinates().setY(getPosition().getZoneCoordinates().getY()-1);
 
             }; break;
             case DOWN:{
-                super.setPosition(new Coordinates(super.getPosition().getX(), dungeonAddPosition));
-                playerMapPosition.setY(playerMapPosition.getY()+1);
+
+
+                getPosition().setCellCoordinates(
+                        new Coordinates(getPosition().getCellCoordinates().getX(), dungeonAddPosition)
+                );
+                getPosition().getZoneCoordinates().setY(getPosition().getZoneCoordinates().getY()+1);
 
             }; break;
             case LEFT:{
-                super.setPosition(new Coordinates(Dimensions.ZONE_COLUMNS.get()-1-dungeonAddPosition, super.getPosition().getY()));
-                playerMapPosition.setX(playerMapPosition.getX()-1);
+
+
+                getPosition().setCellCoordinates(
+                        new Coordinates(Dimensions.ZONE_COLUMNS.get()-1-dungeonAddPosition, getPosition().getCellCoordinates().getY())
+                );
+
+                getPosition().getZoneCoordinates().setX(getPosition().getZoneCoordinates().getX()-1);
 
             }; break;
             case RIGHT:{
-                super.setPosition(new Coordinates(dungeonAddPosition, super.getPosition().getY()));
-                playerMapPosition.setX(playerMapPosition.getX()+1);
+
+
+                getPosition().setCellCoordinates(
+                        new Coordinates(dungeonAddPosition, getPosition().getCellCoordinates().getY())
+                );
+                getPosition().getZoneCoordinates().setX(getPosition().getZoneCoordinates().getX()+1);
 
             }; break;
         }
     }
 
 
-    /*
-    /**
-     * This function is used to indicate if player is at the border of the map
-     * @param direction current player direction
-     * @param map current map
-     * @return true if player is at the border of the map
-
-    public boolean isPlayerAtTheBorderOfTheMap(Directions direction, GameMap map){
-
-        boolean up    = direction == Directions.UP && getPosition().getY() == 0 && getPlayerMapPosition().getY()-1 <= 0;
-        boolean down  = direction == Directions.DOWN && getPosition().getY() == Dimensions.ZONE_ROWS.get()-1 && getPlayerMapPosition().getY()+1 >= map.getMap().length;
-        boolean left  = direction == Directions.LEFT && getPosition().getX() == 0 &&  getPlayerMapPosition().getX()-1 <= 0;
-        boolean right = direction == Directions.RIGHT && getPosition().getX() == Dimensions.ZONE_COLUMNS.get()-1 && getPlayerMapPosition().getX()+1 >= map.getMap()[0].length;
-
-        return up || down || left || right;
-
-    }
-
-    /**
-     * This function is used to check whether the player is at the border of the zone.
-     * @param direction player current direction
-     * @return should player change zone? (true, false)
-
-    public boolean shouldPlayerChangeZone(Directions direction){
-                 //top border
-        return getPosition().getY() == 0 && direction == Directions.UP ||
-                //left border
-                getPosition().getX() == 0 && direction == Directions.LEFT ||
-                //bottom border
-                getPosition().getY() == Dimensions.ZONE_ROWS.get()-1 && direction == Directions.DOWN ||
-                //right border
-                getPosition().getX() == Dimensions.ZONE_COLUMNS.get()-1 && direction == Directions.RIGHT;
-
-    }
-
-    public boolean shouldPlayerChangeDungeonZone(Directions direction, GameMap currentMap){
-
-
-                            //top border
-        boolean border =  (getPosition().getY() == 1 && direction == Directions.UP ||
-                //left border
-                getPosition().getX() == 1 && direction == Directions.LEFT ||
-                //bottom border
-                getPosition().getY() == Dimensions.ZONE_ROWS.get()-2 && direction == Directions.DOWN ||
-                //right border
-                getPosition().getX() == Dimensions.ZONE_COLUMNS.get()-2 && direction == Directions.RIGHT);
-
-        int nextCurrentMapX = playerMapPosition.getX() + direction.getX();
-        int nextCurrentMapY = playerMapPosition.getY() + direction.getY();
-
-        boolean inBound = nextCurrentMapX >= 0 && nextCurrentMapX < currentMap.getMap()[0].length && nextCurrentMapY >=0 && nextCurrentMapY < currentMap.getMap().length;
-
-        if (currentMap instanceof Environment env){
-            return inBound && border && env.getEnvironmentType() == EnvironmentType.DUNGEON;
-        }
-
-        return false;
-    }
-
-
-    public Environment getEnvironment(Zone currentPlayerZone, Directions direction){
-
-        int newX = getPosition().getX()+direction.getX();
-        int newY = getPosition().getY()+direction.getY();
-
-        if (newX >= 0 && newX < Dimensions.ZONE_COLUMNS.get() && newY >= 0 && newY < Dimensions.ZONE_ROWS.get()){
-            return currentPlayerZone.getTile(new Coordinates(newX, newY)).getEnvironment();
-
-        }
-
-        return null;
-
-    }
-
-
-    public boolean hasPlayerShouldReturnToOverworld(GameMap map, Directions direction){
-
-        if(map instanceof Environment env){
-
-            boolean isExit = env.getExitPosition().stream().anyMatch(p-> p.equals(new Position(getPlayerMapPosition(), getPosition())));
-            return isExit && playerDirection == Directions.DOWN;
-        }
-
-
-        return false;
-
-    }
-         */
 
 
     /**
@@ -263,8 +194,8 @@ public class Player extends GameCharacter implements Movable, Damageable {
     public boolean hasPlayerCollidedWithEnemy(Zone zone, Directions direction){
 
         Coordinates nextCoordinates = new Coordinates(
-                this.getPosition().getX()+direction.getX(),
-                this.getPosition().getY()+direction.getY()
+                getPosition().getCellCoordinates().getX()+direction.getX(),
+                getPosition().getCellCoordinates().getY()+direction.getY()
         );
 
         AtomicBoolean collision = new AtomicBoolean(false);
@@ -272,7 +203,7 @@ public class Player extends GameCharacter implements Movable, Damageable {
 
         zone.getEnemies().stream().map(Entity::getPosition).forEach(
                 enemyPosition -> {
-                    if (enemyPosition.equals(nextCoordinates) && zone.getTile(enemyPosition).isWalkable()){
+                    if (enemyPosition.getCellCoordinates().equals(nextCoordinates) && zone.getTile(enemyPosition.getCellCoordinates()).isWalkable()){
                         collision.set(true);
                     }
                 }
@@ -291,10 +222,10 @@ public class Player extends GameCharacter implements Movable, Damageable {
 
         AtomicReference<Enemy> killedEnemy = new AtomicReference<>();
 
-        map.getZone(getPlayerMapPosition()).getEnemies().forEach(
+        map.getZone(getPosition().getZoneCoordinates()).getEnemies().forEach(
 
                 (e)-> {
-                    if (getPlayerWeapon().getPosition().equals(e.getPosition())) {
+                    if (getPlayerWeapon().getPosition().getCellCoordinates().equals(e.getPosition().getCellCoordinates())) {
                         e.takeDamage(getPlayerWeapon().getAttackPoints());
                         if (e.getLifePoints() <= 0){
                             killedEnemy.set(e);
@@ -313,7 +244,7 @@ public class Player extends GameCharacter implements Movable, Damageable {
     /**
      * This method allow to end the attack and reset status and weapon infos
      */
-    public void playerEndAttack(){
+    public void endAttack(){
         //set attacking to false
         setAttacking(false);
     }
@@ -322,7 +253,7 @@ public class Player extends GameCharacter implements Movable, Damageable {
      * When the weapon completes its throw,
      * the throw status is set to false and the coordinate is set to the same value as the player’s
      */
-    public void endPlayerWeaponThrowing(){
+    public void resetAttack(){
         //set the weapon’s coordinates to be the same as the player’s
         playerWeapon.setPosition(getPosition());
 
@@ -333,29 +264,39 @@ public class Player extends GameCharacter implements Movable, Damageable {
     /**
      * It provides the subsequent coordinates for the weapon being thrown.
      */
-    public void swordThrowing(Coordinates newWeaponCoordinates){this.playerWeapon.setPosition(newWeaponCoordinates);}
+    public void swordThrowing(Coordinates newWeaponCoordinates){this.playerWeapon.setPosition(
+            new Position(
+                    playerWeapon.getPosition().getZoneCoordinates(),
+                    newWeaponCoordinates
+            )
+    );}
+
+
 
     /**
      * Initialize the weapon’s coordinates and specify whether it will be thrown
      * @param direction                 player direction
      */
-    public void initializeAttackWithWeapon(Directions direction){
-        setAttacking(true);
+    public void attack(Directions direction){
 
+        setAttacking(true);
         //the weapon’s direction is set to match that of the player
         getPlayerWeapon().setWeaponDirection(direction);
 
         //calculation of the weapon’s position based on the direction provided as input
         Coordinates nextWeaponCoordinates =   new Coordinates(
-                this.getPosition().getX()+direction.getX(),
-                this.getPosition().getY()+direction.getY()
+                getPosition().getCellCoordinates().getX()+direction.getX(),
+                getPosition().getCellCoordinates().getY()+direction.getY()
         );
 
         //Set the weapon’s ZONE coordinates according to the newly calculated coordinates
-        getPlayerWeapon().setPosition(nextWeaponCoordinates);
+        getPlayerWeapon().setPosition(new Position(
+                getPosition().getZoneCoordinates(),
+                nextWeaponCoordinates
+        ));
 
         //Set the weapon’s coordinates on the MAP
-        getPlayerWeapon().setWeaponMapPosition(getPlayerMapPosition());
+        //getPlayerWeapon().setWeaponMapPosition(getPosition().getZoneCoordinates());
     }
 
 
@@ -365,7 +306,7 @@ public class Player extends GameCharacter implements Movable, Damageable {
 
             if (item instanceof Sword) {
                 setTakingItem(true);
-                this.playerWeapon = new Weapon(this.getPosition(), WeaponType.SWORD, getPlayerDirection());
+                playerWeapon = new com.jdelza.model.weapons.Sword(getPosition());
             } else if (item instanceof Rupie rupie) {
                 this.setNumberOfRupies(getNumberOfRupies() + rupie.getQuantity());
             }
@@ -394,12 +335,17 @@ public class Player extends GameCharacter implements Movable, Damageable {
 
         //Calculate next player position
         Coordinates newPlayerPosition = new Coordinates(
-                this.getPosition().getX() + direction.getX(),
-                this.getPosition().getY() + direction.getY()
+                getPosition().getCellCoordinates().getX() + direction.getX(),
+                getPosition().getCellCoordinates().getY() + direction.getY()
         );
 
         //Set next player position
-        this.setPosition(newPlayerPosition);
+        this.setPosition(
+                new Position(
+                        getPosition().getZoneCoordinates(),
+                        newPlayerPosition
+                )
+        );
 
     }
 

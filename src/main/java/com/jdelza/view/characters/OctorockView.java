@@ -1,6 +1,6 @@
 package com.jdelza.view.characters;
 
-import com.jdelza.model.entities.Coordinates;
+
 import com.jdelza.utils.enums.Directions;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -18,15 +18,12 @@ public class OctorockView extends EnemyView{
         super(enemyViewID);
 
 
-        //Inizialize enemy RANDOM direction
-        Random random = new Random();
-        int directionIndex = random.nextInt(4);
-        this.enemyDirection = Directions.values()[directionIndex];
+
 
 
         for (Directions dir : Directions.values()) {
 
-            String path = "file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/oktorok/OKTOROCK_BLUE_";
+            String path = "com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_";
             //"file:///"C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/oktorok/OKTOROCK_BLUE_DOWN_0.png";
             Image[] images = new Image[2];
 
@@ -59,10 +56,9 @@ public class OctorockView extends EnemyView{
 
     @Override
     public void changeSprite(Directions direction){
-        if(frame)
-            tileImageView.setImage(walkingImage.get(direction)[0]);
-        else
-            tileImageView.setImage(walkingImage.get(direction)[1]);
+
+        if(frame) tileImageView.setImage(walkingImage.get(direction)[0]);
+        else tileImageView.setImage(walkingImage.get(direction)[1]);
 
         frame = !frame;
 

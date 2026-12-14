@@ -19,4 +19,15 @@ public enum Directions {
         return y;
     }
 
+
+    public static Directions getOpposite(Directions direction){
+        switch (direction){
+            case UP -> {return DOWN;}
+            case DOWN -> {return UP;}
+            case LEFT -> {return RIGHT;}
+            case RIGHT -> {return LEFT;}
+            default -> throw new IllegalStateException("Unexpected value: " + direction);
+        }
+    }
+
 }

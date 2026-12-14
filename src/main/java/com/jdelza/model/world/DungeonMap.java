@@ -1,10 +1,10 @@
 package com.jdelza.model.world;
 
+import com.jdelza.model.enemies.Gorya;
+import com.jdelza.model.enemies.Octorock;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Position;
-import com.jdelza.utils.enums.Directions;
-import com.jdelza.utils.enums.EnvironmentType;
-import com.jdelza.utils.enums.Level;
+import com.jdelza.utils.enums.*;
 import com.jdelza.utils.interfaces.Environment;
 
 import java.io.BufferedReader;
@@ -20,11 +20,6 @@ public class DungeonMap extends GameMap implements Environment {
     //Dungeon position
     private Position dungeonOverworldPosition;
 
-    /*
-    //Dungeon exit & entry
-    private Position entryExitPosition;
-
-     */
 
 
     //Entry coordinates
@@ -38,13 +33,14 @@ public class DungeonMap extends GameMap implements Environment {
 
 
     public DungeonMap(Position dungeonOverworldPosition, Level dungeonLevel, Position entryPosition, List<Position> exitPositions) {
+
         this.dungeonOverworldPosition = dungeonOverworldPosition;
         this.dungeonLevel = dungeonLevel;
-        //this.entryExitPosition = entryExitPosition;
         this.entryPosition = entryPosition;
         this.exitPositions = exitPositions;
 
-        super.map = new Zone[3][3];
+        //SET MAP HEIGHT AND WIDTH
+        generateDungeonMap();
 
         for (int i = 0; i< super.map.length; i++){
             for (int j=0; j<super.map[0].length; j++){
@@ -53,36 +49,35 @@ public class DungeonMap extends GameMap implements Environment {
             }
         }
 
-        /*
-        super.getMap()[entryExitPosition.getZoneCoordinates().getY()][entryExitPosition.getZoneCoordinates().getX()]
-                .getTile(
-                        new Coordinates(
-                                entryExitPosition.getCellCoordinates().getX(),
-                                entryExitPosition.getCellCoordinates().getY()
-                        )
-                ).setEnvironment(overworld);
 
-        super.getMap()[entryExitPosition.getZoneCoordinates().getY()][entryExitPosition.getZoneCoordinates().getX()]
-                .getTile(
-                        new Coordinates(
-                                entryExitPosition.getCellCoordinates().getX()+1,
-                                entryExitPosition.getCellCoordinates().getY()
-                        )
-                ).setEnvironment(overworld);
-
-         */
-
-
-
+       //
 
 
         setLogicMap();
+
+        this.getZone(0,2).addEnemy(
+                new Gorya(
+                        new Position(new Coordinates(0,2), new Coordinates(2,2))
+
+                ).setEnemyID()
+
+        );
 
     }
 
 
     public Level getDungeonLevel() {
         return dungeonLevel;
+    }
+
+
+    private void generateDungeonMap(){
+        switch (dungeonLevel){
+            case FIRST, SECOND -> super.map = new Zone[3][3];
+            case THIRD, FOURTH -> super.map = new Zone[4][3];
+            case FIFTH, SIXTH -> super.map = new Zone[3][4];
+            case SEVENTH, EIGHTH -> super.map = new Zone[4][4];
+        }
     }
 
     @Override

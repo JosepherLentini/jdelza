@@ -2,12 +2,9 @@ package com.jdelza.view.items_objects;
 
 import com.jdelza.utils.enums.Dimensions;
 import javafx.animation.AnimationTimer;
-import javafx.animation.Transition;
-import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import javafx.util.Duration;
 
 public class FIreView extends Pane {
 
@@ -55,16 +52,7 @@ public class FIreView extends Pane {
     }
 
     private void fireAnimation(){
-        /*
-        TranslateTransition transition = new TranslateTransition();
 
-        transition.setDuration(Duration.millis(200));
-        transition.setNode(fireImage);
-
-        transition.setAutoReverse(true);
-        transition.setCycleCount(TranslateTransition.INDEFINITE);
-
-         */
 
         AnimationTimer fireAnimation = new AnimationTimer() {
 
@@ -84,9 +72,9 @@ public class FIreView extends Pane {
             private void changeHandle(){
                 int fire = changeImage ? 0 : 1;
                 if (changeImage){
-                    fireImage.setImage(new Image("com/jdelza/view/assets/items_objects/fire/FIRE_"+fire+".png"));
+                    fireImage.setImage(new Image("com/jdelza/view/assets/items_objects/fire/FIRE_" +fire+".png"));
                 }else{
-                    fireImage.setImage(new Image("com/jdelza/view/assets/items_objects/fire/FIRE_"+fire+".png"));
+                    fireImage.setImage(new Image("com/jdelza/view/assets/items_objects/fire/FIRE_" +fire+".png"));
                 }
 
                 changeImage = !changeImage;

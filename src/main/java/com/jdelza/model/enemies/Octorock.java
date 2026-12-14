@@ -1,37 +1,33 @@
 package com.jdelza.model.enemies;
-
-import com.jdelza.model.characters.Enemy;
-import com.jdelza.model.characters.Player;
 import com.jdelza.model.entities.Coordinates;
+import com.jdelza.model.entities.Position;
+import com.jdelza.model.weapons.Rock;
 import com.jdelza.model.world.Zone;
 import com.jdelza.utils.enums.*;
 
+
 import java.util.Random;
 
+/**
+ * It's an armed enemy that uses a rock to attack.
+ */
+public class Octorock extends ArmedEnemy {
 
-public class Octorock extends Enemy{
+    /**
+     * Octorock constructor that require position tro be built
+     * @param position starting position
+     */
+    public Octorock(Position position) {
 
-    public Octorock(Coordinates position /*Weapon weapon*/, GameColor color, EnemyType enemyType) {
-        super(position, /*weapon,*/ color, enemyType);
+        super(position, EnemyType.OCTOROK, new Rock(Position.clonePosition(position), Directions.DOWN).setWeaponID());
         super.setWeaponType(WeaponType.ROCK);
-    }
-
-
-    public void chooseandSetNuberOfSteps(){
-        Random random = new Random();
-        int i = random.nextInt(10)+2;
-        this.steps = i;
 
     }
 
-    public void chooseAndSetAnAction(){
-        Random random = new Random();
-        int i = random.nextInt(10);
-        this.enemyAction = i%2 == 0 ? Action.ATTACK : Action.WALK;
 
-        if (this.getEnemyAction() ==  Action.WALK) {chooseandSetNuberOfSteps(); chooseAndSetDirection();}
-    }
-
+    /**
+     * This method is used to choose a direction randomly and then set it to the status
+     */
     public void chooseAndSetDirection(){
         Random random = new Random();
         int i = random.nextInt(4);
@@ -39,68 +35,58 @@ public class Octorock extends Enemy{
     }
 
     @Override
-    public boolean hasEnemyCollidedWithEnemy(Player player) {
+    public void attack(){
+        setAttacking(true);
 
-        Coordinates newPosition = new Coordinates(0,0);
-
-        switch (super.enemyDirection){
-            case UP    -> newPosition =  new Coordinates(this.getPosition().getX(), this.getPosition().getY()-1);
-            case DOWN  -> newPosition =  new Coordinates(this.getPosition().getX(), this.getPosition().getY()+1);
-            case LEFT  -> newPosition =  new Coordinates(this.getPosition().getX()-1, this.getPosition().getY());
-            case RIGHT -> newPosition =  new Coordinates(this.getPosition().getX()+1, this.getPosition().getY());
-        }
-
-        return newPosition.equals(player.getPosition());
+        int newX = getPosition().getCellCoordinates().getX()+getEnemyDirection().getX();
+        int newY = getPosition().getCellCoordinates().getY()+getEnemyDirection().getY();
 
 
+        getWeapon().setPosition(new Position(
+                getPosition().getZoneCoordinates(),
+                new Coordinates(newX, newY)
+        ));
+
+        //Direct the weapon in the same direction as the enemy
+        getWeapon().setWeaponDirection(getEnemyDirection());
     }
 
     @Override
-    public void move(Directions direction) {}
+    public void endAttack() {
+        //Set status to walk
+        this.setEnemyAction(Action.WALK);
+        //Choose number of steps
+        this.chooseSetAmountOfSteps();
+        //Choose direction
+        choseAndSetDifferentDirection();
+    }
 
     @Override
-    public void move(Zone zone) {
-        if (this.steps > 0){
-            octorockWalk(zone);
-        }
-        else{
-            this.chooseAndSetAnAction();
-        }
-
+    public void resetAttack(){
+        setAttacking(false);
+        setEnemyAction(Action.WALK);
     }
 
 
-    public void octorockWalk(Zone zone){
-        Coordinates newPosition = new Coordinates(0,0);
+    @Override
+    public void moveEnemy(Zone zone) {
 
-        switch (super.enemyDirection){
-            case UP    -> newPosition =  new Coordinates(this.getPosition().getX(), this.getPosition().getY()-1);
-            case DOWN  -> newPosition =  new Coordinates(this.getPosition().getX(), this.getPosition().getY()+1);
-            case LEFT  -> newPosition =  new Coordinates(this.getPosition().getX()-1, this.getPosition().getY());
-            case RIGHT -> newPosition =  new Coordinates(this.getPosition().getX()+1, this.getPosition().getY());
+       Coordinates nextCellMovement = nextCellMovement();
+
+        boolean nextCellWalkable = false;
+
+        try{
+             nextCellWalkable = zone.getTile(nextCellMovement).isWalkable();
+        }catch (Exception e){
+
         }
 
-        boolean isWalkable = false;
-
-        try {
-            isWalkable = zone.getTile(newPosition).isWalkable();
-        } catch (IndexOutOfBoundsException e) {
-
-            isWalkable = false;
+        if(nextCellWalkable){
+            getPosition().setCellCoordinates(nextCellMovement);
+            setSteps(getSteps() - 1);
+        }else{
+            setSteps(0);
         }
-
-
-        if (isWalkable) {
-            this.setPosition(newPosition);
-            this.setSteps(this.getSteps() - 1);
-        } else {
-            this.chooseAndSetDirection();
-            this.chooseandSetNuberOfSteps();
-        }
-
-
     }
-
-
 
 }

@@ -8,20 +8,17 @@ import javafx.scene.image.ImageView;
 public class TektiteView extends EnemyView{
 
     private final Image[] walkingImage;
-    private boolean frame = false;
 
-    private boolean isJumping;
 
     public TektiteView(String enemyViewID) {
         super(enemyViewID);
-        String path = "file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/tektite/TEKTITE_0.png";
+        String path = "com/jdelza/view/assets/enemies/tektite/TEKTITE_0.png";
         //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/tektite";
 
-        this.isJumping = false;
 
         this.walkingImage = new Image[2];
         for (int i = 0; i <2; i++) {
-            Image tek = new Image("file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/tektite/TEKTITE_" + i + ".png");
+            Image tek = new Image("com/jdelza/view/assets/enemies/tektite/TEKTITE_" + i + ".png");
 
             walkingImage[i] = tek;
         };
@@ -37,21 +34,7 @@ public class TektiteView extends EnemyView{
         this.getChildren().add(tileImageView);
     }
 
-    public boolean isFrame() {
-        return frame;
-    }
 
-    public boolean isJumping() {
-        return isJumping;
-    }
-
-    public void setJumping(boolean jumping) {
-        isJumping = jumping;
-    }
-
-    public void setFrame(boolean frame) {
-        this.frame = frame;
-    }
 
     @Override
     public void changeSprite(Directions direction){
@@ -63,7 +46,6 @@ public class TektiteView extends EnemyView{
                 tileImageView.setImage(walkingImage[1]);
             }
             frame = !frame;
-
 
 
     }

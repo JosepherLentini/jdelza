@@ -4,7 +4,6 @@ import com.jdelza.utils.enums.Dimensions;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
@@ -17,7 +16,7 @@ public class StatusWeaponBar extends StackPane {
     public StatusWeaponBar() {
 
         this.swordBox = new VBox();
-        this.swordImageVIew = new ImageView(new Image("com/jdelza/view/assets/items_objects/SWORD.png"));
+        this.swordImageVIew = new ImageView(new Image("com/jdelza/view/assets/weapons/sword/SWORD.png"));
 
         //Current class dimensions
         this.setPrefSize(125.5, Dimensions.STATUS_BAR_HEIGT.get());

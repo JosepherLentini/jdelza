@@ -3,7 +3,7 @@ package com.jdelza.utils.enums;
 public enum EnemyType {
 
     OCTOROK("OKTOROK",0.5, DamageType.LIGHT, WeaponType.ROCK),
-    MOLBLIN("MOLBLIN", 2.0, DamageType.LIGHT, WeaponType.SPEAR ),
+    GORYA("MOLBLIN", 2.0, DamageType.LIGHT, WeaponType.BOOMERANG ),
     TEKTITE("TEKTITE",0.5, DamageType.LIGHT, WeaponType.NONE);
 
     private String name;

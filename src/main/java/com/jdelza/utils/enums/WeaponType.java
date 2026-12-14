@@ -1,7 +1,7 @@
 package com.jdelza.utils.enums;
 
 public enum WeaponType {
-    NONE(DamageType.NULL), SWORD(DamageType.NORMAL), ROCK(DamageType.LIGHT), SPEAR(DamageType.LIGHT);
+    NONE(DamageType.NULL), SWORD(DamageType.NORMAL), ROCK(DamageType.LIGHT), BOOMERANG(DamageType.LIGHT);
 
     private final DamageType damageType;
 

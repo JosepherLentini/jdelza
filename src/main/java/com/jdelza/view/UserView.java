@@ -43,6 +43,7 @@ public class UserView implements Observer {
 
         if (arg instanceof GameKey key){
             this.userScreen.getUserRegistrationScreen().writeName(key);
+
         }
 
 
@@ -54,6 +55,7 @@ public class UserView implements Observer {
 
             if (str.equals("CANCEL")){
                 this.userScreen.getUserRegistrationScreen().cancelLastChar();
+
             }
 
 

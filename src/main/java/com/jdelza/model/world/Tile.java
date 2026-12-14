@@ -3,11 +3,11 @@ package com.jdelza.model.world;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Entity;
 import com.jdelza.model.items.Item;
-import com.jdelza.utils.enums.ItemType;
 import com.jdelza.utils.interfaces.Environment;
 
-public class Tile extends Entity {
+public class Tile{
 
+    private Coordinates zoneTilePosition;
 
     private boolean walkable;
     private boolean portal;
@@ -15,8 +15,8 @@ public class Tile extends Entity {
     //private ItemType itemType;
     private Item item;
 
-    public Tile(Coordinates position) {
-        super(position);
+    public Tile(Coordinates zoneTilePosition) {
+        this.zoneTilePosition = zoneTilePosition;
 
         this.walkable = true;
         this.portal = false;
@@ -29,7 +29,7 @@ public class Tile extends Entity {
     public Environment getEnvironment() {return environment;}
     //public ItemType getItemType() {return itemType;}
     public Item getItem() {return item;}
-
+    public Coordinates getZoneTilePosition() {return zoneTilePosition;}
 
     //Set methods
     public void setWalkable(boolean walkable) {this.walkable = walkable;}
@@ -38,8 +38,6 @@ public class Tile extends Entity {
     //public void setItemType(ItemType itemType) {this.itemType = itemType;}
     public void setItem(Item item) {this.item = item;}
 
-    @Override
-    public String toString(){
-        return this.getPosition().toString();
-    }
+
+
 }

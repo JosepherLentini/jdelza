@@ -171,7 +171,7 @@ public class PlayerView extends CharacterView {
 
         for (Directions dir : Directions.values()){
 
-            String swordPath = "com/jdelza/view/assets/items_objects/attack_sword/SWORD_";
+            String swordPath = "com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_";
             String playerPath = "com/jdelza/view/assets/player/player_attack/ATTACK_";
 
             Image[] si = new Image[3];
@@ -203,13 +203,12 @@ public class PlayerView extends CharacterView {
         getThrowingWeapon().setLayoutY(0);
         getThrowingWeapon().setLayoutX(0);
 
-        int x = weapon.getWeaponMapPosition().getX()*Dimensions.MAP_COLUMNS.get()/*+weapon.getPosition().getX()*Dimensions.TILE_WIDTH.get()*/;
-        int y = weapon.getWeaponMapPosition().getY()*Dimensions.MAP_ROWS.get()/*+weapon.getPosition().getY()*Dimensions.TILE_HEIGT.get()*/;
+        int x = weapon.getPosition().getZoneCoordinates().getX()*Dimensions.MAP_COLUMNS.get()/*+weapon.getPosition().getX()*Dimensions.TILE_WIDTH.get()*/;
+        int y = weapon.getPosition().getZoneCoordinates().getY()*Dimensions.MAP_ROWS.get()/*+weapon.getPosition().getY()*Dimensions.TILE_HEIGT.get()*/;
 
-        System.out.println(weapon.getPosition().getX() + " " + weapon.getPosition().getY());
 
-        getThrowingWeapon().setLayoutY(weapon.getPosition().getY()*Dimensions.TILE_HEIGT.get());
-        getThrowingWeapon().setLayoutX(weapon.getPosition().getX()*Dimensions.TILE_WIDTH.get());
+        getThrowingWeapon().setLayoutY(weapon.getPosition().getCellCoordinates().getY()*Dimensions.TILE_HEIGT.get());
+        getThrowingWeapon().setLayoutX(weapon.getPosition().getCellCoordinates().getX()*Dimensions.TILE_WIDTH.get());
 
         overworld.getChildren().add(getThrowingWeapon());
     }
@@ -235,11 +234,6 @@ public class PlayerView extends CharacterView {
 
         //Start transition
         transition.play();
-
-        //When transition ends
-        transition.setOnFinished(e->{});
-
-
 
     }
 

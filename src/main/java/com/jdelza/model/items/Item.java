@@ -13,7 +13,7 @@ public abstract class Item extends Entity {
 
     public Item(Position zoneCellposition, ItemType itemType) {
 
-        super(zoneCellposition.getZoneCoordinates());
+        super(zoneCellposition);
 
         this.zoneCellposition = zoneCellposition;
         this.itemType = itemType;

@@ -15,7 +15,7 @@ public class ItemView extends Pane {
         this.itemImage = new ImageView();
 
         switch (itemType){
-            case SWORD -> imagePath = "com/jdelza/view/assets/items_objects/SWORD.png";
+            case SWORD -> imagePath = "com/jdelza/view/assets/weapons/sword/SWORD.png";
             case RUPEE -> imagePath = "com/jdelza/view/assets/items_objects/rupie/RUPIA_BLUE.png";
             case LIFE ->  imagePath = "com/jdelza/view/assets/items_objects/LIFE.png";
         }

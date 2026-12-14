@@ -26,6 +26,8 @@ public class MainView extends Observable implements Observer{
 
     public MainView(GameModel gameModel) {
 
+        //AudioManager.getInstance().play();
+
 
         this.mainScreen = new MainScreen();
         mainScreen.setAlignment(Pos.CENTER);
@@ -92,12 +94,18 @@ public class MainView extends Observable implements Observer{
                 case "START_GAME" -> {
                     mainScreen.getChildren().setAll(gameView.getGamescreen());
                     //gameView.getGamescreen().requestFocus();
+
                     setChanged();
                     notifyObservers("START_GAME");
 
+
+
                 }
                 case "STORY" -> switchToStoryScene();
-                case "USER" -> mainScreen.getChildren().setAll(userView.getUserScreen());
+                case "USER" -> {
+                    mainScreen.getChildren().setAll(userView.getUserScreen());
+                    AudioManager.getInstance().getSoundTrack().stop();
+                }
             }
         }
 

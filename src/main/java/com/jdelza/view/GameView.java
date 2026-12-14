@@ -1,6 +1,7 @@
 package com.jdelza.view;
 
 import com.jdelza.model.GameModel;
+import com.jdelza.model.characters.Enemy;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.Dimensions;
@@ -9,7 +10,8 @@ import com.jdelza.utils.enums.ItemType;
 import com.jdelza.utils.enums.StartEndStatus;
 import com.jdelza.utils.events.*;
 import com.jdelza.view.characters.EnemyView;
-import com.jdelza.view.characters.OctorockView;
+
+import com.jdelza.view.characters.*;
 import com.jdelza.view.characters.PlayerView;
 import com.jdelza.view.characters.TektiteView;
 import com.jdelza.view.items_objects.ItemView;
@@ -42,23 +44,23 @@ public class GameView extends Observable implements Observer{
         this.player = new PlayerView();
 
         this.gamescreen = new GameScreen(new Overworld(), player);
-        gamescreen.getOverworld().setLayoutX(-gameModel.getPlayer().getPlayerMapPosition().getX() * Dimensions.MAP_WIDTH.get());
-        gamescreen.getOverworld().setLayoutY(-gameModel.getPlayer().getPlayerMapPosition().getY() * Dimensions.MAP_HEIGHT.get());
+        gamescreen.getOverworld().setLayoutX(-gameModel.getPlayer().getPosition().getZoneCoordinates().getX() * Dimensions.MAP_WIDTH.get());
+        gamescreen.getOverworld().setLayoutY(-gameModel.getPlayer().getPosition().getZoneCoordinates().getY() * Dimensions.MAP_HEIGHT.get());
 
         //gamescreen.addEnemy(new EnemyView(new Coordinates(7,7),new Coordinates(5,5)));
 
         this.gameModel = gameModel;
 
 
-        gamescreen.getPlayer().setTranslateX(gamescreen.getPlayer().getTileWidth()  * gameModel.getPlayer().getPosition().getX());
-        gamescreen.getPlayer().setTranslateY(gamescreen.getPlayer().getTileHeight() * gameModel.getPlayer().getPosition().getY());
+        gamescreen.getPlayer().setTranslateX(gamescreen.getPlayer().getTileWidth()  * gameModel.getPlayer().getPosition().getCellCoordinates().getX());
+        gamescreen.getPlayer().setTranslateY(gamescreen.getPlayer().getTileHeight() * gameModel.getPlayer().getPosition().getCellCoordinates().getY());
 
-
+        /*
         Arrays.stream(gameModel.getCurrentMap().getMap())
                 .toList()
                 .stream()
                 .flatMap(Arrays::stream)
-                .map(z->z.getEnemies())
+                .map(Zone::getEnemies)
                 .flatMap(List::stream).forEach(
                         e-> {
                             //System.out.println("add " + e.getEnemyID());
@@ -78,8 +80,35 @@ public class GameView extends Observable implements Observer{
                         }
                 );
 
+         */
         //gamescreen.placeEnemies();
 
+    }
+
+
+    public void placeEnemiesInToTheMap(List<Enemy> enemies){
+        enemies.forEach(
+                enemy -> {
+                    EnemyView newEnemy = null;
+
+                    int x = enemy.getPosition().getCellCoordinates().getX()*Dimensions.TILE_WIDTH.get();
+                    int y = enemy.getPosition().getCellCoordinates().getY()*Dimensions.TILE_HEIGT.get();
+
+                    switch (enemy.getEnemyType()){
+                        case OCTOROK -> newEnemy = new OctorockView(enemy.getEnemyID());
+                        case TEKTITE -> newEnemy = new TektiteView(enemy.getEnemyID());
+                        case GORYA -> newEnemy = new GoryaView(enemy.getEnemyID());
+                    }
+
+                    if (newEnemy != null){
+                        newEnemy.setTranslateY(y);
+                        newEnemy.setTranslateX(x);
+
+                        gamescreen.getOverworldWrapper().getChildren().add(newEnemy);
+                    }
+
+                }
+        );
     }
 
 
@@ -229,7 +258,7 @@ public class GameView extends Observable implements Observer{
 
     }
 
-    public void changeZone(Directions direction, Pane currentEnvironment){
+    public void changeZone(Directions direction, Pane currentEnvironment, List<Enemy> enemies){
 
         int addPlayerPositionIfInDungeon = 0;
 
@@ -290,6 +319,8 @@ public class GameView extends Observable implements Observer{
         //When transition ends
         parallel.setOnFinished(e-> {
 
+            placeEnemiesInToTheMap(enemies);
+
             setChanged();
             notifyObservers(new ChangeZone(new Coordinates(0,0), direction, StartEndStatus.END));
 
@@ -304,6 +335,13 @@ public class GameView extends Observable implements Observer{
 
     @Override
     public void update(Observable o, Object arg) {
+
+        if (arg instanceof InitializeGame ig){
+
+            placeEnemiesInToTheMap(ig.getStartMapEnemies());
+
+        }
+
         if (arg instanceof PlayerMovement pm){
             gamescreen.movePlayer(pm);
         }
@@ -312,25 +350,30 @@ public class GameView extends Observable implements Observer{
         }
 
         if (arg instanceof ChangeZone cz){
-            changeZone(cz.getDirection(), gamescreen.getCurrentEnvironment());
+            gamescreen.removeEnemyWeapon();
+            gamescreen.removeEnemies();
+            changeZone(cz.getDirection(), gamescreen.getCurrentEnvironment(), cz.getStartMapEnemies());
             gamescreen.getStatusBar().getStatusMap().moveIndicatorToCurrentPlayerPosition(cz.getZonePosition().getY(), cz.getZonePosition().getX());
-        }
 
-        else if (arg instanceof EnemyMovement em){
-            gamescreen.moveEnemies(em.getEnemies());
 
         }
-        else if (arg instanceof Attack a){
-            gamescreen.moveWeapons(a.getWeapons());
+
+        if (arg instanceof EnemyMovement em){
+            //gamescreen.moveEnemies(em.getEnemies());
+            gamescreen.moveEnemy(em.getEnemy());
+        }else if (arg instanceof Attack a){
+            //gamescreen.moveWeapons(a.getWeapons());
+            getGamescreen().moveEnemyWeapon(a.getWeapon());
+        }else if(arg instanceof AddEnemyWeapon addEnemyWeapon){
+            gamescreen.addWeapon(addEnemyWeapon.getEnemyWeapon(), addEnemyWeapon.getEnemyID());
+
+        }else if (arg instanceof RemoveWeapons remove) {
+            //gamescreen.removeEnemyWeapon(remove.getDeleteWeapons());
+            gamescreen.removeEnemyWeapon(remove.getDeleteWeapon());
         }
 
-        else if(arg instanceof Weapon w){
-            gamescreen.addWeapon(w);
 
-        } else if (arg instanceof RemoveWeapons remove) {
-            gamescreen.removeEnemyWeapon(remove.getDeleteWeapons());
-
-        }else if(arg instanceof PlayerTakeDamage pc){
+        if(arg instanceof PlayerTakeDamage pc){
             injuring();
             gamescreen.getStatusBar().getStatusLifeBar().drawHearts(pc.getTotalLives(), pc.getLivesLeft());
         }
@@ -357,6 +400,8 @@ public class GameView extends Observable implements Observer{
 
         if (arg instanceof EnterEnvironment env){
 
+            gamescreen.removeEnemyWeapon();
+            gamescreen.removeEnemies();
 
             switch (env.getEnvironmentType()){
                 case SHOP -> {
@@ -379,6 +424,9 @@ public class GameView extends Observable implements Observer{
                             edu.getEntryPosition().getZoneCoordinates().getX(),
                             edu.getEntryPosition().getZoneCoordinates().getY()
                     );
+
+
+
                 }
                 case OVERWORLD -> {
 
@@ -392,6 +440,7 @@ public class GameView extends Observable implements Observer{
                     );
                 }
             }
+            placeEnemiesInToTheMap(env.getEnemies());
 
 
 

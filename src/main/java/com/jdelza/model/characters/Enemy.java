@@ -1,15 +1,19 @@
 package com.jdelza.model.characters;
 import com.jdelza.model.entities.Coordinates;
+import com.jdelza.model.entities.Entity;
+import com.jdelza.model.entities.Position;
+import com.jdelza.model.weapons.Weapon;
+import com.jdelza.model.world.Zone;
 import com.jdelza.utils.enums.*;
 import com.jdelza.utils.interfaces.Damageable;
-import com.jdelza.utils.interfaces.Movable;
 
+import java.util.Arrays;
 import java.util.Random;
 
 /**
- * This class describe an enemy which attacks the player
+ * This class represent a game enemy
  */
-public abstract class Enemy extends GameCharacter implements Movable, Damageable {
+public abstract class Enemy extends Entity implements Damageable {
 
     protected String enemyID;
 
@@ -18,13 +22,9 @@ public abstract class Enemy extends GameCharacter implements Movable, Damageable
 
     //Weapon settings
     protected WeaponType weaponType;         //Identify the weapon used by enemy
-    protected boolean hasWeapon;            //If the enemy has a weapon thi variable is setted to "true"
 
-    protected GameColor color;
+    //Enemy type
     protected EnemyType enemyType;
-
-    //Enemy zone coordinates
-    protected Coordinates enemyMapCoordinates; //Defines the coordinates of the enemy
 
     //Direction
     protected Directions enemyDirection;
@@ -38,78 +38,86 @@ public abstract class Enemy extends GameCharacter implements Movable, Damageable
     //Rupies
     protected int amountOfRupies;
 
-
     /**
      * Constructor
-     * @param enemyZonePosition     enemy type Coordinates position
-     *
-     * @param color         color of enemy skin
+     * @param enemyPosition     enemy type Coordinates position
      * @param enemyType     the typo ef the enemy which contains specifics enemy properties
      */
-    public Enemy(Coordinates enemyZonePosition, GameColor color, EnemyType enemyType) {
-        super(enemyZonePosition);
+    public Enemy(Position enemyPosition, EnemyType enemyType /*Weapon enemyWeapon*/) {
+        super(enemyPosition);
         this.lifePoints = enemyType.getLifePoints();
         this.damageType = enemyType.getCollisionDamage();
-        this.color = color;
         this.enemyType = enemyType;
-        this.hasWeapon = enemyType == EnemyType.TEKTITE;
+
+
         this.amountOfRupies = generateRupies(this.enemyType);
 
         //Initialize new random direction
         chooseAndSetDirection();
 
         //Initialize steps
-        chooseandSetNuberOfSteps();
+        chooseSetAmountOfSteps();
 
         //Initialize Action
-        this.enemyAction = Action.WALK;
+        setEnemyAction(Action.WALK);
 
     }
 
     //Get methods
     public double getLifePoints() {return lifePoints;}
     public DamageType getDamageType() {return damageType;}
-    public WeaponType getWeaponType() {return weaponType;}
-    public GameColor getColor() {return color;}
     public EnemyType getEnemyType() {return enemyType;}
-    public Coordinates getEnemyMapCoordinates() {return enemyMapCoordinates;}
     public String getEnemyID() {return enemyID;}
     public Directions getEnemyDirection() {return enemyDirection;}
-    public int getSteps() {
-        return steps;
-    }
-    public Action getEnemyAction() {
-        return enemyAction;
-    }
-    public boolean hasWeapon() {return hasWeapon;}
+    public int getSteps() {return steps;}
+    public Action getEnemyAction() {return enemyAction;}
     public int getAmountOfRupies() {return amountOfRupies;}
+
 
     //Set methods
     public void setLifePoints(double lifePoints) {this.lifePoints = lifePoints;}
-    public Enemy setEnemyMapCoordinates(Coordinates enemyMapCoordinates) {this.enemyMapCoordinates = enemyMapCoordinates;return this;}
     public Enemy setEnemyID(String enemyID) {this.enemyID = enemyID;return this;}
     public Enemy setEnemyID() {this.enemyID = generateID();return this;}
-    public void setEnemyDirection(Directions enemyDirection) {this.enemyDirection = enemyDirection;}
-    public void setSteps(int steps) {
-        this.steps = steps;
-    }
-    public void setEnemyAction(Action enemyAction) {
-        this.enemyAction = enemyAction;
-    }
-    public void setWeaponType(WeaponType weaponType) {this.weaponType = weaponType; this.hasWeapon = true;}
-    public void setColor(GameColor color) {
-        this.color = color;
-    }
+    public void setSteps(int steps) {this.steps = steps;}
+    public void setEnemyAction(Action enemyAction) {this.enemyAction = enemyAction;}
+    public void setWeaponType(WeaponType weaponType) {this.weaponType = weaponType;}
 
 
 
     //Abstract methods
-    public abstract boolean hasEnemyCollidedWithEnemy(Player player);
+    /**
+     * This function is used to give the enemy a movement pattern
+     * @param zone current enemy zone
+     */
+    public abstract void moveEnemy(Zone zone);
+
 
     /**
-     * Choose random number of steps
+     * This method returns a Boolean value indicating whether the enemy and the player have collided
+     * @param player current player
+     * @return collision happened? true or false
      */
-    protected void chooseandSetNuberOfSteps(){
+    public boolean hasEnemyCollidedWithPlayer(Player player) {
+
+        Coordinates newCellCoordinates = new Coordinates(0,0);
+
+        switch (enemyDirection){
+            case UP    -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()-1);
+            case DOWN  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()+1);
+            case LEFT  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX()-1, this.getPosition().getCellCoordinates().getY());
+            case RIGHT -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX()+1, this.getPosition().getCellCoordinates().getY());
+        }
+
+        return newCellCoordinates.equals(player.getPosition().getCellCoordinates());
+
+    }
+
+
+
+    /**
+     * This method randomly selects the number of steps
+     */
+    protected void chooseSetAmountOfSteps(){
         Random random = new Random();
         //Random steps
         int i = random.nextInt(10)+2;
@@ -118,25 +126,30 @@ public abstract class Enemy extends GameCharacter implements Movable, Damageable
         this.steps = i;
     }
 
+
     /**
-     * Choose random action
+     * Calculate the next cell coordinates using current enemy direction
+     * @return next enemy coordinates
      */
-    public void chooseAndSetAnAction(){
-        Random random = new Random();
-        //Random int 0-9
-        int i = random.nextInt(10);
+    protected Coordinates nextCellMovement(){
+        Coordinates newCellCoordinates = new Coordinates(0,0);
 
-        //if random int is odd or even
-        this.enemyAction = i%2 == 0 ? Action.ATTACK : Action.WALK;
+        switch (enemyDirection){
+            case UP    -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()-1);
+            case DOWN  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()+1);
+            case LEFT  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX()-1, this.getPosition().getCellCoordinates().getY());
+            case RIGHT -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX()+1, this.getPosition().getCellCoordinates().getY());
+        }
 
-        //Set the enemy action
-        if (this.getEnemyAction() ==  Action.WALK) {chooseandSetNuberOfSteps(); chooseAndSetDirection();}
+        return newCellCoordinates;
     }
+
+
 
     /**
      * Choose random direction
      */
-    private void chooseAndSetDirection(){
+    protected void chooseAndSetDirection(){
         Random random = new Random();
         //a random number within a range from 0 up to the number of elements in the direction enumeration
         int i = random.nextInt(Directions.values().length);
@@ -144,17 +157,27 @@ public abstract class Enemy extends GameCharacter implements Movable, Damageable
         this.enemyDirection = Directions.values()[i];
     }
 
+
     /**
-     * At the end of an attack, set the state to WALK
+     * This function is used by enemy to choose new DIFFERENT direction randomly
      */
-    public void resetEnemyAttack(){
-        //Set status to walk
-        this.setEnemyAction(Action.WALK);
-        //Choose number of steps
-        this.chooseandSetNuberOfSteps();
-        //Choose direction
-        this.chooseAndSetDirection();
+    public void choseAndSetDifferentDirection(){
+
+        Random random = new Random();
+        //a random number within a range from 0 up to the number of elements in the direction enumeration
+
+        Directions[] availableDirections = Arrays.stream(Directions.values())
+                .filter(directions -> directions != getEnemyDirection())
+                .toArray(Directions[]::new);
+
+        int i = random.nextInt(availableDirections.length);
+        //set enemy direction
+        this.enemyDirection = availableDirections[i];
+
     }
+
+
+
 
     /**
      * This function returns true if the enemy and the player are in the same position
@@ -166,15 +189,22 @@ public abstract class Enemy extends GameCharacter implements Movable, Damageable
         return player.getPlayerWeapon() == null || getPosition().equals(player.getPlayerWeapon().getPosition());
     }
 
+    /**
+     * This function give the amount of rupies using the enemy type
+     * @param enemyType
+     * @return
+     */
 
     private int generateRupies(EnemyType enemyType){
         switch (enemyType){
             case OCTOROK -> {return 1;}
             case TEKTITE -> {return 2;}
-            case MOLBLIN -> {return 3;}
+            case GORYA -> {return 3;}
             default -> {return 0;}
         }
     }
+
+
 
     @Override
     public void takeDamage(DamageType damage){
@@ -186,14 +216,13 @@ public abstract class Enemy extends GameCharacter implements Movable, Damageable
         return "@" + this.enemyType.getName();
     }
 
-
+    /**
+     * This function creates the enemyID
+     * @return enemy ID
+     */
     public String generateID(){
-        return getEnemyMapCoordinates().toString() + " | " + getPosition();
+        return getPosition().getZoneCoordinates().toString() + " | " + getPosition().getCellCoordinates();
     }
-
-
-
-
 
 
 }

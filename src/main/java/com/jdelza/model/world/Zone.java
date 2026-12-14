@@ -3,6 +3,7 @@ package com.jdelza.model.world;
 import com.jdelza.model.characters.Enemy;
 import com.jdelza.model.characters.Player;
 import com.jdelza.model.entities.Coordinates;
+import com.jdelza.model.entities.Position;
 import com.jdelza.model.items.Item;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.Dimensions;
@@ -79,8 +80,8 @@ public class Zone {
 
     public Item itemInTheShopCell(Player player, Directions direction) {
 
-        int newX = player.getPosition().getX() + direction.getX();
-        int newY = player.getPosition().getY() + direction.getY();
+        int newX = player.getPosition().getCellCoordinates().getX() + direction.getX();
+        int newY = player.getPosition().getCellCoordinates().getY() + direction.getY();
 
         boolean isInBound = newX >= 0 && newX < Dimensions.ZONE_COLUMNS.get() && newY >= 0 && newY < Dimensions.ZONE_ROWS.get();
 
@@ -94,11 +95,11 @@ public class Zone {
 
     public Item itemInTheSamePlayerCell(Player player){
 
-        boolean isInBound = player.getPosition().getX() >= 0 && player.getPosition().getX() < Dimensions.ZONE_COLUMNS.get() &&
-                player.getPosition().getY() >= 0 && player.getPosition().getY() < Dimensions.ZONE_ROWS.get();
+        boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
+                player.getPosition().getCellCoordinates().getY() >= 0 && player.getPosition().getCellCoordinates().getY() < Dimensions.ZONE_ROWS.get();
 
         if (isInBound) {
-            return this.getTile(new Coordinates(player.getPosition().getX(), player.getPosition().getY())).getItem();
+            return this.getTile(new Coordinates(player.getPosition().getCellCoordinates().getX(), player.getPosition().getCellCoordinates().getY())).getItem();
         }
 
         return null;
@@ -106,13 +107,13 @@ public class Zone {
 
     public void removeItem(Player player){
 
-        boolean isInBound = player.getPosition().getX() >= 0 && player.getPosition().getX() < Dimensions.ZONE_COLUMNS.get() &&
-                player.getPosition().getY() >= 0 && player.getPosition().getY() < Dimensions.ZONE_ROWS.get();
+        boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
+                player.getPosition().getCellCoordinates().getY() >= 0 && player.getPosition().getCellCoordinates().getY() < Dimensions.ZONE_ROWS.get();
 
 
         if (isInBound) {
 
-            Item itemInTheNextCell = this.getTile(new Coordinates(player.getPosition().getX(),player.getPosition().getY())).getItem();
+            Item itemInTheNextCell = this.getTile(new Coordinates(player.getPosition().getCellCoordinates().getX(),player.getPosition().getCellCoordinates().getY())).getItem();
 
             Arrays.stream(this.getZone()).flatMap(Arrays::stream).forEach(t-> {
                 if(itemInTheNextCell != null && t.getItem() != null){
@@ -167,6 +168,24 @@ public class Zone {
     public void removeWeapon(Weapon weapon){
         this.weapons.remove(weapon);
     }
+
+
+    public boolean isIsideBorders(int x, int y){
+        return x >= 0 && x < getZone()[0].length
+                && y >= 0 && y< getZone().length;
+    }
+
+    public boolean isInsideBorders(Coordinates coordinates){
+        return coordinates.getX() >= 0 && coordinates.getX() < getZone()[0].length
+                && coordinates.getY() >= 0 && coordinates.getY() < getZone().length;
+    }
+
+
+    public boolean isAtBorders(Coordinates coordinates){
+        return coordinates.getX() == 0 || coordinates.getX() == getZone()[0].length-1
+         || coordinates.getY() == 0 || coordinates.getY() == getZone().length-1;
+    }
+
 
 
     @Override

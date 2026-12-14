@@ -88,13 +88,13 @@ public abstract class GameMap {
      */
     public boolean shouldPlayerChangeZone(Directions direction, Player player){
         //top border
-        return player.getPosition().getY() == 0 && direction == Directions.UP ||
+        return player.getPosition().getCellCoordinates().getY() == 0 && direction == Directions.UP ||
                 //left border
-                player.getPosition().getX() == 0 && direction == Directions.LEFT ||
+                player.getPosition().getCellCoordinates().getX() == 0 && direction == Directions.LEFT ||
                 //bottom border
-                player.getPosition().getY() == Dimensions.ZONE_ROWS.get()-1 && direction == Directions.DOWN ||
+                player.getPosition().getCellCoordinates().getY() == Dimensions.ZONE_ROWS.get()-1 && direction == Directions.DOWN ||
                 //right border
-                player.getPosition().getX() == Dimensions.ZONE_COLUMNS.get()-1 && direction == Directions.RIGHT;
+                player.getPosition().getCellCoordinates().getX() == Dimensions.ZONE_COLUMNS.get()-1 && direction == Directions.RIGHT;
 
     }
 
@@ -104,16 +104,16 @@ public abstract class GameMap {
     public boolean shouldPlayerChangeDungeonZone(Directions direction, Player player){
 
         //top border
-        boolean border =  (player.getPosition().getY() == 1 && direction == Directions.UP ||
+        boolean border =  (player.getPosition().getCellCoordinates().getY() == 1 && direction == Directions.UP ||
                 //left border
-                player.getPosition().getX() == 1 && direction == Directions.LEFT ||
+                player.getPosition().getCellCoordinates().getX() == 1 && direction == Directions.LEFT ||
                 //bottom border
-                player.getPosition().getY() == Dimensions.ZONE_ROWS.get()-2 && direction == Directions.DOWN ||
+                player.getPosition().getCellCoordinates().getY() == Dimensions.ZONE_ROWS.get()-2 && direction == Directions.DOWN ||
                 //right border
-                player.getPosition().getX() == Dimensions.ZONE_COLUMNS.get()-2 && direction == Directions.RIGHT);
+                player.getPosition().getCellCoordinates().getX() == Dimensions.ZONE_COLUMNS.get()-2 && direction == Directions.RIGHT);
 
-        int nextCurrentMapX = player.getPlayerMapPosition().getX() + direction.getX();
-        int nextCurrentMapY = player.getPlayerMapPosition().getY() + direction.getY();
+        int nextCurrentMapX = player.getPosition().getZoneCoordinates().getX() + direction.getX();
+        int nextCurrentMapY = player.getPosition().getZoneCoordinates().getY() + direction.getY();
 
         boolean inBound = nextCurrentMapX >= 0 && nextCurrentMapX < getMap()[0].length && nextCurrentMapY >=0 && nextCurrentMapY < getMap().length;
 
@@ -128,7 +128,7 @@ public abstract class GameMap {
     public boolean hasPlayerShouldReturnToOverworld(Player player){
 
         if(this instanceof Environment env){
-            boolean isExit = env.getExitPosition().stream().anyMatch(p-> p.equals(new Position(player.getPlayerMapPosition(), player.getPosition())));
+            boolean isExit = env.getExitPosition().stream().anyMatch(p-> p.equals(new Position(player.getPosition().getZoneCoordinates(), player.getPosition().getCellCoordinates())));
             return isExit && player.getPlayerDirection() == Directions.DOWN;
         }
 
@@ -138,11 +138,11 @@ public abstract class GameMap {
 
     public Environment getEnvironment(Player player, Directions direction){
 
-        int newX = player.getPosition().getX()+direction.getX();
-        int newY = player.getPosition().getY()+direction.getY();
+        int newX = player.getPosition().getCellCoordinates().getX()+direction.getX();
+        int newY = player.getPosition().getCellCoordinates().getY()+direction.getY();
 
         if (newX >= 0 && newX < Dimensions.ZONE_COLUMNS.get() && newY >= 0 && newY < Dimensions.ZONE_ROWS.get()){
-            return this.getZone(player.getPlayerMapPosition()).getTile(new Coordinates(newX, newY)).getEnvironment();
+            return this.getZone(player.getPosition().getZoneCoordinates()).getTile(new Coordinates(newX, newY)).getEnvironment();
 
         }
 
@@ -158,14 +158,17 @@ public abstract class GameMap {
     */
     public boolean isPlayerAtTheBorderOfTheMap(Directions direction, Player player){
 
-            boolean up    = direction == Directions.UP && player.getPosition().getY() == 0 && player.getPlayerMapPosition().getY()-1 <= 0;
-            boolean down  = direction == Directions.DOWN && player.getPosition().getY() == Dimensions.ZONE_ROWS.get()-1 && player.getPlayerMapPosition().getY()+1 >= getMap().length;
-            boolean left  = direction == Directions.LEFT && player.getPosition().getX() == 0 &&  player.getPlayerMapPosition().getX()-1 <= 0;
-            boolean right = direction == Directions.RIGHT && player.getPosition().getX() == Dimensions.ZONE_COLUMNS.get()-1 && player.getPlayerMapPosition().getX()+1 >= getMap()[0].length;
+            boolean up    = direction == Directions.UP && player.getPosition().getCellCoordinates().getY() == 0 && player.getPosition().getZoneCoordinates().getY()-1 <= 0;
+            boolean down  = direction == Directions.DOWN && player.getPosition().getCellCoordinates().getY() == Dimensions.ZONE_ROWS.get()-1 && player.getPosition().getZoneCoordinates().getY()+1 >= getMap().length;
+            boolean left  = direction == Directions.LEFT && player.getPosition().getCellCoordinates().getX() == 0 &&  player.getPosition().getZoneCoordinates().getX()-1 <= 0;
+            boolean right = direction == Directions.RIGHT && player.getPosition().getCellCoordinates().getX() == Dimensions.ZONE_COLUMNS.get()-1 && player.getPosition().getZoneCoordinates().getX()+1 >= getMap()[0].length;
 
             return up || down || left || right;
 
     }
+
+
+
 
 
     public void addRupiesInToTheMap(EnemyType enemyType, Position enemyLastPosition){
@@ -174,7 +177,7 @@ public abstract class GameMap {
         switch (enemyType){
             case OCTOROK -> {rupies = 1;}
             case TEKTITE -> {rupies = 2;}
-            case MOLBLIN -> {rupies = 3;}
+            case GORYA -> {rupies = 3;}
             default -> {rupies = 0;}
         }
         /*
