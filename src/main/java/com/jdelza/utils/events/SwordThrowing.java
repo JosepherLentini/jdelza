@@ -1,15 +1,14 @@
 package com.jdelza.utils.events;
 
-import com.jdelza.model.characters.Player;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.Directions;
-import com.jdelza.utils.enums.StartEndStatus;
+import com.jdelza.utils.enums.GameStatus;
 
 public class SwordThrowing {
 
     private Directions direction;
-    private StartEndStatus status;
+    private GameStatus status;
 
     //Coordinates
     private Coordinates swordZoneCoordinates;
@@ -18,7 +17,7 @@ public class SwordThrowing {
     //Weapon
     private Weapon playerWeapon;
 
-    public SwordThrowing(/*Weapon playerWeapon*/ Directions direction, StartEndStatus status) {
+    public SwordThrowing(/*Weapon playerWeapon*/ Directions direction, GameStatus status) {
 
         this.direction = direction;
         this.status = status;
@@ -35,7 +34,7 @@ public class SwordThrowing {
     public Directions getDirection() {
         return direction;
     }
-    public StartEndStatus getStatus() {return status;}
+    public GameStatus getStatus() {return status;}
     //public Coordinates getSwordZoneCoordinates() {return swordZoneCoordinates;}
     //public Coordinates getSwordMapCoordinates() {return swordMapCoordinates;}
     //public Weapon getPlayerWeapon() {return playerWeapon;}

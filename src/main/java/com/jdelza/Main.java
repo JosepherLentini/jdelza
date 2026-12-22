@@ -2,9 +2,11 @@ package com.jdelza;
 
 
 import com.jdelza.controller.GameController;
+import com.jdelza.controller.GameOverController;
 import com.jdelza.controller.StartController;
 import com.jdelza.controller.UserController;
 import com.jdelza.model.GameModel;
+import com.jdelza.model.GameOverModel;
 import com.jdelza.model.StartModel;
 import com.jdelza.model.UserModel;
 import com.jdelza.model.characters.Player;
@@ -36,8 +38,6 @@ public class Main extends Application{
     @Override
     public void start(Stage stage) throws Exception {
 
-
-
         //Game data
         GameDataStorage gameDataStorage = new GameDataStorage();
         Player player = Player.getPlayerInstance();
@@ -45,9 +45,10 @@ public class Main extends Application{
 
         GameModel gameModel = new GameModel(player, gameDataStorage);
         UserModel userModel = new UserModel(gameDataStorage);
+        GameOverModel gameOverModel = new GameOverModel();
 
 
-        MainView main = new MainView(gameModel);
+        MainView main = new MainView();
         //UserView userView = new UserView();
 
         GameController  gameController  = new GameController(gameModel, main.getGameView());
@@ -55,12 +56,12 @@ public class Main extends Application{
         //Initializing userController
         UserController userController = new UserController(userModel, main.getUserView());
 
+        //Initializing gameOverController
+        GameOverController gameOverController = new GameOverController(gameOverModel, main.getGameOverView());
 
         StartModel startModel  = new StartModel(main, gameController);
         StartController startController = new StartController(main.getStartView(), gameController, startModel);
         main.addObserver(startController);
-
-
 
         //OBSERVERS INITIALIZATION
 
@@ -74,21 +75,33 @@ public class Main extends Application{
             //GameView observers
             main.getGameView().addObserver(gameController);
 
+            //GameOverView observers
+            //main.getGameOverView().addObserver(gameOverController);
+
+            //GameModel observers
+            gameModel.addObserver(main);
+            gameModel.addObserver(main.getUserView());
+
+            //GameOverModel observers
+            gameOverModel.addObserver(main.getGameOverView());
+            gameOverModel.addObserver(main);
+            gameOverModel.addObserver(gameController);
+            //gameOverModel.addObserver(userController);
+
+
 
         StackPane root = main.getMainScreen();
         root.setStyle( "-fx-background-color: black;");
 
-
         // Prende l'altezza visibile dello schermo principale (escludendo la barra delle applicazioni)
         double bounds = Screen.getPrimary().getVisualBounds().getHeight();
-
 
         Scene scene = new Scene(root);
 
         stage.setScene(scene);
         stage.setTitle("Jdelza");
         stage.setMaximized(true);
-        //stage.setResizable(false);
+
         stage.centerOnScreen();
 
 

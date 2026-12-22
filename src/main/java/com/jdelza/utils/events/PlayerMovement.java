@@ -8,11 +8,13 @@ public class PlayerMovement {
 
 
     private Directions direction;
+    private boolean injuring;
 
 
-    public PlayerMovement(Directions direction) {
+    public PlayerMovement(Directions direction, boolean injuring) {
 
         this.direction = direction;
+        this.injuring = injuring;
     }
 
 
@@ -20,6 +22,5 @@ public class PlayerMovement {
     public Directions getDirection() {
         return direction;
     }
-
-
+    public boolean isInjuring() {return injuring;}
 }

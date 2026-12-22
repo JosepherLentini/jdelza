@@ -32,18 +32,15 @@ public class GoryaView extends EnemyView{
             walkingImage.put(dir, images);
 
         }
-
+        /*
         tileImageView = new ImageView();
         tileImageView.setFitWidth(super.getTileWidth());
         tileImageView.setFitHeight(super.getTileHeight());
+         */
+
         tileImageView.setImage(new Image("com/jdelza/view/assets/enemies/gorya/GORYA_DOWN_1.png"));
 
-
-        tileImageView.setSmooth(false);
-
         this.getChildren().add(tileImageView);
-
-
 
     }
 

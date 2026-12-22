@@ -60,7 +60,11 @@ public class StatusWeaponBar extends StackPane {
      * When player take sword, this function will show the sword in the box
      */
     public void addSword(){
-        swordBox.getChildren().add(swordImageVIew);
+        if(!swordBox.getChildren().contains(swordImageVIew))swordBox.getChildren().add(swordImageVIew);
+    }
+
+    public void removeSword(){
+         swordBox.getChildren().remove(swordImageVIew);
     }
 
 

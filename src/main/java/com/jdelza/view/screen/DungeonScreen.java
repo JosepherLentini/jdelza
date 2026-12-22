@@ -11,9 +11,6 @@ import javafx.scene.layout.Pane;
 
 public class DungeonScreen extends Pane implements EnvironmentSwitcher {
 
-    private final double larghezzaMappa = Dimensions.MAP_WIDTH.get();
-    private final double altezzaMappa = Dimensions.MAP_HEIGHT.get();
-
     private Level dungeonLevel;
     private PlayerView playerView;
 
@@ -21,10 +18,10 @@ public class DungeonScreen extends Pane implements EnvironmentSwitcher {
         this.dungeonLevel = dungeonLevel;
         this.playerView = playerView;
 
-        this.setPrefSize(larghezzaMappa, altezzaMappa);
-
-        this.setMinSize(this.larghezzaMappa, this.altezzaMappa);
-        this.setMaxSize(this.larghezzaMappa, this.altezzaMappa);
+        //Set class sizes
+        this.setPrefSize(Dimensions.MAP_WIDTH.get(), Dimensions.MAP_HEIGHT.get());
+        this.setMinSize(Dimensions.MAP_WIDTH.get(), Dimensions.MAP_HEIGHT.get());
+        this.setMaxSize(Dimensions.MAP_WIDTH.get(), Dimensions.MAP_HEIGHT.get());
 
         drawDungeon(dungeonLevel);
 

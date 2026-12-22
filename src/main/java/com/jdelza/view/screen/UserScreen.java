@@ -34,8 +34,6 @@ public class UserScreen extends VBox {
     private final String registrationImagePath = "com/jdelza/view/assets/user_section/REGISTER_TITLE.png";
 
 
-
-
     public UserScreen() {
 
         //this.setFocusTraversable(true);
@@ -63,16 +61,13 @@ public class UserScreen extends VBox {
         this.setMaxSize(Dimensions.RENDER_SCREEN_WIDTH.get(), Dimensions.RENDER_SCREEN_HEIGHT.get());
         this.setMinSize(Dimensions.RENDER_SCREEN_WIDTH.get(), Dimensions.RENDER_SCREEN_HEIGHT.get());
 
-
         Pane title = new Pane();
         title.setPrefSize(Dimensions.RENDER_SCREEN_WIDTH.get(), 104); //704
         title.setMaxSize(Dimensions.RENDER_SCREEN_WIDTH.get(), 104);
         title.setMinSize(Dimensions.RENDER_SCREEN_WIDTH.get(), 104);
 
-
         this.titleImageView = new ImageView(new Image(selectImagePath));
         title.getChildren().add(titleImageView);
-
 
         this.getChildren().addAll(title, this.userSelcet);
 
@@ -120,7 +115,5 @@ public class UserScreen extends VBox {
         this.userSelcet.requestFocus();
         this.setFocusTraversable(true);
     }
-
-
 
 }

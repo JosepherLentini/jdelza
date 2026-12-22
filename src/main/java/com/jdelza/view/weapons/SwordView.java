@@ -33,11 +33,11 @@ public class SwordView extends WeaponView{
         super(weaponID);
 
         this.swordImageView  = new ImageView();
-        swordImageView.setImage(new Image("file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/OKTOROCK_WEAPON.png"));
+        swordImageView.setImage(new Image("com/jdelza/view/assets/weapons/ROCK.png"));
 
         for (Directions dir : Directions.values()) {
 
-            String path = "file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/SWORD/SWORD_THROWING_";
+            String path = "com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_";
             //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/player/";
             Image[] images = new Image[2];
 
@@ -109,10 +109,10 @@ public class SwordView extends WeaponView{
 
 
     public void swordCollision(Pane ow,/* WeaponView wv*/PlayerView player){
-        String leftUpCollisionPath = "file:///C:/Users/Giuseppe Lentini/Downloads/SWORD_COLLISION_LEFT_UP_1.png";
-        String leftDownCollisionPath = "file:///C:/Users/Giuseppe Lentini/Downloads/SWORD_COLLISION_LEFT_DOWN_1.png";
-        String rightUpCollisionPath = "file:///C:/Users/Giuseppe Lentini/Downloads/SWORD_COLLISION_RIGHT_UP_1.png";
-        String rightDownCollisionPath = "file:///C:/Users/Giuseppe Lentini/Downloads/SWORD_COLLISION_RIGHT_DOWN_1.png";
+        String leftUpCollisionPath = "com/jdelza/view/assets/weapons/sword/SWORD_COLLISION_LEFT_UP_1.png";
+        String leftDownCollisionPath = "com/jdelza/view/assets/weapons/sword/SWORD_COLLISION_LEFT_DOWN_1.png";
+        String rightUpCollisionPath = "com/jdelza/view/assets/weapons/sword/SWORD_COLLISION_RIGHT_UP_1.png";
+        String rightDownCollisionPath = "com/jdelza/view/assets/weapons/sword/SWORD_COLLISION_RIGHT_DOWN_1.png";
 
         StackPane lU = new StackPane();
         StackPane lD = new StackPane();

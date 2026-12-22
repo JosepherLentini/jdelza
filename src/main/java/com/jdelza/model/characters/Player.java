@@ -19,14 +19,12 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * This class define the player of the game
  */
-public class Player extends Entity implements Movable, Damageable {
+public class Player extends Entity implements Damageable {
 
 
     //Instance
     static Player playerInstance;           //Player instance because class Player is a Singleton
 
-    //Position
-    private Coordinates playerMapPosition;  //Player Map coordinates
 
     //Direction
     private Directions playerDirection;
@@ -36,14 +34,11 @@ public class Player extends Entity implements Movable, Damageable {
     private double totalLives;              //Player maximum number of lives
     private double livesLeft;               //Player number of lives remaining
 
-
     //Score
     private int score;
 
-
     //Items
     private int numberOfRupies;
-
 
     //Injure
     private boolean hasPlayerInjuring;
@@ -59,15 +54,14 @@ public class Player extends Entity implements Movable, Damageable {
 
 
     /**
-     * Contructor
-     *
+     * Constructor
      * @param playerPosition player zone position expressed by Coordinates
      */
     private Player(Position playerPosition) {
         super(playerPosition);
 
         //Position initialization
-        this.playerMapPosition = playerMapPosition;
+
 
 
         //Direction initialization
@@ -110,22 +104,18 @@ public class Player extends Entity implements Movable, Damageable {
 
     //Get methods
     public int getNumberOfRupies() {return numberOfRupies;}
-    //public Coordinates getPlayerMapPosition() {return playerMapPosition;}
     public Directions getPlayerDirection() {return playerDirection;}
     public boolean isHasPlayerInjuring() {return hasPlayerInjuring;}
     public boolean isAttacking() {return attacking;}
     public Weapon getPlayerWeapon() {return playerWeapon;}
     public boolean isWeaponThrowing() {return weaponThrowing;}
     public boolean isTakingItem() {return takingItem;}
-    public boolean isMoving() { return isMoving; }
     public double getTotalLives() {return totalLives;}
     public double getLivesLeft() {return livesLeft;}
     public int getScore() {return this.score;}
 
     //Set methods
-    public void setNumberOfRupies(int numberOfRupies) {this.numberOfRupies = numberOfRupies;}
-    public void setPlayerMapPosition(Coordinates playerMapPosition) {this.playerMapPosition = playerMapPosition;}
-    public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
+    public void setNumberOfRupies(int numberOfRupies) {this.numberOfRupies = numberOfRupies;}public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
     public void setMoving(boolean moving) { isMoving = moving; }
     public void setHasPlayerInjuring(boolean hasPlayerInjuring) {this.hasPlayerInjuring = hasPlayerInjuring;}
 
@@ -133,26 +123,27 @@ public class Player extends Entity implements Movable, Damageable {
     public void setPlayerWeapon(Weapon playerWeapon) {this.playerWeapon = playerWeapon;}
     public void setWeaponThrowing(boolean weaponThrowing) {this.weaponThrowing = weaponThrowing;}
     public void setTakingItem(boolean takingItem) {this.takingItem = takingItem;}
-    public void setTotalLives(double totalLives) {this.totalLives = totalLives;}
     public void setLivesLeft(double livesLeft) {this.livesLeft = livesLeft;}
     public void setScore(int score) {this.score = score;}
 
 
-
-
+    /**
+     * This method allows you to change the current zone when the player is at the edge of it
+     * and wants to move on to the next one, or when the player is near a door that leads to another zone.
+     * @param direction current player direction
+     * @param env the environment in which the player currently finds themselves
+     */
     public void changeZone(Directions direction, Environment env){
 
         int dungeonAddPosition = env.getEnvironmentType() == EnvironmentType.DUNGEON ? 1 : 0;
 
         switch (direction){
             case UP: {
-
                 getPosition().setCellCoordinates(new Coordinates(getPosition().getCellCoordinates().getX(), Dimensions.ZONE_ROWS.get()-1  - dungeonAddPosition ));
                 getPosition().getZoneCoordinates().setY(getPosition().getZoneCoordinates().getY()-1);
 
             }; break;
             case DOWN:{
-
 
                 getPosition().setCellCoordinates(
                         new Coordinates(getPosition().getCellCoordinates().getX(), dungeonAddPosition)
@@ -162,7 +153,6 @@ public class Player extends Entity implements Movable, Damageable {
             }; break;
             case LEFT:{
 
-
                 getPosition().setCellCoordinates(
                         new Coordinates(Dimensions.ZONE_COLUMNS.get()-1-dungeonAddPosition, getPosition().getCellCoordinates().getY())
                 );
@@ -171,7 +161,6 @@ public class Player extends Entity implements Movable, Damageable {
 
             }; break;
             case RIGHT:{
-
 
                 getPosition().setCellCoordinates(
                         new Coordinates(dungeonAddPosition, getPosition().getCellCoordinates().getY())
@@ -295,12 +284,13 @@ public class Player extends Entity implements Movable, Damageable {
                 nextWeaponCoordinates
         ));
 
-        //Set the weapon’s coordinates on the MAP
-        //getPlayerWeapon().setWeaponMapPosition(getPosition().getZoneCoordinates());
     }
 
 
-
+    /**
+     * This method allows the player to collect items
+     * @param item item to collect
+     */
     public void takeItem(Item item) {
         if (item != null) {
 
@@ -315,6 +305,10 @@ public class Player extends Entity implements Movable, Damageable {
         }
     }
 
+    /**
+     * This method adds the number of remaining lives to the number of lives provided as input.
+     * @param numberOfLives lives to add
+     */
     public void incrementsLeftLives(double numberOfLives){
 
         double livesSum = numberOfLives + getLivesLeft();
@@ -326,10 +320,11 @@ public class Player extends Entity implements Movable, Damageable {
         }
     }
 
-
-
-    @Override
-    public void move(Directions direction) {
+    /**
+     * This method moves the player to the next position indicated by the input direction
+     * @param direction current player direction
+     */
+    public void movePlayer(Directions direction) {
         //set player direction
         setPlayerDirection(direction);
 
@@ -348,10 +343,6 @@ public class Player extends Entity implements Movable, Damageable {
         );
 
     }
-
-    @Override
-    public void move(Zone currentZone) {}
-
 
     @Override
     public void takeDamage(DamageType damageType) {

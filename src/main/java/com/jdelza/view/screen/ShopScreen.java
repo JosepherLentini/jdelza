@@ -43,9 +43,7 @@ public class ShopScreen extends Pane {
         costBox.setLayoutY(Dimensions.TILE_HEIGT.get()*6.5);
 
 
-
-
-        ImageView iw = new ImageView(new Image("file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/Shop.png"));
+        ImageView iw = new ImageView(new Image("com/jdelza/view/assets/shop/shop.png"));
 
         iw.setFitHeight(altezzaMappa);
         iw.setFitWidth(larghezzaMappa);

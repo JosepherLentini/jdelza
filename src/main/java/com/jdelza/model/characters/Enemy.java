@@ -43,7 +43,7 @@ public abstract class Enemy extends Entity implements Damageable {
      * @param enemyPosition     enemy type Coordinates position
      * @param enemyType     the typo ef the enemy which contains specifics enemy properties
      */
-    public Enemy(Position enemyPosition, EnemyType enemyType /*Weapon enemyWeapon*/) {
+    public Enemy(Position enemyPosition, EnemyType enemyType) {
         super(enemyPosition);
         this.lifePoints = enemyType.getLifePoints();
         this.damageType = enemyType.getCollisionDamage();

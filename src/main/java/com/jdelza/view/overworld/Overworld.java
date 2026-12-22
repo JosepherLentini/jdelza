@@ -57,11 +57,14 @@ public class Overworld extends Pane {
         int x = position.getZoneCoordinates().getX();
         int y = position.getZoneCoordinates().getY();
 
-        this.setLayoutX(-x * Dimensions.MAP_WIDTH.get());
-        this.setLayoutY(-y * Dimensions.MAP_HEIGHT.get());
+        //this.setLayoutX(-x * Dimensions.MAP_WIDTH.get());
+        //this.setLayoutY(-y * Dimensions.MAP_HEIGHT.get());
 
-        this.setTranslateX(0);
-        this.setTranslateY(0);
+        //this.setTranslateX(0);
+        //this.setTranslateY(0);
+
+        this.setTranslateX(-x * Dimensions.MAP_WIDTH.get());
+        this.setTranslateY(-y * Dimensions.MAP_HEIGHT.get());
     }
 
 

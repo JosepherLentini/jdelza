@@ -5,6 +5,7 @@ import com.jdelza.model.enemies.Tektite;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Entity;
 import com.jdelza.model.entities.Position;
+import com.jdelza.model.weapons.Weapon;
 import com.jdelza.model.world.WorldMap;
 import com.jdelza.utils.enums.EnemyType;
 import com.jdelza.utils.enums.GameColor;
@@ -19,8 +20,12 @@ public class PlayerInitializationData {
     private List<Coordinates> excludedZones;
     private String playerName;
 
-    private int playerPoints;
-    private Position playerStartPosition;
+    private double playerLives;
+    private int playerScore;
+    private int numberOfRupies;
+    private Weapon playerWeapon;
+    private Position playerPosition;
+
     private boolean playerRegistered = false;
 
 
@@ -29,28 +34,40 @@ public class PlayerInitializationData {
         this.worldMap = new WorldMap();
         this.excludedZones = generateExcludedZone();
 
+        this.playerWeapon = null;
+        this.playerScore = 0;
+        this.numberOfRupies = 0;
+        this.playerLives = 3.0;
+        this.playerPosition = new Position(new Coordinates(7,7), new Coordinates(7,7));
+
         generate(EnemyType.OCTOROK, 3, 4, 4, 7, 14);
         generate(EnemyType.TEKTITE, 3, 0, 2, 3, 9);
 
     }
 
-    /**
-     * Player name
-     * @return player name
-     */
+    //Get methods
     public String getPlayerName() {
         return playerName;
     };
     public boolean isPlayerRegistered() {return playerRegistered;}
+    public int getNumberOfRupies() {return numberOfRupies;}
+    public int getPlayerScore() {return playerScore;}
+    public Weapon getPlayerWeapon() {return playerWeapon;}
+    public double getPlayerLives() {return playerLives;}
+    public Position getPlayerPosition() {return playerPosition;}
 
-    /**
-     * Player name
-     * @param playerName name of the player
-     */
+
+    //Set methods
     public void setPlayerName(String playerName) {
         this.playerName = playerName;
     }
     public void setPlayerRegistered(boolean registered) {this.playerRegistered = registered;}
+    public void setPlayerWeapon(Weapon playerWeapon) {this.playerWeapon = playerWeapon;}
+    public void setNumberOfRupies(int numberOfRupies) {this.numberOfRupies = numberOfRupies;}
+    public void setPlayerScore(int playerScore) {this.playerScore = playerScore;}
+    public void setWorldMap(WorldMap worldMap) {this.worldMap = worldMap;}
+    public void setPlayerLives(double playerLives) {this.playerLives = playerLives;}
+    public void setPlayerPosition(Position playerPosition) {this.playerPosition = playerPosition;}
 
     /**
      * This function return a list of zone which enemy can't appear in the gamemap
@@ -168,6 +185,7 @@ public class PlayerInitializationData {
     public WorldMap getWorldMap() {
         return worldMap;
     }
+
 
 
 

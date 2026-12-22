@@ -6,22 +6,21 @@ package com.jdelza.model.entities;
 public abstract class Entity {
     private Position position;
 
-
+    /**
+     * Entity constructor
+     * @param position entity position
+     */
     public Entity(Position position) {
         this.position = position;
     }
 
     //Get methods
-    //public Coordinates getCoordinates() {return coordinates;}
-
-    //Set methods
-   // public void setPosition(Coordinates position) {this.coordinates = position;}
-
-
     public Position getPosition() {
         return position;
     }
 
+
+    //Set methods
     public void setPosition(Position position) {
         this.position = position;
     }

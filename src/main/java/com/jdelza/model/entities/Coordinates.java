@@ -2,9 +2,17 @@ package com.jdelza.model.entities;
 
 import java.util.Objects;
 
+/**
+ * This class represents a pair of coordinates (x, y) in two-dimensional space.
+ */
 public class Coordinates {
     private int x,y;
 
+    /**
+     * Coordinates constructor
+     * @param x row coordinate
+     * @param y column coordinate
+     */
     public Coordinates(int x, int y) {
         this.x = x;
         this.y = y;

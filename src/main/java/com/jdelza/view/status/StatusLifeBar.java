@@ -59,6 +59,7 @@ public class StatusLifeBar extends VBox {
 
 
     public void drawHearts(double totalLives, double livesLeft){
+
         //remove all children to reset
         this.lifeIndicator.getChildren().clear();
 

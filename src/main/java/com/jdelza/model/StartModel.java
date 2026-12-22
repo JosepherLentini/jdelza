@@ -1,6 +1,7 @@
 package com.jdelza.model;
 
 import com.jdelza.controller.GameController;
+import com.jdelza.utils.enums.Events;
 import com.jdelza.view.MainView;
 
 import java.util.Observable;
@@ -22,21 +23,22 @@ public class StartModel extends Observable  {
         if (!storyScreen){
             goToStoryScene();
         }else{
-            System.out.println("annamo");
             goToUsersScene();
         }
     }
 
     private void goToUsersScene(){
         setChanged();
-        //notifyObservers("START_GAME");
-        notifyObservers("USER");
+
+        //notifyObservers("USER");
+        notifyObservers(Events.GO_TO_USER_SCREEN);
 
     }
 
     private void goToStoryScene(){
         setChanged();
-        notifyObservers("STORY");
+        //notifyObservers("STORY");
+        notifyObservers(Events.GO_TO_STORY_SCREEN);
 
     }
 

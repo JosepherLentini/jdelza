@@ -41,6 +41,7 @@ public class OctorockView extends EnemyView{
         String path = "com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_" + enemyDirection.name() +"_0.png";
         //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/OKTOROCK_BLUE_DOWN_0.png";
 
+        /*
         tileImageView = new ImageView();
         tileImageView.setImage(new Image(path));
 
@@ -48,9 +49,10 @@ public class OctorockView extends EnemyView{
         tileImageView.setFitHeight(super.getTileHeight());
         tileImageView.setSmooth(false);
 
+         */
+
+        tileImageView.setImage(new Image(path));
         this.getChildren().add(tileImageView);
-
-
 
     }
 

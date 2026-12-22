@@ -1,5 +1,9 @@
 package com.jdelza.model.game_data;
 
+import com.jdelza.model.characters.Player;
+import com.jdelza.model.entities.Coordinates;
+import com.jdelza.model.entities.Position;
+import com.jdelza.model.world.WorldMap;
 import com.jdelza.utils.enums.PlayerID;
 
 import java.io.IOException;
@@ -12,8 +16,6 @@ public class GameDataStorage {
     private PlayerInitializationData PLAYER_1;
     private PlayerInitializationData PLAYER_2;
     private PlayerInitializationData PLAYER_3;
-
-
 
 
 
@@ -46,15 +48,19 @@ public class GameDataStorage {
 
     }
 
-
+    //Get methods
     public PlayerInitializationData getSelectedPlayerData(){
         return getPlayerData(selectedPlayer);
     }
+    public PlayerID getSelectedPlayer() {return selectedPlayer;}
 
-
+    //Set methods
     public void setSelectedPlayer(PlayerID selectedPlayer) {
         this.selectedPlayer = selectedPlayer;
     }
+
+
+
 
 
     public void setSelectedPlayer(int id) {
@@ -66,6 +72,25 @@ public class GameDataStorage {
         };
 
         this.playerSelectedIndex = id;
+    }
+
+
+    public void saveGame(Player player, WorldMap map){
+        getSelectedPlayerData().setPlayerPosition(new Position(new Coordinates(7,7), new Coordinates(7,7)));
+        getSelectedPlayerData().setWorldMap(map);
+        getSelectedPlayerData().setPlayerScore(player.getScore());
+        getSelectedPlayerData().setNumberOfRupies(player.getNumberOfRupies());
+        getSelectedPlayerData().setPlayerWeapon(player.getPlayerWeapon());
+    }
+
+
+    public void retry() throws IOException {
+        switch (selectedPlayer) {
+            case PLAYER_1 -> this.PLAYER_1 = new PlayerInitializationData();
+            case PLAYER_2 -> this.PLAYER_2 = new PlayerInitializationData();
+            case PLAYER_3 -> this.PLAYER_3 = new PlayerInitializationData();
+
+        };
     }
 
 }

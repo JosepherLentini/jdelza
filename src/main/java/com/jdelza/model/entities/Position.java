@@ -10,15 +10,21 @@ import java.util.Objects;
  * Both are therefore required.
  */
 public class Position {
+
     private Coordinates zoneCoordinates;
     private Coordinates cellCoordinates;
 
+    /**
+     * Position constructor
+     * @param zoneCoordinates coordinate that locates the zone
+     * @param cellCoordinates coordinate that identifies a cell in a zone
+     */
     public Position(Coordinates zoneCoordinates, Coordinates cellCoordinates) {
         this.zoneCoordinates = zoneCoordinates;
         this.cellCoordinates = cellCoordinates;
     }
 
-
+    //Get methods
     public Coordinates getZoneCoordinates() {
         return zoneCoordinates;
     }
@@ -26,6 +32,7 @@ public class Position {
         return cellCoordinates;
     }
 
+    //Set methods
     public void setZoneCoordinates(Coordinates zoneCoordinates) {this.zoneCoordinates = zoneCoordinates;}
     public void setCellCoordinates(Coordinates cellCoordinates) {this.cellCoordinates = cellCoordinates;}
 

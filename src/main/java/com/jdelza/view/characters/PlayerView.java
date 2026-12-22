@@ -6,6 +6,7 @@ import com.jdelza.utils.enums.Directions;
 import com.jdelza.utils.enums.Dimensions;
 import com.jdelza.view.items_objects.ItemView;
 import com.jdelza.view.weapons.SwordView;
+import javafx.animation.AnimationTimer;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -19,13 +20,13 @@ import java.util.Map;
 public class PlayerView extends CharacterView {
 
 
-    private ImageView tileImageView;             //Player imageView
+    //private final ImageView tileImageView;             //Player imageView
     boolean frame = false;                      //This is used to switch player movement image
     boolean colorFrame = false;
 
     //Sword
     SwordView playerSword = new SwordView("PLAYER_WEAPON");
-    SwordView throwingWeapon =  new SwordView("PLAYER_THROW_WEAPON");
+    SwordView throwingWeapon = new SwordView("PLAYER_THROW_WEAPON");
 
     //Images
     private Map<Directions, Image[]> walkingImage = new HashMap<>();    //Key: direction, Value: Image of direction
@@ -33,26 +34,26 @@ public class PlayerView extends CharacterView {
     private Map<Directions, Image[]> playerAttackImages = new HashMap<>();
     private Map<Directions, Image[]> swordAttackImages = new HashMap<>();
 
-    //events
-    private boolean injuring = false;
-    private boolean attacking = false;
-
-
     //Direction
     private Directions playerDirection;
+
+    //Animations
+    private final AnimationTimer gameOverAnimation;
 
 
     public PlayerView() {
 
+        this.gameOverAnimation = playerGameOverAnimation();
+
         for (Directions dir : Directions.values()) {
 
             String path = "com/jdelza/view/assets/player/player_walk/";
-                        //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/player/";
+            //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/player/";
             Image[] images = new Image[2];
 
             for (int i = 1; i < 3; i++) {
 
-                images[i - 1] = new Image(path + dir.name()+ "_" + i + ".png");
+                images[i - 1] = new Image(path + dir.name() + "_" + i + ".png");
 
             }
 
@@ -67,9 +68,9 @@ public class PlayerView extends CharacterView {
 
             //com/jdelza/view/assets/player/PLAYER_INJURE/DOWN_1_1.png
 
-            for (int i = 1;  i<3; i++){
-                for (int j = 1; j<3; j++){
-                    images[i-1][j-1] = new Image(path + dir.name()+"_"+i+"_"+j+".png");
+            for (int i = 1; i < 3; i++) {
+                for (int j = 1; j < 3; j++) {
+                    images[i - 1][j - 1] = new Image(path + dir.name() + "_" + i + "_" + j + ".png");
                 }
             }
 
@@ -81,80 +82,75 @@ public class PlayerView extends CharacterView {
 
         playerDirection = Directions.DOWN;
 
-        tileImageView = new ImageView();
+
         tileImageView.setImage(walkingImage.get(playerDirection)[0]);
-
-        tileImageView.setFitWidth(super.getTileWidth());
-        tileImageView.setFitHeight(super.getTileHeight());
-        tileImageView.setSmooth(false);
         tileImageView.toFront();
-
         this.getChildren().add(tileImageView);
 
+
         this.toFront();
-
-
     }
 
 
     //Get methods
     public Map<Directions, Image[]> getWalkingImage() {return walkingImage;}
-    public boolean isInjuring() {return injuring;}
-    public boolean isColorFrame() {return colorFrame;}
     public Directions getPlayerDirection() {return playerDirection;}
-    public boolean isAttacking() {return attacking;}
-    public SwordView getPlayerSword() {
-        return playerSword;
-    }
-    public SwordView getThrowingWeapon() {
-        return throwingWeapon;
-    }
-    public ImageView getTileImageView() {return tileImageView;}
+    //public boolean isAttacking() {return attacking;}
+    public SwordView getPlayerSword() {return playerSword;}
+    public SwordView getThrowingWeapon() {return throwingWeapon;}
     public Map<Directions, Image[]> getPlayerAttackImages() {return playerAttackImages;}
     public Map<Directions, Image[]> getSwordAttackImages() {return swordAttackImages;}
+    public AnimationTimer getGameOverAnimation() {return gameOverAnimation;}
 
     //Set methods
-    public void setInjuring(boolean injuring) {this.injuring = injuring;}
-    public void setTileImageView(Image image){tileImageView.setImage(image);}
-    public void setColorFrame(boolean colorFrame) {this.colorFrame = colorFrame;}
+    //public void setInjuring(boolean injuring) {this.injuring = injuring;}
+    public void setTileImageView(Image image) {tileImageView.setImage(image);}
     public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
-    public void setAttacking(boolean attacking) {this.attacking = attacking;}
+    //public void setAttacking(boolean attacking) {this.attacking = attacking;}
+
+
+    public void changePlayerImageView(Directions direction){
+        tileImageView.getImage().cancel();
+
+
+        tileImageView.setImage(walkingImage.get(direction)[0]);
+
+
+        if(!this.getChildren().contains(tileImageView)){
+            this.getChildren().add(tileImageView);
+        }
+    }
 
 
     /**
-     * This method occurs when player hit with weapons or enemies
+     * This method occurs when player hit with weapons or enemies.
+     * It consists giving player color that represent injuring status
      */
-    public void playerInjured(Directions direction){
+    public void changeSpriteWhileInjuring(Directions direction){
+        if (frame)
+            tileImageView.setImage(injureImages.get(direction)[colorFrame ? 0 : 1][0]);
+        else
+            tileImageView.setImage(injureImages.get(direction)[colorFrame ? 0 : 1][1]);
 
-        //int color = colorFrame? 0 : 1;
-        int frame = this.frame ? 0 : 1;
-
-        tileImageView.setImage(injureImages.get(direction)[colorFrame ? 0 : 1][frame]);
-
-        //this.colorFrame = !colorFrame;
-        this.frame = !this.frame;
-
+        frame = !frame;
     }
 
-    public void changeInjureColor(){
-        tileImageView.setImage(injureImages.get(playerDirection)[colorFrame? 0 : 1][this.frame ? 0 : 1]);
+    public void changeInjureColor() {
+        tileImageView.setImage(injureImages.get(playerDirection)[colorFrame ? 0 : 1][this.frame ? 0 : 1]);
         this.colorFrame = !this.colorFrame;
     }
 
     /**
      * This method occur when player is moving. It is used to change image for animate the player.
+     *
      * @param direction
      */
-    public void changeSprite(Directions direction){
+    public void changeSprite(Directions direction) {
         setPlayerDirection(direction);
-        if(injuring && attacking){
-            tileImageView.setImage(new Image("file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/OKTOROCK_WEAPON.png"));
 
-        } else if (injuring){
-            playerInjured(direction);
-        }
-        else{
-            if(frame)
+
+        {
+            if (frame)
                 tileImageView.setImage(walkingImage.get(direction)[0]);
             else
                 tileImageView.setImage(walkingImage.get(direction)[1]);
@@ -166,10 +162,10 @@ public class PlayerView extends CharacterView {
 
     }
 
-    private void addAttackImages(){
+    private void addAttackImages() {
 
 
-        for (Directions dir : Directions.values()){
+        for (Directions dir : Directions.values()) {
 
             String swordPath = "com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_";
             String playerPath = "com/jdelza/view/assets/player/player_attack/ATTACK_";
@@ -177,10 +173,10 @@ public class PlayerView extends CharacterView {
             Image[] si = new Image[3];
             Image[] pi = new Image[3];
 
-            for (int i = 0; i < 3; i++){
-                int imgIndex = i+1;
-                si[i] = new Image(swordPath+dir.name()+"_"+imgIndex+".png");
-                pi[i] = new Image(playerPath+dir.name()+"_"+imgIndex+".png");
+            for (int i = 0; i < 3; i++) {
+                int imgIndex = i + 1;
+                si[i] = new Image(swordPath + dir.name() + "_" + imgIndex + ".png");
+                pi[i] = new Image(playerPath + dir.name() + "_" + imgIndex + ".png");
             }
             this.swordAttackImages.put(dir, si);
             this.playerAttackImages.put(dir, pi);
@@ -188,32 +184,29 @@ public class PlayerView extends CharacterView {
         }
     }
 
-    public void attack(Directions direction){
 
-        if (!isAttacking()){
-            showSword(direction);
-            setAttacking(true);
-
-        }
-
+    public void attack(Directions direction) {
+        showSword(direction);
     }
 
-    public void addPlayerWeaponToTheScreen(Pane overworld, Weapon weapon){
+
+
+    public void addPlayerWeaponToTheScreen(Pane overworld, Weapon weapon) {
 
         getThrowingWeapon().setLayoutY(0);
         getThrowingWeapon().setLayoutX(0);
 
-        int x = weapon.getPosition().getZoneCoordinates().getX()*Dimensions.MAP_COLUMNS.get()/*+weapon.getPosition().getX()*Dimensions.TILE_WIDTH.get()*/;
-        int y = weapon.getPosition().getZoneCoordinates().getY()*Dimensions.MAP_ROWS.get()/*+weapon.getPosition().getY()*Dimensions.TILE_HEIGT.get()*/;
+        int x = weapon.getPosition().getZoneCoordinates().getX() * Dimensions.MAP_COLUMNS.get()/*+weapon.getPosition().getX()*Dimensions.TILE_WIDTH.get()*/;
+        int y = weapon.getPosition().getZoneCoordinates().getY() * Dimensions.MAP_ROWS.get()/*+weapon.getPosition().getY()*Dimensions.TILE_HEIGT.get()*/;
 
 
-        getThrowingWeapon().setLayoutY(weapon.getPosition().getCellCoordinates().getY()*Dimensions.TILE_HEIGT.get());
-        getThrowingWeapon().setLayoutX(weapon.getPosition().getCellCoordinates().getX()*Dimensions.TILE_WIDTH.get());
+        getThrowingWeapon().setLayoutY(weapon.getPosition().getCellCoordinates().getY() * Dimensions.TILE_HEIGT.get());
+        getThrowingWeapon().setLayoutX(weapon.getPosition().getCellCoordinates().getX() * Dimensions.TILE_WIDTH.get());
 
         overworld.getChildren().add(getThrowingWeapon());
     }
 
-    public void moveThrownWeaponView(Directions direction){
+    public void moveThrownWeaponView(Directions direction) {
 
         getThrowingWeapon().swordThrowingToggleImage(direction);
 
@@ -224,12 +217,20 @@ public class PlayerView extends CharacterView {
         transition.setDuration(Duration.millis(50));
 
 
-        switch (direction){
+        switch (direction) {
             //Move the player in the indicated direction; translate the player by a certain distance
-            case UP:    transition.setByY(-Dimensions.TILE_HEIGT.get());break;
-            case DOWN:  transition.setByY(+Dimensions.TILE_HEIGT.get());break;
-            case LEFT:  transition.setByX(-Dimensions.TILE_WIDTH.get());break;
-            case RIGHT: transition.setByX(+Dimensions.TILE_WIDTH.get());break;
+            case UP:
+                transition.setByY(-Dimensions.TILE_HEIGT.get());
+                break;
+            case DOWN:
+                transition.setByY(+Dimensions.TILE_HEIGT.get());
+                break;
+            case LEFT:
+                transition.setByX(-Dimensions.TILE_WIDTH.get());
+                break;
+            case RIGHT:
+                transition.setByX(+Dimensions.TILE_WIDTH.get());
+                break;
         }
 
         //Start transition
@@ -237,17 +238,17 @@ public class PlayerView extends CharacterView {
 
     }
 
-    public void endAttack(){
-        setAttacking(false);
+    public void endAttack() {
+        //setAttacking(false);
         this.getChildren().remove(this.playerSword);
         this.playerSword.setLayoutY(0);
         this.playerSword.setLayoutX(0);
         this.tileImageView.setImage(walkingImage.get(getPlayerDirection())[0]);
     }
 
-    public void showSword(Directions direction){
+    public void showSword(Directions direction) {
 
-        switch (direction){
+        switch (direction) {
             case UP -> this.playerSword.setLayoutY(-super.getTileHeight());
             case DOWN -> this.playerSword.setLayoutY(super.getTileHeight());
             case LEFT -> this.playerSword.setLayoutX(-super.getTileWidth());
@@ -258,29 +259,76 @@ public class PlayerView extends CharacterView {
         this.getChildren().add(this.playerSword);
     }
 
-    public void playerChangePosition(Position position){
+    public void playerChangePosition(Position position) {
         int x = position.getCellCoordinates().getX();
         int y = position.getCellCoordinates().getY();
 
-        this.setTranslateX(x*Dimensions.TILE_WIDTH.get());
-        this.setTranslateY(y*Dimensions.TILE_HEIGT.get());
-
-
-    }
-
-
-    public void takeItem(ItemView item){
-       getChildren().add(item);
-       setTileImageView(new Image("com/jdelza/view/assets/player/PLAYER_TAKE_ITEM.png"));
+        this.setTranslateX(x * Dimensions.TILE_WIDTH.get());
+        this.setTranslateY(y * Dimensions.TILE_HEIGT.get());
 
     }
 
-    public void changePlayerDirection(Directions direction){
+
+    public void takeItem(ItemView item) {
+        getChildren().add(item);
+        setTileImageView(new Image("com/jdelza/view/assets/player/PLAYER_TAKE_ITEM.png"));
+
+    }
+
+    public void changePlayerDirection(Directions direction) {
         setTileImageView(walkingImage.get(direction)[frame ? 1 : 0]);
     }
 
 
+    private AnimationTimer playerGameOverAnimation() {
 
+
+        return new AnimationTimer() {
+
+            int times = 3;
+            int direction = 0;
+            long current = 0;
+            final long period = 250_000_000;
+
+
+            @Override
+            public void handle(long l) {
+
+                if (l - current > period) {
+
+
+                    if (times <= 0) {
+
+                        stop();
+                    }
+                    else {animation(); current = l;}
+
+                }
+            }
+
+
+            public void animation(){
+
+                if(direction >= 4){
+                    direction = 0;
+                    times--;
+                }
+
+                switch (direction){
+                    case 0 -> setTileImageView(walkingImage.get(Directions.DOWN)[0]);
+                    case 1 -> setTileImageView(walkingImage.get(Directions.LEFT)[0]);
+                    case 2 -> setTileImageView(walkingImage.get(Directions.UP)[0]);
+                    case 3 -> setTileImageView(walkingImage.get(Directions.RIGHT)[0]);
+                }
+
+
+                direction++;
+            }
+
+        };
+
+
+    }
 
 
 

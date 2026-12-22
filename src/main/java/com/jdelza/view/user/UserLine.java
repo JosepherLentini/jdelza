@@ -1,10 +1,13 @@
 package com.jdelza.view.user;
 
 import com.jdelza.utils.enums.Dimensions;
+import com.jdelza.utils.enums.GameKey;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+
+import java.awt.event.KeyEvent;
 
 /**
  * This class contains a user’s details on the user registration screen
@@ -14,14 +17,14 @@ public class UserLine extends HBox {
     private NameBar nameBar;
 
     private LifeBox lifeBox;
-    private PointsBox pointsBox;
+    private ScoreBox scoreBox;
 
     public UserLine() {
 
         //Initialize class status
         this.nameBar = new NameBar();
         this.lifeBox = new LifeBox();
-        this.pointsBox = new PointsBox();
+        this.scoreBox = new ScoreBox();
 
         //Initialize current class dimensions
         this.setPrefSize(Dimensions.RENDER_SCREEN_WIDTH.get()-80, 200); //704
@@ -44,15 +47,16 @@ public class UserLine extends HBox {
         imageLine.getChildren().add(userImage);
 
         //Add children nodes to the class
-        this.getChildren().addAll(imageLine, nameBar, pointsBox, lifeBox);
+        this.getChildren().addAll(imageLine, nameBar, scoreBox, lifeBox);
 
     }
 
 
-
+    //Get methods
     public NameBar getNameBar() {
         return nameBar;
     }
+    public ScoreBox getScoreBox(){return this.scoreBox;}
 
 
     /**
@@ -62,11 +66,14 @@ public class UserLine extends HBox {
     public void initializeLifeAndPoints(){
 
         //Set points visible
-        this.pointsBox.addPointsLine();
+        //this.scoreBox.addPointsLine();
+        this.scoreBox.addNumber(GameKey.ZERO);
 
         //Set life visible
         this.lifeBox.addLifeLine();
     }
+
+
 
 
 

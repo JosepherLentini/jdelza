@@ -2,6 +2,7 @@ package com.jdelza.model;
 
 import com.jdelza.model.game_data.GameDataStorage;
 import com.jdelza.utils.enums.Directions;
+import com.jdelza.utils.enums.Events;
 import com.jdelza.utils.enums.GameKey;
 import com.jdelza.utils.events.SaveNewPlayerName;
 
@@ -29,8 +30,6 @@ public class UserModel extends Observable {
 
     public void selectUser(Directions direction){
 
-
-
         if (direction == Directions.UP && this.selectedUser > 1 ){
             this.selectedUser--;
 
@@ -48,11 +47,13 @@ public class UserModel extends Observable {
 
     }
 
-
+    /*
     public void goToGame(){
         setChanged();
         notifyObservers("START_GAME");
     }
+
+     */
 
 
 
@@ -60,13 +61,18 @@ public class UserModel extends Observable {
         if (gameDataStaorage.getPlayerData(selectedUser).isPlayerRegistered()){
 
             setChanged();
-            notifyObservers("START_GAME");
+            //notifyObservers("START_GAME");
+
+            notifyObservers(Events.START_GAME);
 
         }else{
             //Register selected player
             setChanged();
-            notifyObservers("REGISTER");
+            //notifyObservers("REGISTER");
+            notifyObservers(Events.GO_TO_REGISTER_SCREEN);
         }
+
+        System.out.println("lo user che è selezionato " + gameDataStaorage.getPlayerData(selectedUser).getPlayerName());
     }
 
 
@@ -114,13 +120,21 @@ public class UserModel extends Observable {
     public void cancelKeys(){
         if(numberOfTypedKeys > 0){
             setChanged();
-            notifyObservers("CANCEL");
+            //notifyObservers("CANCEL");
+            notifyObservers(Events.DELETE_CHAR);
+
             numberOfTypedKeys--;
             currentName.removeLast();
 
         }
 
         System.out.println(this.currentName.toString() + " " + numberOfTypedKeys);
+    }
+
+
+    public void saveTheGame(){
+        System.out.println(gameDataStaorage.getPlayerData(selectedUser).getPlayerName());
+        System.out.println(gameDataStaorage.getSelectedPlayerData().getPlayerName());
     }
 
 

@@ -14,16 +14,14 @@ import java.util.*;
 
 public abstract class EnemyView extends CharacterView{
 
-
-    protected ImageView tileImageView;          //Enemy imageView
+   // protected ImageView tileImageView;          //Enemy imageView
     boolean frame = false;                    //This is used to switch player movement image
-
 
     //Enemy direction
     protected Directions enemyDirection;
 
     //Movement animation
-    private AnimationTimer movementAnimation;
+    private final AnimationTimer movementAnimation;
 
 
     public EnemyView(String enemyViewID) {
@@ -67,17 +65,20 @@ public abstract class EnemyView extends CharacterView{
     }
 
 
+    //Get methods
+    public AnimationTimer getMovementAnimation() {return movementAnimation;}
+
     //Set methods
     public void setEnemyDirection(Directions enemyDirection) {this.enemyDirection = enemyDirection;}
 
-
+    /*
     public void enemyDeath(Pane world){
         movementAnimation.stop();
         Timer timer = new Timer();
         TimerTask collisionTask = new TimerTask() {
 
             int count = 1;
-            String path  ="file:///C:/Users/Giuseppe Lentini/Downloads/DEATH_";
+            String path = "com/jdelza/view/assets/death/DEATH_";
 
 
             @Override
@@ -102,6 +103,46 @@ public abstract class EnemyView extends CharacterView{
         timer.scheduleAtFixedRate(collisionTask, 0, 100);
     }
 
+     */
+
+    /**
+     * This function is called when enemy dead and show death animation
+     * @param world overworld screen
+     */
+    public void deathAnimation(Pane world){
+
+        movementAnimation.stop();
+        javafx.animation.AnimationTimer deadAnimation = new AnimationTimer() {
+
+            int count = 1;
+            long current = 0;
+            final long period = 100_000_000;
+            final String path = "com/jdelza/view/assets/death/DEATH_";
+
+            @Override
+            public void handle(long l) {
+
+                if (l - current > period) {
+
+                    if (count < 5){
+                        tileImageView.setImage(new Image(path+count+".png"));
+
+                        System.out.println(path+count+".png");
+                        current = l;
+                        count++;
+
+                    }else{
+                        world.getChildren().remove(EnemyView.this);
+                        stop();
+                    }
+                }
+
+            }
+        };
+
+        deadAnimation.start();
+    }
+
 
 
     @Override
@@ -110,8 +151,6 @@ public abstract class EnemyView extends CharacterView{
     }
 
     public abstract void changeSprite(Directions direction);
-
-
 
 
 }

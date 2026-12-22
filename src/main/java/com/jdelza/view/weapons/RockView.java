@@ -10,7 +10,7 @@ public class RockView extends WeaponView{
         super(weaponID);
 
         ImageView img  = new ImageView();
-        img.setImage(new Image("file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/OKTOROCK_WEAPON.png"));
+        img.setImage(new Image("com/jdelza/view/assets/weapons/ROCK.png"));
 
         img.setFitWidth(Dimensions.TILE_WIDTH.get());
         img.setFitHeight(Dimensions.TILE_HEIGT.get());
