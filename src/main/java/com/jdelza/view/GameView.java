@@ -2,6 +2,7 @@ package com.jdelza.view;
 
 import com.jdelza.model.characters.Enemy;
 import com.jdelza.model.entities.Coordinates;
+import com.jdelza.model.items.Rupie;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.*;
 import com.jdelza.utils.events.*;
@@ -390,7 +391,7 @@ public class GameView extends Observable implements Observer{
     public void update(Observable o, Object arg) {
 
         if (arg instanceof InitializeGame ig){
-            System.out.println("penso che ci siamo");
+
             placeEnemiesInToTheMap(ig.getStartMapEnemies());
             gamescreen.startGameView(ig.getPlayer());
         }
@@ -419,7 +420,7 @@ public class GameView extends Observable implements Observer{
             gamescreen.mapPlacement(continueTheGame.getPlayer().getPosition());
             gamescreen.playerPlacement(continueTheGame.getPlayer().getPosition());
             gamescreen.getStatusBar().getStatusLifeBar().drawHearts(continueTheGame.getPlayer().getTotalLives(),continueTheGame.getPlayer().getLivesLeft());
-            gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity(continueTheGame.getPlayer().getNumberOfRupies());
+            gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity(continueTheGame.getPlayer().getPlayerRupie().getQuantity());
 
         }
 
@@ -464,7 +465,7 @@ public class GameView extends Observable implements Observer{
         if(arg instanceof EnemyDeath ed){
             gamescreen.removeDeadEnemies(ed.getDeathEnemy());
             gamescreen.getStatusBar().getStatusScoreBar().incrementPlayerScore(ed.getPlayerScore());
-            //gamescreen.addItemInToTheMap(ed.getDeathEnemyPosition(), ItemType.RUPEE);
+            gamescreen.addItemInToTheMap(ed.getDeathEnemyPosition(), ItemType.RUPEE);
         }
 
         if (arg instanceof EnterEnvironment env){
@@ -486,13 +487,18 @@ public class GameView extends Observable implements Observer{
                 case DUNGEON -> {
 
                     EnterDungeon edu = (EnterDungeon) env;
-                    gamescreen.enterDungeon(edu.getEntryPosition(), edu.getDungeonLevel(), edu.getPlayerDirection());
+                    gamescreen.enterDungeon(edu.getEntryPosition(), edu.getDungeonLevel(), edu.getPlayerDirection(), edu.getYLength(), edu.getXLength());
                     gamescreen.getStatusBar().getStatusMap().drawMap(
                             env.getEnvironmentRows(),
                             env.getEnvironmentColumns(),
                             edu.getEntryPosition().getZoneCoordinates().getX(),
                             edu.getEntryPosition().getZoneCoordinates().getY()
                     );
+
+                    if(edu.getClosedDoorZone() != null){
+                        DungeonScreen currentDungeon = (DungeonScreen)gamescreen.getCurrentEnvironment();
+                        currentDungeon.drawClosedDoor(edu.getDungeonLevel(), edu.getClosedDoorZone().getX(), edu.getClosedDoorZone().getY());
+                    }
 
                 }
                 case OVERWORLD -> {
@@ -512,7 +518,7 @@ public class GameView extends Observable implements Observer{
 
         if (arg instanceof PlayerTakeItem pti){
 
-            if (pti.isShop()){
+            if (pti.isShop()) {
                 if(pti.getItem() == ItemType.SWORD){
 
                     gamescreen.getStatusBar().getStatusWeaponBar().addSword();
@@ -523,7 +529,7 @@ public class GameView extends Observable implements Observer{
 
             }else{
                 gamescreen.deleteItem(pti.getPosition());
-                gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity(pti.getItemQuantity());
+
             }
         }
 
@@ -532,8 +538,12 @@ public class GameView extends Observable implements Observer{
         if (arg instanceof BuyItemEvent buyItemEvent){gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity(buyItemEvent.getRemainingRupies());}
 
         if (arg instanceof IncrementItems incItem){
+
             switch(incItem.getItemType()){
                 case LIFE -> gamescreen.getStatusBar().getStatusLifeBar().drawHearts(incItem.getMaxQuantity(), incItem.getFinalItemQuantity());
+                case RUPEE -> gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity((int)incItem.getFinalItemQuantity());
+                case KEY -> gamescreen.getStatusBar().getItemsBar().getKey().incrementItemQuantity((int)incItem.getFinalItemQuantity());
+
             }
         }
 
@@ -551,6 +561,15 @@ public class GameView extends Observable implements Observer{
 
         }
 
+        if (arg == Events.OPEN_DUNGEON_DOOR){
+            DungeonScreen dungeon = (DungeonScreen) gamescreen.getCurrentEnvironment();
+            dungeon.removeClosedDoor();
+        }
+
+        if(arg instanceof PlaceItemToTheMap placeItem){
+            System.out.println("mi sa che la sta collocando");
+            gamescreen.addItemInToTheMap(placeItem.getItemPosition(), placeItem.getItemType());
+        }
 
     }
 

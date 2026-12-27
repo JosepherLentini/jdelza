@@ -3,6 +3,7 @@ package com.jdelza.model.world;
 import com.jdelza.model.characters.Player;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Position;
+import com.jdelza.model.items.Item;
 import com.jdelza.model.items.Rupie;
 import com.jdelza.utils.enums.*;
 import com.jdelza.utils.interfaces.Environment;
@@ -169,27 +170,12 @@ public abstract class GameMap {
 
 
 
-
-
-    public void addRupiesInToTheMap(EnemyType enemyType, Position enemyLastPosition){
-
-        int rupies = 0;
-        switch (enemyType){
-            case OCTOROK -> {rupies = 1;}
-            case TEKTITE -> {rupies = 2;}
-            case GORYA -> {rupies = 3;}
-            default -> {rupies = 0;}
-        }
-        /*
-        getZone(enemyLastPosition.getZoneCoordinates())
-                .getTile(enemyLastPosition.getCellCoordinates())
-                .setItemType(ItemType.RUPEE);
-
-         */
-
+    public void addItemToACell(Position position, Item item){
+        getZone(position.getZoneCoordinates())
+                .getTile(position.getCellCoordinates()).getCellItems().add(item);
     }
 
-
+    /*
     public void addRupies(int quantity, Position enemyLastPosition){
 
         boolean rupieWasAlreadyThere = getZone(enemyLastPosition.getZoneCoordinates())
@@ -212,6 +198,8 @@ public abstract class GameMap {
 
 
     }
+
+     */
 
 
 

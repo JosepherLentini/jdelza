@@ -9,5 +9,6 @@ public enum Events {
     CONTINUE_THE_GAME,
     SAVE_THE_GAME,
     RETRY,
+    OPEN_DUNGEON_DOOR,
     GO_TO_USER_SCREEN;
 }

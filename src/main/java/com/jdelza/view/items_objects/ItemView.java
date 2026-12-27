@@ -18,6 +18,7 @@ public class ItemView extends Pane {
             case SWORD -> imagePath = "com/jdelza/view/assets/weapons/sword/SWORD.png";
             case RUPEE -> imagePath = "com/jdelza/view/assets/items_objects/rupie/RUPIA_BLUE.png";
             case LIFE ->  imagePath = "com/jdelza/view/assets/items_objects/LIFE.png";
+            case KEY -> imagePath = "com/jdelza/view/assets/items_objects/KEY_ITEM.png";
         }
 
         this.setMinSize(Dimensions.TILE_WIDTH.get(), Dimensions.TILE_HEIGT.get());

@@ -1,13 +1,11 @@
 package com.jdelza.model.items;
 
 import com.jdelza.model.characters.Player;
-import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Position;
-import com.jdelza.utils.enums.GameColor;
 import com.jdelza.utils.enums.ItemType;
 import com.jdelza.utils.interfaces.Storable;
 
-public class Rupie extends Item {
+public class Rupie extends Item implements Storable {
 
     protected int quantity;
 
@@ -22,16 +20,20 @@ public class Rupie extends Item {
 
 
 
-    //set methods
+    @Override
     public void setQuantity(int quantity) {this.quantity = quantity;}
+
+    @Override
     public int getQuantity() {return quantity;}
 
     /**
      * Method that allow increments rupies
-     * @param player
+     * @param rupiesToAdd amount of rupies to add
      */
-    public void incrementRupies(Player player){
-        player.setNumberOfRupies(player.getNumberOfRupies()+quantity);
+    public void incrementRupiesQuantity(int rupiesToAdd){
+
+        this.quantity += rupiesToAdd;
+
     }
 
 

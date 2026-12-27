@@ -141,6 +141,36 @@ public class WorldMap extends GameMap implements Environment {
 
         );
 
+        /*
+        addEnvironment(
+                new DungeonMap(
+                        new Position(new Coordinates(4,7), new Coordinates(8, 4)),
+                        Level.FOURTH,
+                        new Position(new Coordinates(2,3), new Coordinates(7, 9)),
+                        new ArrayList<>(List.of(
+                                new Position(new Coordinates(2,3), new Coordinates(7, 9)),
+                                new Position(new Coordinates(2,3), new Coordinates(8, 9))
+                        ))
+                )
+
+        );
+
+         */
+
+
+        addEnvironment(
+                new DungeonMap(
+                        new Position(new Coordinates(4,7), new Coordinates(8, 4)),
+                        Level.FOURTH,
+                        new Position(new Coordinates(2,3), new Coordinates(7, 9)),
+                        new ArrayList<>(List.of(
+                                new Position(new Coordinates(2,3), new Coordinates(7, 9)),
+                                new Position(new Coordinates(2,3), new Coordinates(8, 9))
+                        ))
+                )
+
+        );
+
 
     }
 

@@ -272,6 +272,7 @@ public class GameController implements Observer {
 
         if(arg instanceof ChangeZone changeZone){
             gameModel.getCurrentMap().setZoneChanging(!(changeZone.getStatus() == GameStatus.END));
+            gameModel.endOfSwitchZone();
         }
 
         if(arg instanceof GameStatus gameStatus && gameStatus == GameStatus.GAME_OVER){

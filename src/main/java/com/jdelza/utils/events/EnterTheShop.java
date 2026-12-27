@@ -28,7 +28,7 @@ public class EnterTheShop extends EnterEnvironment {
         this.environmentType = EnvironmentType.SHOP;
         this.npcType = shopMap.getNpcType();
         this.itemType = shopMap.getItemType();
-        this.playerEntryPosition = shopMap.getEntryPosition();
+        this.playerEntryPosition = Position.clonePosition(shopMap.getEntryPosition());
         this.playerDirection = playerDirection;
         this.cost = shopMap.getCost();
 

@@ -44,4 +44,5 @@ public class ItemsBar extends VBox {
 
     //Get method
     public ItemLine getRupie() {return rupie;}
+    public ItemLine getKey() {return key;}
 }

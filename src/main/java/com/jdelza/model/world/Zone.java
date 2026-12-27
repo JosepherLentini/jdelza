@@ -26,11 +26,17 @@ public class Zone {
     //Zone position
     private Coordinates zoneMapPosition;        //Zone map coordinates
 
+    private boolean zoneWithKey;
+
+    public boolean closedDoor;
 
     /**
      * Zone constructor
      */
     public Zone(Coordinates zoneMapPosition) {
+
+        this.zoneWithKey = false;
+        this.closedDoor = false;
 
         //Standard and global zone dimensions
         int zoneRows = Dimensions.ZONE_ROWS.get();
@@ -62,15 +68,18 @@ public class Zone {
     }
     public List<Weapon> getWeapons() {return weapons;}
     //public List<Environment> getEnvironments() {return environments;}
-
+    public boolean isZoneWithKey() {return zoneWithKey;}
     public Coordinates getZoneMapPosition() {
         return zoneMapPosition;
     }
+    public boolean hasClosedDoor() {return closedDoor;}
 
     //set methods
     public void setWeapons(List<Weapon> weapons) {
         this.weapons = weapons;
     }
+    public void setZoneWithKey(boolean zoneWithKey) {this.zoneWithKey = zoneWithKey;}
+    public void setClosedDoor(boolean closedDoor){this.closedDoor = closedDoor;}
 
     /**
      * This method allows to add an enemy
@@ -87,12 +96,13 @@ public class Zone {
 
         if (isInBound) {
             return this.getTile(new Coordinates(newX, newY)).getItem();
+            //return this.getTile(new Coordinates(newX, newY)).getCellItems().getFirst();
         }
 
         return null;
 
     }
-
+    /*
     public Item itemInTheSamePlayerCell(Player player){
 
         boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
@@ -105,6 +115,22 @@ public class Zone {
         return null;
     }
 
+     */
+
+
+    public boolean thereAreItemsInPlayerCell(Player player){
+        boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
+                player.getPosition().getCellCoordinates().getY() >= 0 && player.getPosition().getCellCoordinates().getY() < Dimensions.ZONE_ROWS.get();
+
+        if (isInBound) {
+            return !this.getTile(new Coordinates(player.getPosition().getCellCoordinates().getX(), player.getPosition()
+                    .getCellCoordinates().getY()))
+                    .getCellItems().isEmpty();
+        }
+        return false;
+    }
+
+    /*
     public void removeItem(Player player){
 
         boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
@@ -129,6 +155,8 @@ public class Zone {
 
         }
     }
+
+     */
 
     /**
      * This function allows to add new environment to the list of environments

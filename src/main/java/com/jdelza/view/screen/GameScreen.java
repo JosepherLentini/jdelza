@@ -165,7 +165,9 @@ public class GameScreen extends VBox {
         }
 
         //Reset status bar rupies
-        getStatusBar().getItemsBar().getRupie().incrementItemQuantity(player.getNumberOfRupies());
+        //getStatusBar().getItemsBar().getRupie().incrementItemQuantity(player.getNumberOfRupies());
+        getStatusBar().getItemsBar().getRupie().incrementItemQuantity(player.getPlayerRupie().getQuantity());
+
         //Reset status bar score
         getStatusBar().getStatusScoreBar().incrementPlayerScore(player.getScore());
     }
@@ -525,9 +527,9 @@ public class GameScreen extends VBox {
     }
 
 
-    public void enterDungeon(Position playerEntryPosition, Level dungeonLevel, Directions direction){
+    public void enterDungeon(Position playerEntryPosition, Level dungeonLevel, Directions direction, int YLength, int XLength){
 
-        Pane newEnvironment = new DungeonScreen(dungeonLevel);
+        Pane newEnvironment = new DungeonScreen(dungeonLevel, YLength, XLength);
 
         getOverworldWrapper().getChildren().remove(getOverworld());
         getOverworldWrapper().getChildren().add(newEnvironment);

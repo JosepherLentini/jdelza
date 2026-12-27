@@ -2,7 +2,6 @@ package com.jdelza.model.characters;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Entity;
 import com.jdelza.model.entities.Position;
-import com.jdelza.model.weapons.Weapon;
 import com.jdelza.model.world.Zone;
 import com.jdelza.utils.enums.*;
 import com.jdelza.utils.interfaces.Damageable;
@@ -38,6 +37,9 @@ public abstract class Enemy extends Entity implements Damageable {
     //Rupies
     protected int amountOfRupies;
 
+    //Key
+    protected boolean hasKey;
+
     /**
      * Constructor
      * @param enemyPosition     enemy type Coordinates position
@@ -48,6 +50,7 @@ public abstract class Enemy extends Entity implements Damageable {
         this.lifePoints = enemyType.getLifePoints();
         this.damageType = enemyType.getCollisionDamage();
         this.enemyType = enemyType;
+        this.hasKey = false;
 
 
         this.amountOfRupies = generateRupies(this.enemyType);
@@ -72,7 +75,7 @@ public abstract class Enemy extends Entity implements Damageable {
     public int getSteps() {return steps;}
     public Action getEnemyAction() {return enemyAction;}
     public int getAmountOfRupies() {return amountOfRupies;}
-
+    public boolean hasKey (){return this.hasKey;}
 
     //Set methods
     public void setLifePoints(double lifePoints) {this.lifePoints = lifePoints;}
@@ -81,10 +84,10 @@ public abstract class Enemy extends Entity implements Damageable {
     public void setSteps(int steps) {this.steps = steps;}
     public void setEnemyAction(Action enemyAction) {this.enemyAction = enemyAction;}
     public void setWeaponType(WeaponType weaponType) {this.weaponType = weaponType;}
+    public void setHasKey(boolean hasKey) {this.hasKey = hasKey;}
 
 
-
-    //Abstract methods
+//Abstract methods
     /**
      * This function is used to give the enemy a movement pattern
      * @param zone current enemy zone

@@ -20,7 +20,7 @@ public class EnterOverworld extends EnterEnvironment {
 
     public EnterOverworld(WorldMap overworld, Directions playerDirection, List<Enemy> enemies) {
         super(overworld, playerDirection, enemies );
-        this.playerEntryPosition = overworld.getEntryPosition();
+        this.playerEntryPosition = Position.clonePosition(overworld.getEntryPosition());
 
         this.environmentType = EnvironmentType.OVERWORLD;
     }

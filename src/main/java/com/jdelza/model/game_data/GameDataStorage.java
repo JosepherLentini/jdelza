@@ -79,7 +79,7 @@ public class GameDataStorage {
         getSelectedPlayerData().setPlayerPosition(new Position(new Coordinates(7,7), new Coordinates(7,7)));
         getSelectedPlayerData().setWorldMap(map);
         getSelectedPlayerData().setPlayerScore(player.getScore());
-        getSelectedPlayerData().setNumberOfRupies(player.getNumberOfRupies());
+        getSelectedPlayerData().setNumberOfRupies(player.getPlayerRupie().getQuantity());
         getSelectedPlayerData().setPlayerWeapon(player.getPlayerWeapon());
     }
 

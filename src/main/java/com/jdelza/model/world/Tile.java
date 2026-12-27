@@ -5,6 +5,9 @@ import com.jdelza.model.entities.Entity;
 import com.jdelza.model.items.Item;
 import com.jdelza.utils.interfaces.Environment;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Tile{
 
     private Coordinates zoneTilePosition;
@@ -15,12 +18,15 @@ public class Tile{
     //private ItemType itemType;
     private Item item;
 
+    private boolean closedDoor;
+
+    private List<Item> cellItems;
     public Tile(Coordinates zoneTilePosition) {
         this.zoneTilePosition = zoneTilePosition;
-
         this.walkable = true;
         this.portal = false;
-
+        this.cellItems = new ArrayList<>();
+        this. closedDoor = false;
     }
 
     //Get methods
@@ -30,6 +36,8 @@ public class Tile{
     //public ItemType getItemType() {return itemType;}
     public Item getItem() {return item;}
     public Coordinates getZoneTilePosition() {return zoneTilePosition;}
+    public List<Item> getCellItems() {return cellItems;}
+    public boolean isClosedDoor() {return closedDoor;}
 
     //Set methods
     public void setWalkable(boolean walkable) {this.walkable = walkable;}
@@ -37,7 +45,5 @@ public class Tile{
     public void setEnvironment(Environment environment) {this.environment = environment;setPortal(true);}
     //public void setItemType(ItemType itemType) {this.itemType = itemType;}
     public void setItem(Item item) {this.item = item;}
-
-
-
+    public void setClosedDoor(boolean closedDoor) {this.closedDoor = closedDoor;}
 }

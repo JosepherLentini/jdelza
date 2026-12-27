@@ -3,6 +3,7 @@ package com.jdelza.model.characters;
 import com.jdelza.model.entities.Entity;
 import com.jdelza.model.entities.Position;
 import com.jdelza.model.items.Item;
+import com.jdelza.model.items.Key;
 import com.jdelza.model.items.Rupie;
 import com.jdelza.model.items.Sword;
 import com.jdelza.model.world.*;
@@ -38,7 +39,10 @@ public class Player extends Entity implements Damageable {
     private int score;
 
     //Items
-    private int numberOfRupies;
+    //private int numberOfRupies;
+
+    private Rupie playerRupie;
+    private Key playerKey;
 
     //Injure
     private boolean hasPlayerInjuring;
@@ -60,10 +64,6 @@ public class Player extends Entity implements Damageable {
     private Player(Position playerPosition) {
         super(playerPosition);
 
-        //Position initialization
-
-
-
         //Direction initialization
         this.playerDirection = Directions.DOWN;
         this.isMoving = false;
@@ -76,7 +76,10 @@ public class Player extends Entity implements Damageable {
         this.score = 0;
 
         //Items initialization
-        this.numberOfRupies = 0;
+        //this.numberOfRupies = 0;
+
+        this.playerRupie = new Rupie(Position.clonePosition(getPosition()), 0);
+        this.playerKey = new Key(Position.clonePosition(getPosition()));
 
         //weapon & attack
         this.weaponThrowing = false;
@@ -103,7 +106,7 @@ public class Player extends Entity implements Damageable {
     }
 
     //Get methods
-    public int getNumberOfRupies() {return numberOfRupies;}
+    //public int getNumberOfRupies() {return numberOfRupies;}
     public Directions getPlayerDirection() {return playerDirection;}
     public boolean isHasPlayerInjuring() {return hasPlayerInjuring;}
     public boolean isAttacking() {return attacking;}
@@ -113,11 +116,17 @@ public class Player extends Entity implements Damageable {
     public double getTotalLives() {return totalLives;}
     public double getLivesLeft() {return livesLeft;}
     public int getScore() {return this.score;}
+    public Rupie getPlayerRupie() {return playerRupie;}
+    public Key getPlayerKey() {return playerKey;}
 
     //Set methods
-    public void setNumberOfRupies(int numberOfRupies) {this.numberOfRupies = numberOfRupies;}public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
-    public void setMoving(boolean moving) { isMoving = moving; }
+    //public void setNumberOfRupies(int numberOfRupies) {this.numberOfRupies = numberOfRupies;}public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
+    //public void setMoving(boolean moving) { isMoving = moving; }
     public void setHasPlayerInjuring(boolean hasPlayerInjuring) {this.hasPlayerInjuring = hasPlayerInjuring;}
+
+    public void setPlayerDirection(Directions playerDirection) {
+        this.playerDirection = playerDirection;
+    }
 
     public void setAttacking(boolean attacking) {this.attacking = attacking;}
     public void setPlayerWeapon(Weapon playerWeapon) {this.playerWeapon = playerWeapon;}
@@ -294,11 +303,33 @@ public class Player extends Entity implements Damageable {
     public void takeItem(Item item) {
         if (item != null) {
 
+            /*
             if (item instanceof Sword) {
                 setTakingItem(true);
                 playerWeapon = new com.jdelza.model.weapons.Sword(getPosition());
             } else if (item instanceof Rupie rupie) {
-                this.setNumberOfRupies(getNumberOfRupies() + rupie.getQuantity());
+
+                //this.setNumberOfRupies(getNumberOfRupies() + rupie.getQuantity());
+
+
+
+                this.playerRupie.incrementRupiesQuantity(rupie.getQuantity());
+            }
+            */
+
+            switch(item.getItemType()){
+                case SWORD -> {
+                    setTakingItem(true);
+                    playerWeapon = new com.jdelza.model.weapons.Sword(getPosition());
+                }
+                case RUPEE -> {
+                    assert item instanceof Rupie;
+                    Rupie rupie = (Rupie)item;
+                    this.playerRupie.setQuantity(getPlayerRupie().getQuantity()+rupie.getQuantity());
+                }
+                case KEY -> {
+                    this.getPlayerKey().setQuantity(getPlayerKey().getQuantity()+1);
+                }
             }
 
 
@@ -358,6 +389,18 @@ public class Player extends Entity implements Damageable {
         }
 
 
+    }
+
+    public Storable getStored(ItemType itemType){
+        switch (itemType){
+            case KEY -> {
+                return this.getPlayerKey();
+            }
+            case RUPEE -> {
+                return this.getPlayerRupie();
+            }
+        }
+        return null;
     }
 
     @Override

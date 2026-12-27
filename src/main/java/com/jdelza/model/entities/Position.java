@@ -1,6 +1,10 @@
 package com.jdelza.model.entities;
 
+import com.jdelza.model.world.Zone;
+import com.jdelza.utils.enums.Dimensions;
+
 import java.util.Objects;
+import java.util.Random;
 
 /**
  * Position represent the position in the map
@@ -49,13 +53,38 @@ public class Position {
         );
         Coordinates clonedCellCoordinates = new Coordinates(
                position.getCellCoordinates().getX(),
-               position.getCellCoordinates().getX()
+               position.getCellCoordinates().getY()
         );
 
         return new Position(
                 clonedZoneCoordinates,
                 clonedCellCoordinates
         );
+    }
+
+    /**
+     * This method creates a new random position based on the area provided as input.
+     * The edges of the map are excluded.
+     * @param currentZone the area where you want to obtain the position
+     * @return new random position
+     */
+    public static Position getRandomWalkablePositionByZone(Zone currentZone){
+
+            Random random = new Random();
+
+            int x = random.nextInt(Dimensions.ZONE_COLUMNS.get()-3)+2;
+            int y = random.nextInt(Dimensions.ZONE_ROWS.get() -3)+2;
+
+            Coordinates cellCoordinates = new Coordinates(x,y);
+
+            while (!currentZone.getTile(cellCoordinates).isWalkable()) {
+                x = random.nextInt(Dimensions.ZONE_COLUMNS.get() - 2) + 1;
+                y = random.nextInt(Dimensions.ZONE_ROWS.get() - 2) + 1;
+
+                cellCoordinates = new Coordinates(x, y);
+            }
+
+            return new Position(currentZone.getZoneMapPosition(), cellCoordinates);
     }
 
     @Override

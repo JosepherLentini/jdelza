@@ -137,6 +137,7 @@ public class ShopMap extends GameMap implements Environment {
 
     public void removeItem(){
         Arrays.stream(getMap()[0][0].getZone()).flatMap(Arrays::stream).forEach(tile -> tile.setItem(null));
+        //Arrays.stream(getMap()[0][0].getZone()).flatMap(Arrays::stream).forEach(tile -> tile.getCellItems().clear());
     }
 
     public void addItemIntoTheShop(ItemType itemType){
@@ -155,10 +156,17 @@ public class ShopMap extends GameMap implements Environment {
             case SWORD -> {
                 getMap()[0][0].getTile(new Coordinates(7,5)).setItem(new Sword(leftitemPosition));
                 getMap()[0][0].getTile(new Coordinates(8,5)).setItem(new Sword(rightItemPosition));
+
+                //getMap()[0][0].getTile(new Coordinates(7,5)).getCellItems().add(new Sword(leftitemPosition));
+                //getMap()[0][0].getTile(new Coordinates(8,5)).getCellItems().add(new Sword(rightItemPosition));
             }
             case LIFE -> {
+
                 getMap()[0][0].getTile(new Coordinates(7,5)).setItem(new Life(leftitemPosition));
                 getMap()[0][0].getTile(new Coordinates(8,5)).setItem(new Life(rightItemPosition));
+
+                //getMap()[0][0].getTile(new Coordinates(7,5)).getCellItems().add(new Life(leftitemPosition));
+                //getMap()[0][0].getTile(new Coordinates(8,5)).getCellItems().add(new Life(rightItemPosition));
             }
 
         }
