@@ -9,14 +9,14 @@ import com.jdelza.view.weapons.SwordView;
 import javafx.animation.AnimationTimer;
 import javafx.animation.TranslateTransition;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
-
 import java.util.HashMap;
 import java.util.Map;
 
-
+/**
+ * This class represents the player’s graphics
+ */
 public class PlayerView extends CharacterView {
 
 
@@ -45,28 +45,14 @@ public class PlayerView extends CharacterView {
 
         this.gameOverAnimation = playerGameOverAnimation();
 
-        for (Directions dir : Directions.values()) {
+        addImagesOfOrientedCharacters("com/jdelza/view/assets/player/player_walk/", 1, walkingImage);
 
-            String path = "com/jdelza/view/assets/player/player_walk/";
-            //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/player/";
-            Image[] images = new Image[2];
-
-            for (int i = 1; i < 3; i++) {
-
-                images[i - 1] = new Image(path + dir.name() + "_" + i + ".png");
-
-            }
-
-            walkingImage.put(dir, images);
-
-        }
 
         for (Directions dir : Directions.values()) {
 
             String path = "com/jdelza/view/assets/player/PLAYER_INJURE/";
             Image[][] images = new Image[2][2];
 
-            //com/jdelza/view/assets/player/PLAYER_INJURE/DOWN_1_1.png
 
             for (int i = 1; i < 3; i++) {
                 for (int j = 1; j < 3; j++) {
@@ -95,26 +81,25 @@ public class PlayerView extends CharacterView {
     //Get methods
     public Map<Directions, Image[]> getWalkingImage() {return walkingImage;}
     public Directions getPlayerDirection() {return playerDirection;}
-    //public boolean isAttacking() {return attacking;}
     public SwordView getPlayerSword() {return playerSword;}
     public SwordView getThrowingWeapon() {return throwingWeapon;}
     public Map<Directions, Image[]> getPlayerAttackImages() {return playerAttackImages;}
     public Map<Directions, Image[]> getSwordAttackImages() {return swordAttackImages;}
-    public AnimationTimer getGameOverAnimation() {return gameOverAnimation;}
+
 
     //Set methods
-    //public void setInjuring(boolean injuring) {this.injuring = injuring;}
     public void setTileImageView(Image image) {tileImageView.setImage(image);}
     public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
-    //public void setAttacking(boolean attacking) {this.attacking = attacking;}
 
 
+    /**
+     * This method allows you to set the player’s ImageView, i.e. the image that represents the player
+     * @param direction player direction
+     */
     public void changePlayerImageView(Directions direction){
         tileImageView.getImage().cancel();
 
-
         tileImageView.setImage(walkingImage.get(direction)[0]);
-
 
         if(!this.getChildren().contains(tileImageView)){
             this.getChildren().add(tileImageView);
@@ -140,28 +125,10 @@ public class PlayerView extends CharacterView {
         this.colorFrame = !this.colorFrame;
     }
 
+
     /**
-     * This method occur when player is moving. It is used to change image for animate the player.
-     *
-     * @param direction
+     * This method allows you to add images of the player’s sword
      */
-    public void changeSprite(Directions direction) {
-        setPlayerDirection(direction);
-
-
-        {
-            if (frame)
-                tileImageView.setImage(walkingImage.get(direction)[0]);
-            else
-                tileImageView.setImage(walkingImage.get(direction)[1]);
-
-            frame = !frame;
-
-        }
-
-
-    }
-
     private void addAttackImages() {
 
 
@@ -184,20 +151,26 @@ public class PlayerView extends CharacterView {
         }
     }
 
-
+    /**
+     * This method demonstrates the movement of the sword when the player attacks.
+     */
     public void attack(Directions direction) {
         showSword(direction);
     }
 
 
-
+    /**
+     * This method is used to add the sword to the map and position it there
+     * @param overworld current map
+     * @param weapon    player current weapon
+     */
     public void addPlayerWeaponToTheScreen(Pane overworld, Weapon weapon) {
 
         getThrowingWeapon().setLayoutY(0);
         getThrowingWeapon().setLayoutX(0);
 
-        int x = weapon.getPosition().getZoneCoordinates().getX() * Dimensions.MAP_COLUMNS.get()/*+weapon.getPosition().getX()*Dimensions.TILE_WIDTH.get()*/;
-        int y = weapon.getPosition().getZoneCoordinates().getY() * Dimensions.MAP_ROWS.get()/*+weapon.getPosition().getY()*Dimensions.TILE_HEIGT.get()*/;
+        int x = weapon.getPosition().getZoneCoordinates().getX() * Dimensions.MAP_COLUMNS.get();
+        int y = weapon.getPosition().getZoneCoordinates().getY() * Dimensions.MAP_ROWS.get();
 
 
         getThrowingWeapon().setLayoutY(weapon.getPosition().getCellCoordinates().getY() * Dimensions.TILE_HEIGT.get());
@@ -238,14 +211,22 @@ public class PlayerView extends CharacterView {
 
     }
 
+    /**
+     * This method is called when a player’s attack ends.
+     * When this method is called, the sword will return to its starting position.
+     */
     public void endAttack() {
-        //setAttacking(false);
         this.getChildren().remove(this.playerSword);
         this.playerSword.setLayoutY(0);
         this.playerSword.setLayoutX(0);
         this.tileImageView.setImage(walkingImage.get(getPlayerDirection())[0]);
     }
 
+    /**
+     * This method adds the sword graphic to the list of nodes,
+     * selecting the correct image based on the player’s current direction
+     * @param direction current player direction
+     */
     public void showSword(Directions direction) {
 
         switch (direction) {
@@ -259,6 +240,10 @@ public class PlayerView extends CharacterView {
         this.getChildren().add(this.playerSword);
     }
 
+    /**
+     * This method moves the player on the map according to the new position provided as input
+     * @param position new player position
+     */
     public void playerChangePosition(Position position) {
         int x = position.getCellCoordinates().getX();
         int y = position.getCellCoordinates().getY();
@@ -268,18 +253,28 @@ public class PlayerView extends CharacterView {
 
     }
 
-
+    /**
+     * This method adds an item to the list of nodes so that it is displayed on screen
+     * @param item item
+     */
     public void takeItem(ItemView item) {
         getChildren().add(item);
         setTileImageView(new Image("com/jdelza/view/assets/player/PLAYER_TAKE_ITEM.png"));
 
     }
 
+    /**
+     * This method changes the player’s on-screen direction
+     * @param direction new direction
+     */
     public void changePlayerDirection(Directions direction) {
         setTileImageView(walkingImage.get(direction)[frame ? 1 : 0]);
     }
 
-
+    /**
+     * This method creates and returns the player’s ‘game over’ animation when they lose
+     * @return game over animation
+     */
     private AnimationTimer playerGameOverAnimation() {
 
 
@@ -326,6 +321,26 @@ public class PlayerView extends CharacterView {
             }
 
         };
+
+
+    }
+
+
+
+    @Override
+    public void changeSprite(Directions direction) {
+        setPlayerDirection(direction);
+
+
+        {
+            if (frame)
+                tileImageView.setImage(walkingImage.get(direction)[0]);
+            else
+                tileImageView.setImage(walkingImage.get(direction)[1]);
+
+            frame = !frame;
+
+        }
 
 
     }

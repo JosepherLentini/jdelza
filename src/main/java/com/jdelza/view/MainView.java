@@ -14,13 +14,13 @@ import javafx.util.Duration;
 import java.util.Observable;
 import java.util.Observer;
 
+/**
+ * This class handles all the game’s graphics and all events relating to transitions between screens
+ */
 public class MainView extends Observable implements Observer{
 
     //Wrapper of all section components
     private final MainScreen mainScreen;
-
-    //Model
-   // private GameModel gameModel;
 
     //Views
     private final GameView gameView;
@@ -31,7 +31,6 @@ public class MainView extends Observable implements Observer{
 
     public MainView() {
 
-        //AudioManager.getInstance().play();
         this.mainScreen = new MainScreen();
         mainScreen.setAlignment(Pos.CENTER);
 
@@ -56,6 +55,9 @@ public class MainView extends Observable implements Observer{
     public UserView getUserView() {return userView;}
     public GameOverView getGameOverView() {return gameOverView;}
 
+    /**
+     * This method allows you to view the story screen
+     */
     public void switchToStoryScene(){
 
         TranslateTransition transition = new TranslateTransition();
@@ -67,12 +69,12 @@ public class MainView extends Observable implements Observer{
 
         transition.setOnFinished(actionEvent -> {
 
-            //System.out.println("finito");
             startView.getStartScreen().goToStorySection();
 
+            AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/story_screen.wav");
+
             setChanged();
-            //notifyObservers("STORY");
-                    notifyObservers(Events.GO_TO_STORY_SCREEN);
+            notifyObservers(Events.GO_TO_STORY_SCREEN);
 
         }
 
@@ -82,69 +84,32 @@ public class MainView extends Observable implements Observer{
     }
 
 
-    /**
-     * This function writes the word "score" in to the status bar
-     */
-    private void writeWordInToHBox(HBox box, String word){
-
-
-        for (char c : word.toCharArray()){
-
-            ImageView currCharImage = new ImageView();
-
-            currCharImage.setFitHeight(24);
-            currCharImage.setFitWidth(24);
-
-            if(!(c == ' ')){
-                String path = "com/jdelza/view/assets/user_section/alphabet_font/CHAR_"
-                        + Character.toString(c).toUpperCase()
-                        +".png";
-
-                currCharImage.setImage(new Image(path));
-            }
-
-
-            box.getChildren().add(currCharImage);
-
-        }
-    }
-
-
-
     @Override
     public void update(Observable o, Object arg) {
 
-        /*
-        if (arg instanceof String stringEvent){
-            switch (stringEvent){
-                case "START_GAME" -> {
-                    mainScreen.getChildren().setAll(gameView.getGamescreen());
-                    //gameView.getGamescreen().requestFocus();
-
-                    setChanged();
-                    notifyObservers("START_GAME");
-                }
-                case "STORY" -> switchToStoryScene();
-                case "USER" -> {
-                    mainScreen.getChildren().setAll(userView.getUserScreen());
-
-                }
-            }
-        }
-
-         */
 
         if (arg instanceof Events events){
             switch (events){
                 case START_GAME -> {
+                    AudioManager.getInstance().getSoundTrackClip().close();
+                    AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/overworld.wav");
                     mainScreen.getChildren().setAll(gameView.getGamescreen());
-                    //gameView.getGamescreen().requestFocus();
                     setChanged();
                     notifyObservers(Events.START_GAME);
+
                 }
-                case GO_TO_STORY_SCREEN -> switchToStoryScene();
-                case GO_TO_USER_SCREEN -> mainScreen.getChildren().setAll(userView.getUserScreen());
+                case GO_TO_STORY_SCREEN -> {
+                    AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/start_press_enter.wav");
+                    switchToStoryScene();
+
+                }
+                case GO_TO_USER_SCREEN -> {
+                    mainScreen.getChildren().setAll(userView.getUserScreen());
+                    AudioManager.getInstance().getSoundTrackClip().close();
+                }
                 case GO_TO_GAME_OVER_MENU -> {
+                    AudioManager.getInstance().getSoundTrackClip().close();
+                    AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/game_over_section.wav");
                     mainScreen.getChildren().setAll(gameOverView.getGameOverScreen());
                     gameOverView.getGameOverScreen().requestFocus();
 
@@ -157,22 +122,11 @@ public class MainView extends Observable implements Observer{
                 case RETRY -> {
                     mainScreen.getChildren().setAll(gameView.getGamescreen());
                     gameView.getGamescreen().requestFocus();
-                /*
-                case SAVE_THE_GAME -> {
-                    mainScreen.getChildren().setAll(userView.getUserScreen());
-                    userView.getUserScreen().getUserSelect().requestFocus();
 
-                }
-
-                 */
                 }
             }
 
             if(o instanceof GameModel && events == Events.SAVE_THE_GAME){
-
-
-                System.out.println("Dovrebbe arrivare da GameModel per cambiare sezione " + o.getClass());
-
                 mainScreen.getChildren().setAll(userView.getUserScreen());
                 userView.getUserScreen().getUserSelect().requestFocus();
             }

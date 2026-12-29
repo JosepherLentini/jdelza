@@ -5,6 +5,7 @@ import com.jdelza.utils.enums.Directions;
 import com.jdelza.utils.enums.Events;
 import com.jdelza.utils.enums.GameStatus;
 import com.jdelza.utils.events.*;
+import com.jdelza.view.AudioManager;
 import com.jdelza.view.GameView;
 import javafx.animation.AnimationTimer;
 import javafx.scene.input.KeyCode;
@@ -21,7 +22,7 @@ import java.util.Observer;
 public class GameController implements Observer {
 
     private final GameModel gameModel;
-    //private final GameView gameView;
+
     private GameStatus gameStatus;
 
     private AnimationTimer gameLoop;
@@ -137,8 +138,6 @@ public class GameController implements Observer {
 
     }
 
-
-
     /**
      * This method allows the player’s movement to be executed in the view and the model to be updated
      * @param now
@@ -239,7 +238,6 @@ public class GameController implements Observer {
                     }
                 }
 
-
             }
 
         }
@@ -250,10 +248,7 @@ public class GameController implements Observer {
             }
         }
 
-        if (arg instanceof PlayerAttack){
-            gameModel.getPlayer().endAttack();
-
-        }
+        if (arg instanceof PlayerAttack){gameModel.getPlayer().endAttack();}
 
         if (arg instanceof SwordThrowing st){
 
@@ -261,26 +256,19 @@ public class GameController implements Observer {
 
                 gameModel.getPlayer().resetAttack();
             }else{
-
+                AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/sword_throwing.wav");
                 gameModel.getPlayer().setWeaponThrowing(true);
             }
         }
 
-        if (arg instanceof PlayerTakeItem pti){
-            if(pti.getStatus() == GameStatus.END )  gameModel.getPlayer().setTakingItem(false);
-        }
+        if (arg instanceof PlayerTakeItem pti){if(pti.getStatus() == GameStatus.END )  gameModel.getPlayer().setTakingItem(false);}
 
         if(arg instanceof ChangeZone changeZone){
             gameModel.getCurrentMap().setZoneChanging(!(changeZone.getStatus() == GameStatus.END));
             gameModel.endOfSwitchZone();
         }
 
-        if(arg instanceof GameStatus gameStatus && gameStatus == GameStatus.GAME_OVER){
-            gameLoop.stop();
-        }
-
-
-
+        if(arg instanceof GameStatus gameStatus && gameStatus == GameStatus.GAME_OVER){gameLoop.stop();}
 
     }
 }

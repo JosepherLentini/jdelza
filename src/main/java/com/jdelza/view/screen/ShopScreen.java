@@ -50,19 +50,8 @@ public class ShopScreen extends Pane {
 
         this.setPrefSize(larghezzaMappa, altezzaMappa);
 
-        //If you set minimum and maximum dimensions, the component will not adapt to its parent
         this.setMinSize(this.larghezzaMappa, this.altezzaMappa);
         this.setMaxSize(this.larghezzaMappa, this.altezzaMappa);
-
-        /*
-        costBox.setStyle(
-                "-fx-border-color: red; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 3px; "
-
-        );
-
-         */
 
 
 
@@ -74,15 +63,10 @@ public class ShopScreen extends Pane {
 
         this.getChildren().add(iw);
         this.getChildren().addAll(leftFire, rightFire, npc);
-        //this.getChildren().add(playerView);
+
 
         if(itemType != ItemType.SWORD && itemType != null){
-            /*
-            ItemView rupia = new ItemView(ItemType.RUPEE);
-            rupia.setPosition(3, 6.5);
-            this.getChildren().add(rupia);
 
-             */
 
             HBox costLine = new HBox();
             costLine.setPrefSize(Dimensions.TILE_WIDTH.get()*2, TILE_HEIGT.get());
@@ -122,11 +106,17 @@ public class ShopScreen extends Pane {
         }
     }
 
-
+    /**
+     * This method is used to prevent any more items from the shop from being displayed
+     */
     public void removeShopItem(){
         this.getChildren().remove(this.shopItem);
     }
 
+    /**
+     * This method is used to set the price of the item
+     * @param cost price
+     */
     public void drawCost(int cost){
 
             costBox.getChildren().clear();
@@ -143,9 +133,6 @@ public class ShopScreen extends Pane {
                 }
 
     }
-
-
-
 
 
 

@@ -6,35 +6,24 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
+/**
+ * This class represents the graphic of a fire that appears in the shops
+ */
 public class FIreView extends Pane {
-
-    private double x;
-    private double y;
 
     private boolean changeImage;
 
     private ImageView fireImage;
 
+    /**
+     * FireView constructor
+     * @param x Position in pixels on the X-axis
+     * @param y Position in pixels on the Y-axis
+     */
     public FIreView(Double x, Double y) {
-        this.x = x;
-        this.y = y;
+
 
         fireImage = new ImageView();
-
-        /*
-        this.setStyle(
-                "-fx-border-color: red; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 3px; "
-
-
-
-        );
-
-         */
-        //this.setMinSize(this.larghezzaMappa-4*Dimensions.TILE_WIDTH.get(), this.altezzaMappa-4* Dimensions.TILE_HEIGT.get());
-        //this.setMaxSize(this.larghezzaMappa-4*Dimensions.TILE_WIDTH.get(), this.altezzaMappa-4* Dimensions.TILE_HEIGT.get());
-
 
 
         this.setMinSize(Dimensions.TILE_WIDTH.get(), Dimensions.TILE_HEIGT.get());
@@ -51,8 +40,10 @@ public class FIreView extends Pane {
         fireAnimation();
     }
 
+    /**
+     * This method creates a fire animation
+     */
     private void fireAnimation(){
-
 
         AnimationTimer fireAnimation = new AnimationTimer() {
 
@@ -84,9 +75,6 @@ public class FIreView extends Pane {
         };
 
         fireAnimation.start();
-
-
-
 
     }
 

@@ -4,6 +4,9 @@ import com.jdelza.utils.enums.Dimensions;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+/**
+ * This class represents the graphic representation of a rock
+ */
 public class RockView extends WeaponView{
 
     public RockView(String weaponID) {

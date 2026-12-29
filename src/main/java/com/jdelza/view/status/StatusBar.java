@@ -1,12 +1,13 @@
 package com.jdelza.view.status;
 
 import com.jdelza.utils.enums.Dimensions;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 
+/**
+ * This class represents the status bar container, which displays information
+ * relating to the game’s status, such as lives, items, score, etc.
+ */
 public class StatusBar extends HBox {
 
 
@@ -41,10 +42,8 @@ public class StatusBar extends HBox {
 
     }
 
-
-    public StatusMap getStatusMap() {
-        return statusMap;
-    }
+    //Get methods
+    public StatusMap getStatusMap() {return statusMap;}
     public ItemsBar getItemsBar() {return itemsBar;}
     public StatusWeaponBar getStatusWeaponBar() {return statusWeaponBar;}
     public StatusScoreBar getStatusScoreBar() {return statusScoreBar;}

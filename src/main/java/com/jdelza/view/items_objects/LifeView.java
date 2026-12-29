@@ -2,8 +2,6 @@ package com.jdelza.view.items_objects;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -40,24 +38,4 @@ public class LifeView extends StackPane {
 
     }
 
-    /**
-     * Set class image to middle hearth
-     */
-    public void setToMiddleHearth(){
-        lifeImage.setImage(this.middleHearth);
-    }
-
-    /**
-     * Set class image to full hearth
-     */
-    public void setToFullHearth(){
-        lifeImage.setImage(this.fullHearth);
-    }
-
-    /**
-     * Set class image to empty hearth
-     */
-    public void setToEmptyHearth(){
-        this.lifeImage.setImage(this.emptyHearth);
-    }
 }

@@ -10,7 +10,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 
-
+/**
+ * This class displays the current score in the status bar
+ */
 public class StatusScoreBar extends VBox {
 
 
@@ -81,8 +83,11 @@ public class StatusScoreBar extends VBox {
         }
     }
 
-
-    public void incrementPlayerScore(int score){
+    /**
+     * This method displays the new score in the bar
+     * @param score new score
+     */
+    public void drawPlayerScore(int score){
 
         scoreCount.getChildren().clear();
 

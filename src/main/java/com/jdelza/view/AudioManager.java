@@ -14,26 +14,40 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 
 import static javax.sound.sampled.Clip.LOOP_CONTINUOUSLY;
 
+/**
+ * This class handles the game’s sound effects
+ */
 public class AudioManager {
 
     private static AudioManager instance;
 
-    private Clip soundTrack;
+    private Clip soundTrackClip;
 
+    /**
+     * This method returns an instance of the class
+     * @return AudioManager instance
+     */
     public static AudioManager getInstance() {
         if (instance == null)
             instance = new AudioManager();
         return instance;
     }
 
-    private AudioManager() {
+    private AudioManager(){
 
+        try {
+            this.soundTrackClip = AudioSystem.getClip();
+
+        }catch (LineUnavailableException e){
+            e.printStackTrace();
+        }
     }
 
+    /**
+     * This method takes the path of a sound as input and plays it back
+     * @param filename sound path
+     */
     public void play(String filename) {
-
-        //"C:/Users/Giuseppe Lentini/Downloads/01. Title Screen.mp3"
-
 
         try {
             InputStream in = new BufferedInputStream(new FileInputStream(filename));
@@ -41,7 +55,6 @@ public class AudioManager {
             Clip clip = AudioSystem.getClip();
             clip.open(audioIn);
             clip.start();
-
         } catch (FileNotFoundException e1) {
             e1.printStackTrace();
         } catch (IOException e1) {
@@ -54,14 +67,15 @@ public class AudioManager {
     }
 
 
-    public void setSoundTrack(String filename){
+    public void playSoundtrack(String filename) {
 
         try {
             InputStream in = new BufferedInputStream(new FileInputStream(filename));
             AudioInputStream audioIn = AudioSystem.getAudioInputStream(in);
-            soundTrack = AudioSystem.getClip();
-            soundTrack.open(audioIn);
-            soundTrack.loop(LOOP_CONTINUOUSLY);
+
+            soundTrackClip.open(audioIn);
+            soundTrackClip.start();
+            soundTrackClip.loop(LOOP_CONTINUOUSLY);
 
         } catch (FileNotFoundException e1) {
             e1.printStackTrace();
@@ -74,16 +88,6 @@ public class AudioManager {
         }
     }
 
-    public Clip getSoundTrack() {
-        return soundTrack;
-    }
 
-
-
-    public void changeAndPlayNewSoundtrack(String filename){
-        soundTrack.close();
-        setSoundTrack(filename);
-        AudioManager.this.soundTrack.start();
-    }
-
+    public Clip getSoundTrackClip(){return this.soundTrackClip;}
 }

@@ -6,6 +6,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
+/**
+ * This class displays the player’s name
+ */
 public class NameBar extends StackPane {
 
 
@@ -20,13 +23,10 @@ public class NameBar extends StackPane {
         this.setMaxSize(552, 200);
         this.setMinSize(552, 200);
 
-
-
         nameBarImageView.setImage(new Image("com/jdelza/view/assets/user_section/REGISTER_YOUR_NAME.png"));
         nameBarImageView.setFitWidth(552);
         nameBarImageView.setFitHeight(100);
         this.getChildren().add(nameBarImageView);
-
 
 
         nameBox.setPrefSize(552, 24);
@@ -34,11 +34,6 @@ public class NameBar extends StackPane {
         nameBox.setMinSize(552, 24);
         nameBox.setTranslateX(48);
         this.getChildren().add(nameBox);
-
-
-
-
-
 
     }
 

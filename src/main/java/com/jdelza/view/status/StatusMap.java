@@ -5,6 +5,9 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 
+/**
+ * This class represents the part of the status bar where a thumbnail of the map and the user’s position on it are displayed
+ */
 public class StatusMap extends StackPane {
 
     private Pane indicator;
@@ -39,17 +42,6 @@ public class StatusMap extends StackPane {
                 "-fx-background-color: green; "
         );
 
-        /*
-        this.setStyle(
-
-                        "-fx-border-color: blue; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 2px; "
-        );
-
-         */
-
-
 
         this.setAlignment(Pos.CENTER);
         //this.setTranslateX(10);
@@ -60,7 +52,11 @@ public class StatusMap extends StackPane {
     }
 
 
-
+    /**
+     * This method moves the cursor to the correct position based on the player’s position on the map
+     * @param YCoordinate X-axis player position
+     * @param XCoordinate Y-axis player position
+     */
     public void moveIndicatorToCurrentPlayerPosition(double YCoordinate, double XCoordinate){
         //reset all position settings
         indicator.setLayoutX(0);
@@ -76,7 +72,13 @@ public class StatusMap extends StackPane {
 
     }
 
-
+    /**
+     * This method draws the current map of the environment in which the player is located
+     * @param rows  map rows
+     * @param columns map columns
+     * @param indicatorPositionX player zone position x-axis
+     * @param indicatorPositionY player zone position y-axis
+     */
     public void drawMap(int rows, int columns, int indicatorPositionX, int indicatorPositionY){
 
         this.map.setPrefSize(17*columns, 17*rows);

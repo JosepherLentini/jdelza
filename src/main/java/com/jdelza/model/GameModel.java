@@ -51,15 +51,10 @@ public class GameModel extends Observable {
     public void startGame(){
 
 
-
-        //setChanged();
-        //notifyObservers("START_GAME");
-        //notifyObservers(Events.START_GAME);
         initializeMap();
 
         player.setPosition(storage.getSelectedPlayerData().getPlayerPosition());
 
-        //player.setNumberOfRupies(storage.getSelectedPlayerData().getNumberOfRupies());
         player.getPlayerRupie().setQuantity(storage.getSelectedPlayerData().getNumberOfRupies());
 
         player.setScore(storage.getSelectedPlayerData().getPlayerScore());
@@ -87,8 +82,7 @@ public class GameModel extends Observable {
 
     public void saveGame(){
 
-        //player.setPosition(new Position(new Coordinates(7,7), new Coordinates(7,7)));
-        //player.setLivesLeft(3.0);
+
         player.setPlayerDirection(Directions.DOWN);
 
         storage.saveGame(player, overworld);
@@ -175,8 +169,6 @@ public class GameModel extends Observable {
             //player.setPosition(overworld.getEntryPosition().getCellCoordinates());
 
 
-        System.out.println("entro nel enviro" + overworld.getEntryPosition() );
-        System.out.println("e ci entro alla posizione indicata " + player.getPosition());
 
 
 
@@ -225,17 +217,9 @@ public class GameModel extends Observable {
         }
 
 
-        //this.currentMap = new ShopMap(new Coordinates(4,1));
-        //player.setPlayerMapPosition(env.getEntryPosition().getZoneCoordinates());
-        //player.setPosition(env.getEntryPosition().getCellCoordinates());
         player.setPosition(Position.clonePosition(env.getEntryPosition()));
 
-
-        System.out.println("entro nel enviro " + env.getEntryPosition() );
-        System.out.println("e ci entro alla posizione indicata " + player.getPosition());
-
         this.currentMap = (GameMap) env;
-
 
     }
 
@@ -250,20 +234,6 @@ public class GameModel extends Observable {
 
         //Before zone changing, remove all items in the zone
 
-        /*
-        Arrays.stream(currentMap.getZone(player.getPosition().getZoneCoordinates()).getZone()).flatMap(Arrays::stream).forEach(t->{
-
-
-            if(t.getItem() != null){
-                Position currentItemPosition = new Position(player.getPosition().getZoneCoordinates(), t.getZoneTilePosition());
-
-                setChanged();
-                notifyObservers(new DeleteItems(currentItemPosition));
-            }
-
-        });
-
-         */
 
         Arrays.stream(currentMap.getZone(player.getPosition().getZoneCoordinates()).getZone())
                 .flatMap(Arrays::stream)
@@ -551,9 +521,9 @@ public class GameModel extends Observable {
                     armedEnemyActions(armedEnemy);
 
                 }else{
-                    //System.out.println(enemy.getEnemyAction() + " " + enemy.getSteps());
+
                     moveEnemy(enemy);
-                    //nonArmedEnemyAction(enemy);
+
                 }
 
             });

@@ -2,22 +2,19 @@ package com.jdelza.view.screen;
 
 import com.jdelza.utils.enums.Dimensions;
 import javafx.animation.AnimationTimer;
-import javafx.event.EventHandler;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 
 import java.awt.*;
 
+/**
+ * This class represents the graphics for the start screen
+ */
 public class StartScreen extends Pane {
-
-
 
     private ImageView startImageView;
 
-    private boolean storySection = false;
     private StoryScreen storyScreen = new StoryScreen();
 
     private AnimationTimer startAnimation;
@@ -26,8 +23,6 @@ public class StartScreen extends Pane {
     public StartScreen() {
 
 
-
-        //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/Shop.png"
         startImageView = new ImageView(new Image("com/jdelza/view/assets/start_data/START_1.png"));
 
         startImageView.setFitWidth(Dimensions.RENDER_SCREEN_WIDTH.get());
@@ -37,7 +32,7 @@ public class StartScreen extends Pane {
         this.setMaxSize(Dimensions.RENDER_SCREEN_WIDTH.get(), Dimensions.RENDER_SCREEN_HEIGHT.get());
         this.setMinSize(Dimensions.RENDER_SCREEN_WIDTH.get(), Dimensions.RENDER_SCREEN_HEIGHT.get());
 
-        //LEGGE GLI EVENTI PRIMA DEL COMPONENTE WRAPPER
+
         this.setFocusTraversable(true);
         this.requestFocus();
 
@@ -61,8 +56,6 @@ public class StartScreen extends Pane {
                         imageIndex =1;
                     }
 
-                    System.out.println(imageIndex);
-
                     startImageView.setImage(
                             new Image(
                                     "com/jdelza/view/assets/start_data/START_"+imageIndex+".png"));
@@ -74,15 +67,6 @@ public class StartScreen extends Pane {
 
         };
 
-        /*
-        this.setStyle(
-                "-fx-border-color: blue; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 3px; "
-        );
-
-         */
-
         this.getChildren().add(startImageView);
 
 
@@ -91,25 +75,31 @@ public class StartScreen extends Pane {
 
 
     }
-
+    //Get method
     public StoryScreen getStoryScreen() {
         return storyScreen;
     }
 
-    public void setStoryScreen(StoryScreen storyScreen) {
-        this.storyScreen = storyScreen;
-    }
 
+    /**
+     * This method changes the image on the start screen
+     * @param image new image
+     */
     public void setStartImageViewImage(Image image) {
         this.startImageView.setImage(image);
     }
 
+    /**
+     * This method stop the start screen animation
+     */
     public void stopTitleBackgroundAnimation(){
         this.startAnimation.stop();
     }
 
+    /**
+     * This method changes the screen in the history section
+     */
     public void goToStorySection(){
-        storySection = true;
 
         this.getChildren().setAll(getStoryScreen());
         startAnimation.stop();

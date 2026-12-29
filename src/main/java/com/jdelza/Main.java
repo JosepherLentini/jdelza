@@ -11,19 +11,13 @@ import com.jdelza.model.StartModel;
 import com.jdelza.model.UserModel;
 import com.jdelza.model.characters.Player;
 import com.jdelza.model.game_data.GameDataStorage;
-import com.jdelza.utils.enums.Directions;
 import com.jdelza.view.AudioManager;
 import com.jdelza.view.MainView;
-import com.jdelza.view.UserView;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-
 import java.awt.*;
 
 
@@ -103,6 +97,12 @@ public class Main extends Application{
         stage.setMaximized(true);
 
         stage.centerOnScreen();
+
+        stage.setOnCloseRequest(event -> {
+            AudioManager.getInstance().getSoundTrackClip().stop();
+            AudioManager.getInstance().getSoundTrackClip().close();
+
+        });
 
 
         stage.show();

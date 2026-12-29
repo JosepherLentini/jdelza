@@ -6,12 +6,18 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
+/**
+ * This class represents the graphics for an NPC
+ */
 public class NpcView extends Pane {
 
     private ImageView npcImageView;
     private String imagePath;
 
-
+    /**
+     * NPC constructor
+     * @param npcType npc type
+     */
     public NpcView(NPCType npcType) {
 
         this.npcImageView = new ImageView();

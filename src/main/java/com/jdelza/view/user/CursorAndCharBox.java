@@ -5,13 +5,12 @@ import com.jdelza.view.screen.UserScreen;
 import javafx.animation.AnimationTimer;
 import javafx.scene.image.ImageView;
 
+/**
+ * This class initially represents a cursor, but it can also represent a character to be displayed
+ */
 public class CursorAndCharBox extends CharBox{
 
-
-    private boolean isCursor = true;
     private AnimationTimer cursor;
-
-
 
     //Class imageview
     private ImageView charImageView;
@@ -29,11 +28,6 @@ public class CursorAndCharBox extends CharBox{
         this.charImageView = new ImageView();
         this.charImageView.setFitWidth(24);
         this.charImageView.setFitHeight(24);
-
-
-
-
-
 
 
         //create cursor animation

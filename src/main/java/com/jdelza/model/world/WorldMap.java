@@ -48,10 +48,6 @@ public class WorldMap extends GameMap implements Environment {
 
 
 
-        this.getZone(new Coordinates(6, 6)).addEnemy(
-                new Octorock(new Position(new Coordinates(6, 6), new Coordinates(10, 6))).setEnemyID("1"));
-
-
 
 
         /*
@@ -69,20 +65,11 @@ public class WorldMap extends GameMap implements Environment {
         );
  */
 
-        this.getZone(new Coordinates(6, 7)).addEnemy(
-                new Octorock(new Position(new Coordinates(6, 7), new Coordinates(3, 4))).setEnemyID()
 
-        );
-
-
-
-        this.getZone(new Coordinates(8, 7)).addEnemy(
-                new Gorya(new Position(new Coordinates(8,7), new Coordinates(7,7))).setEnemyID()
-        );
 
         //createEnemiesFromFile().stream().forEach(e-> this.getZone(e.getEnemyMapCoordinates()).addEnemy(e));
 
-
+        /*
 
         addEnvironment(
                 new ShopMap(
@@ -141,7 +128,9 @@ public class WorldMap extends GameMap implements Environment {
 
         );
 
-        /*
+
+
+
         addEnvironment(
                 new DungeonMap(
                         new Position(new Coordinates(4,7), new Coordinates(8, 4)),
@@ -156,20 +145,6 @@ public class WorldMap extends GameMap implements Environment {
         );
 
          */
-
-
-        addEnvironment(
-                new DungeonMap(
-                        new Position(new Coordinates(4,7), new Coordinates(8, 4)),
-                        Level.FOURTH,
-                        new Position(new Coordinates(2,3), new Coordinates(7, 9)),
-                        new ArrayList<>(List.of(
-                                new Position(new Coordinates(2,3), new Coordinates(7, 9)),
-                                new Position(new Coordinates(2,3), new Coordinates(8, 9))
-                        ))
-                )
-
-        );
 
 
     }
@@ -207,7 +182,7 @@ public class WorldMap extends GameMap implements Environment {
 
 
 
-    private void addEnvironment(Environment environment){
+    public void addEnvironment(Environment environment){
 
         getZone(environment.getEnvironmentPosition().getZoneCoordinates())
                 .getTile(environment.getEnvironmentPosition().getCellCoordinates())
@@ -217,7 +192,8 @@ public class WorldMap extends GameMap implements Environment {
     @Override
     public void setLogicMap(){
         //System.out.println("crea logic");
-        String collisionPath = "C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/logic-world/Overworld_collisioni.csv";
+        //String collisionPath = "C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/logic-world/Overworld_collisioni.csv";
+        String collisionPath = "src/main/java/com/jdelza/model/model_game_constructions/overworld_logic_map.csv";
         List<List<Integer>> logicMap = new ArrayList<>();
 
         try {

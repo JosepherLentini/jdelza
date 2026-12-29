@@ -13,22 +13,22 @@ public class GameDataStorage {
     private PlayerID selectedPlayer = PlayerID.PLAYER_1;
     private int playerSelectedIndex = 1;
 
-    private PlayerInitializationData PLAYER_1;
-    private PlayerInitializationData PLAYER_2;
-    private PlayerInitializationData PLAYER_3;
+    private PlayerData PLAYER_1;
+    private PlayerData PLAYER_2;
+    private PlayerData PLAYER_3;
 
 
 
     public GameDataStorage() throws IOException {
 
-        PLAYER_1 = new PlayerInitializationData();
-        PLAYER_2 = new PlayerInitializationData();
-        PLAYER_3 = new PlayerInitializationData();
+        PLAYER_1 = new PlayerData();
+        PLAYER_2 = new PlayerData();
+        PLAYER_3 = new PlayerData();
 
     }
 
 
-    public PlayerInitializationData getPlayerData(int playerIndex){
+    public PlayerData getPlayerData(int playerIndex){
         return switch (playerIndex) {
             case 1 -> PLAYER_1;
             case 2 -> PLAYER_2;
@@ -38,7 +38,7 @@ public class GameDataStorage {
 
     }
 
-    public PlayerInitializationData getPlayerData(PlayerID id){
+    public PlayerData getPlayerData(PlayerID id){
         return switch (id) {
             case PLAYER_1 -> this.PLAYER_1;
             case PLAYER_2 -> this.PLAYER_2;
@@ -49,7 +49,7 @@ public class GameDataStorage {
     }
 
     //Get methods
-    public PlayerInitializationData getSelectedPlayerData(){
+    public PlayerData getSelectedPlayerData(){
         return getPlayerData(selectedPlayer);
     }
     public PlayerID getSelectedPlayer() {return selectedPlayer;}
@@ -86,9 +86,9 @@ public class GameDataStorage {
 
     public void retry() throws IOException {
         switch (selectedPlayer) {
-            case PLAYER_1 -> this.PLAYER_1 = new PlayerInitializationData();
-            case PLAYER_2 -> this.PLAYER_2 = new PlayerInitializationData();
-            case PLAYER_3 -> this.PLAYER_3 = new PlayerInitializationData();
+            case PLAYER_1 -> this.PLAYER_1 = new PlayerData();
+            case PLAYER_2 -> this.PLAYER_2 = new PlayerData();
+            case PLAYER_3 -> this.PLAYER_3 = new PlayerData();
 
         };
     }

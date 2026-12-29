@@ -2,15 +2,12 @@ package com.jdelza.view;
 
 import com.jdelza.model.characters.Enemy;
 import com.jdelza.model.entities.Coordinates;
-import com.jdelza.model.items.Rupie;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.*;
 import com.jdelza.utils.events.*;
-import com.jdelza.view.characters.EnemyView;
 
 import com.jdelza.view.characters.*;
 import com.jdelza.view.characters.PlayerView;
-import com.jdelza.view.characters.TektiteView;
 import com.jdelza.view.items_objects.ItemView;
 import com.jdelza.view.overworld.Overworld;
 import com.jdelza.view.screen.DungeonScreen;
@@ -26,7 +23,9 @@ import javafx.util.Duration;
 import java.util.*;
 import java.util.List;
 
-
+/**
+ * This class handles all the screens, events and actions in a game session
+ */
 public class GameView extends Observable implements Observer{
 
 
@@ -44,36 +43,12 @@ public class GameView extends Observable implements Observer{
     }
 
 
-
-    public void placeEnemiesInToTheMap(List<Enemy> enemies){
-        enemies.forEach(
-                enemy -> {
-                    EnemyView newEnemy = null;
-
-                    int x = enemy.getPosition().getCellCoordinates().getX()*Dimensions.TILE_WIDTH.get();
-                    int y = enemy.getPosition().getCellCoordinates().getY()*Dimensions.TILE_HEIGT.get();
-
-                    switch (enemy.getEnemyType()){
-                        case OCTOROK -> newEnemy = new OctorockView(enemy.getEnemyID());
-                        case TEKTITE -> newEnemy = new TektiteView(enemy.getEnemyID());
-                        case GORYA -> newEnemy = new GoryaView(enemy.getEnemyID());
-                    }
-
-                    if (newEnemy != null){
-                        newEnemy.setTranslateY(y);
-                        newEnemy.setTranslateX(x);
-
-                        gamescreen.getOverworldWrapper().getChildren().add(newEnemy);
-                    }
-
-                }
-        );
-    }
-
-
     //Get methods
     public GameScreen getGamescreen() {return gamescreen;}
 
+    /**
+     * This method creates and plays the animation that shows the player getting hurt
+     */
     public void injuring(){
 
         //gamescreen.getPlayer().setInjuring(true);
@@ -111,6 +86,11 @@ public class GameView extends Observable implements Observer{
         injureAnimation.start();
     }
 
+    /**
+     * This method creates and plays the animation that shows the player attacking with their weapon
+     * @param weapon weapon
+     * @param throwing  is the weapon throwing
+     */
     public void playerViewAttack(Weapon weapon, boolean throwing){
 
         Directions direction = weapon.getWeaponDirection();
@@ -171,27 +151,33 @@ public class GameView extends Observable implements Observer{
 
     }
 
+    /**
+     * This method stops the display of the weapon in flight after it has been thrown by the player
+     */
     public void endMoveThrownWeaponView(){
 
-        gamescreen.getPlayer().getThrowingWeapon().swordCollision(gamescreen.getOverworldWrapper(), player);
+        gamescreen.getPlayer().getThrowingWeapon().swordCollision(gamescreen.getOverworldWrapper());
 
         setChanged();
         notifyObservers(new SwordThrowing(Directions.DOWN, GameStatus.END));
 
     }
 
+    /**
+     * This method displays an animation of the player when they pick up an item
+     * @param itemType item
+     */
     public void playerTakeItemAnimation(ItemType itemType){
 
         if(gamescreen.getCurrentEnvironment() instanceof ShopScreen sc){
             sc.removeShopItem();
-            //player.takeItemAnimation(itemType);
+
 
             ItemView item = new ItemView(itemType);
 
             item.setLayoutY(-Dimensions.TILE_HEIGT.get()-10);
 
             player.takeItem(item);
-            //player.setLayoutY( -Dimensions.TILE_HEIGT.get());
 
             TranslateTransition transition  = new TranslateTransition();
             transition.setNode(item);
@@ -214,6 +200,12 @@ public class GameView extends Observable implements Observer{
 
     }
 
+    /**
+     * This method shows an animation of the map moving to the new zone
+     * @param direction player direction
+     * @param currentEnvironment current environment
+     * @param enemies list of enemies
+     */
     public void changeZone(Directions direction, Pane currentEnvironment, List<Enemy> enemies){
 
         int addPlayerPositionIfInDungeon = 0;
@@ -275,7 +267,7 @@ public class GameView extends Observable implements Observer{
         //When transition ends
         parallel.setOnFinished(e-> {
 
-            placeEnemiesInToTheMap(enemies);
+            gamescreen.placeEnemiesInToTheMap(enemies);
 
             setChanged();
             notifyObservers(new ChangeZone(new Coordinates(0,0), direction, GameStatus.END));
@@ -288,6 +280,9 @@ public class GameView extends Observable implements Observer{
 
     }
 
+    /**
+     * This method creates and plays the player’s death animation
+     */
     public void playerDeath(){
         javafx.animation.AnimationTimer deadAnimation = new AnimationTimer() {
 
@@ -329,7 +324,9 @@ public class GameView extends Observable implements Observer{
         deadAnimation.start();
     }
 
-
+    /**
+     * This method runs all the animations that need to be displayed following the player’s movement
+     */
     public void gameOverEvents(){
 
         setChanged();
@@ -354,7 +351,7 @@ public class GameView extends Observable implements Observer{
 
                 if (l - current > period) {
                     if (times <= 0) {
-
+                        AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/player_death.wav");
                         playerDeath();
                         stop();
                     }
@@ -392,36 +389,13 @@ public class GameView extends Observable implements Observer{
 
         if (arg instanceof InitializeGame ig){
 
-            placeEnemiesInToTheMap(ig.getStartMapEnemies());
+            gamescreen.placeEnemiesInToTheMap(ig.getStartMapEnemies());
             gamescreen.startGameView(ig.getPlayer());
         }
 
         if(arg instanceof ContinueTheGame continueTheGame){
-            gamescreen.setCurrentEnvironment(gamescreen.getOverworld());
 
-            gamescreen.getOverworldWrapper().getChildren().remove(gamescreen.getGameOverStatus());
-
-            gamescreen.getOverworldWrapper().getChildren().remove(gamescreen.getCurrentEnvironment());
-            gamescreen.getOverworldWrapper().getChildren().add(gamescreen.getOverworld());
-
-            gamescreen.getStatusBar().getStatusMap().drawMap(
-                    Dimensions.MAP_ROWS.get(),
-                    Dimensions.MAP_COLUMNS.get(),
-                    continueTheGame.getPlayer().getPosition().getZoneCoordinates().getX(),
-                    continueTheGame.getPlayer().getPosition().getZoneCoordinates().getY()
-            );
-
-            placeEnemiesInToTheMap(continueTheGame.getEnemies());
-
-            gamescreen.getPlayer().getTileImageView().setImage(gamescreen.getPlayer().getWalkingImage().get(continueTheGame.getPlayer().getPlayerDirection())[0]);
-            gamescreen.getOverworldWrapper().getChildren().add(gamescreen.getPlayer());
-
-
-            gamescreen.mapPlacement(continueTheGame.getPlayer().getPosition());
-            gamescreen.playerPlacement(continueTheGame.getPlayer().getPosition());
-            gamescreen.getStatusBar().getStatusLifeBar().drawHearts(continueTheGame.getPlayer().getTotalLives(),continueTheGame.getPlayer().getLivesLeft());
-            gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity(continueTheGame.getPlayer().getPlayerRupie().getQuantity());
-
+           gamescreen.continueTheGame(continueTheGame);
         }
 
         if (arg instanceof PlayerMovement pm){gamescreen.movePlayer(pm);}
@@ -436,7 +410,6 @@ public class GameView extends Observable implements Observer{
         }
 
         if (arg instanceof EnemyMovement em){
-            //gamescreen.moveEnemies(em.getEnemies());
             gamescreen.moveEnemy(em.getEnemy());
         }
         else if (arg instanceof Attack a){getGamescreen().moveEnemyWeapon(a.getWeapon());}
@@ -446,26 +419,30 @@ public class GameView extends Observable implements Observer{
         else if (arg instanceof RemoveWeapons remove) {gamescreen.removeEnemyWeapon(remove.getDeleteWeapon());}
 
         if(arg instanceof PlayerTakeDamage pc){
+            AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/player_hurt.wav");
             injuring();
             gamescreen.getStatusBar().getStatusLifeBar().drawHearts(pc.getTotalLives(), pc.getLivesLeft());
         }
 
-        if(arg instanceof PlayerAttack pa){playerViewAttack(pa.getPlayerWeapon(), pa.isThrowWeapon());}
+        if(arg instanceof PlayerAttack pa){
+            AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/sword_attack.wav");
+            playerViewAttack(pa.getPlayerWeapon(), pa.isThrowWeapon());
+        }
 
         if (arg instanceof SwordThrowing) {
             SwordThrowing s = (SwordThrowing) arg;
             if (s.getStatus() == GameStatus.END){
                 endMoveThrownWeaponView();
             }else{
+
                 player.moveThrownWeaponView(s.getDirection());
             }
 
         }
 
         if(arg instanceof EnemyDeath ed){
-            gamescreen.removeDeadEnemies(ed.getDeathEnemy());
-            gamescreen.getStatusBar().getStatusScoreBar().incrementPlayerScore(ed.getPlayerScore());
-            gamescreen.addItemInToTheMap(ed.getDeathEnemyPosition(), ItemType.RUPEE);
+            AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/enemy_death.wav");
+            gamescreen.enemyDeath(ed);
         }
 
         if (arg instanceof EnterEnvironment env){
@@ -485,6 +462,9 @@ public class GameView extends Observable implements Observer{
                     );
                 }
                 case DUNGEON -> {
+
+                    AudioManager.getInstance().getSoundTrackClip().close();
+                    AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/dungeon.wav");
 
                     EnterDungeon edu = (EnterDungeon) env;
                     gamescreen.enterDungeon(edu.getEntryPosition(), edu.getDungeonLevel(), edu.getPlayerDirection(), edu.getYLength(), edu.getXLength());
@@ -513,63 +493,55 @@ public class GameView extends Observable implements Observer{
                     );
                 }
             }
-            placeEnemiesInToTheMap(env.getEnemies());
+            gamescreen.placeEnemiesInToTheMap(env.getEnemies());
         }
 
         if (arg instanceof PlayerTakeItem pti){
 
             if (pti.isShop()) {
-                if(pti.getItem() == ItemType.SWORD){
-
+                if (pti.getItem() == ItemType.SWORD) {
                     gamescreen.getStatusBar().getStatusWeaponBar().addSword();
-                }else{
-                    playerTakeItemAnimation(pti.getItem());
                 }
+                AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/take_shop_item1.wav");
+                AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/take_shop_item2.wav");
+
                 playerTakeItemAnimation(pti.getItem());
-
-            }else{
+            } else {
+                AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/get_item.wav");
                 gamescreen.deleteItem(pti.getPosition());
-
             }
         }
 
         if (arg instanceof DeleteItems di){gamescreen.deleteItem(di.getItemPosition());}
 
-        if (arg instanceof BuyItemEvent buyItemEvent){gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity(buyItemEvent.getRemainingRupies());}
+        if (arg instanceof BuyItemEvent buyItemEvent){gamescreen.getStatusBar().getItemsBar().getRupie().changeItemQuantity(buyItemEvent.getRemainingRupies());}
 
-        if (arg instanceof IncrementItems incItem){
-
-            switch(incItem.getItemType()){
-                case LIFE -> gamescreen.getStatusBar().getStatusLifeBar().drawHearts(incItem.getMaxQuantity(), incItem.getFinalItemQuantity());
-                case RUPEE -> gamescreen.getStatusBar().getItemsBar().getRupie().incrementItemQuantity((int)incItem.getFinalItemQuantity());
-                case KEY -> gamescreen.getStatusBar().getItemsBar().getKey().incrementItemQuantity((int)incItem.getFinalItemQuantity());
-
-            }
-        }
+        if (arg instanceof IncrementItems incItem){gamescreen.incrementItem(incItem);}
 
         if(arg instanceof GameStatus gameStatus){
             if(gameStatus == GameStatus.GAME_OVER) {
+                AudioManager.getInstance().getSoundTrackClip().close();
+                AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/game_over.wav");
                 gameOverEvents();
             }
             else gamescreen.pauseTheGameView(gameStatus);
-
         }
 
         if (arg == Events.RETRY){
+            AudioManager.getInstance().getSoundTrackClip().close();
+            AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/overworld.wav");
+
             gamescreen.getGameOverStatus().getChildren().removeAll(gamescreen.getGameOverStatus().getGameOverWord(), gamescreen.getGameOverStatus().getBackGround());
             gamescreen.getOverworldWrapper().getChildren().remove(gamescreen.getGameOverStatus());
-
         }
 
         if (arg == Events.OPEN_DUNGEON_DOOR){
+            AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/door_unlocked.wav");
             DungeonScreen dungeon = (DungeonScreen) gamescreen.getCurrentEnvironment();
             dungeon.removeClosedDoor();
         }
 
-        if(arg instanceof PlaceItemToTheMap placeItem){
-            System.out.println("mi sa che la sta collocando");
-            gamescreen.addItemInToTheMap(placeItem.getItemPosition(), placeItem.getItemType());
-        }
+        if(arg instanceof PlaceItemToTheMap placeItem){gamescreen.addItemInToTheMap(placeItem.getItemPosition(), placeItem.getItemType());}
 
     }
 

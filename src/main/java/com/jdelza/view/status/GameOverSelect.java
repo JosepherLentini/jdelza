@@ -9,7 +9,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 /**
- *
+ * This class represents the menu that appears after ‘Game Over’
  */
 public class GameOverSelect extends HBox {
 

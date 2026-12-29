@@ -4,6 +4,10 @@ import com.jdelza.view.status.GameOverSelect;
 import javafx.geometry.Pos;
 import javafx.scene.layout.StackPane;
 
+
+/**
+ * This class represents the graphics for the game over screen
+ */
 public class GameOverScreen extends StackPane {
 
     private final GameOverSelect gameOverSelect;
@@ -17,12 +21,6 @@ public class GameOverScreen extends StackPane {
         this.setMaxSize(Dimensions.RENDER_SCREEN_WIDTH.get(), Dimensions.RENDER_SCREEN_HEIGHT.get());
 
 
-        this.setStyle(
-                "-fx-border-color: red; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 3px; "
-        );
-
         this.setAlignment(Pos.CENTER);
 
 
@@ -31,7 +29,7 @@ public class GameOverScreen extends StackPane {
 
     }
 
-
+    //Get method
     public GameOverSelect getGameOverSelect() {
         return gameOverSelect;
     }

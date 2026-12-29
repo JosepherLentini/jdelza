@@ -6,20 +6,28 @@ import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Position;
 import com.jdelza.model.world.Zone;
 import com.jdelza.utils.enums.Action;
-import com.jdelza.utils.enums.Dimensions;
 import com.jdelza.utils.enums.EnemyType;
 
 import java.util.Random;
+import java.util.Timer;
+import java.util.TimerTask;
 
 /**
  * Tektite is an enemy that moves quickly to attack without using a weapon
  */
 public class Tektite extends Enemy {
 
+
+    private Random random = new Random();
+
+    private int wait;
+
     public Tektite(Position position) {
         super(position, EnemyType.TEKTITE);
         setSteps(1);
         setRandomAction();
+
+        this.wait = random.nextInt(15);
 
     }
 
@@ -41,6 +49,7 @@ public class Tektite extends Enemy {
         }else{
             getPosition().setCellCoordinates(chooseNewCoordinates());
             setEnemyAction(Action.STATIONARY);
+            wait = random.nextInt(15);
         }
 
     }
@@ -49,17 +58,13 @@ public class Tektite extends Enemy {
      * Choose and set random action between WALK and STATIONARY
      */
     private void setRandomAction(){
-        Random random = new Random();
 
-        int randomInt = random.nextInt(100);
-
-        if(randomInt%2 == 0 || randomInt%5 == 0 || randomInt%7 == 0){
-            setEnemyAction(Action.WALK);
+        if(wait > 0){
+            wait--;
         }else{
-
-            setEnemyAction(Action.STATIONARY);
-
+            setEnemyAction(Action.WALK);
         }
+
     }
 
     /**
@@ -69,8 +74,15 @@ public class Tektite extends Enemy {
     private Coordinates chooseNewCoordinates(){
         Random random = new Random();
 
-       int nextX = random.nextInt(Dimensions.MAP_COLUMNS.get()-1);
-       int nextY = random.nextInt(Dimensions.MAP_ROWS.get()-1);
+
+        int bottomBoundX = Math.max(getPosition().getCellCoordinates().getX() - 5, 0);
+        int bottomBoundY = Math.max(getPosition().getCellCoordinates().getY() - 5, 0);
+
+        int upperBoundX = Math.min(getPosition().getCellCoordinates().getX() + 5, 15);
+        int upperBoundY = Math.min(getPosition().getCellCoordinates().getY() + 5, 10);
+
+        int nextX = random.nextInt(upperBoundX-bottomBoundX) +bottomBoundX;
+        int nextY = random.nextInt(upperBoundY-bottomBoundY) + bottomBoundY ;
 
        return new Coordinates(nextX, nextY);
 

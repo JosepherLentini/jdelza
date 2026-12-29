@@ -12,8 +12,10 @@ import javafx.scene.layout.VBox;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class represents the screen where the player’s name is displayed
+ */
 public class UserRegistrationScreen extends VBox {
-
 
     private HBox text;
 
@@ -44,8 +46,6 @@ public class UserRegistrationScreen extends VBox {
         typeYourNameImage.setFitHeight(17);
         typeYourNameImage.setTranslateY(80);
 
-        //imagePane.setAlignment(imagePaneView, Pos.TOP_CENTER);
-        //imagePane.setAlignment(typeYourNameImage, Pos.BOTTOM_CENTER);
 
         imagePane.getChildren().addAll(imagePaneView, typeYourNameImage);
 
@@ -56,7 +56,7 @@ public class UserRegistrationScreen extends VBox {
         nameTextPane.setMinSize(Dimensions.RENDER_SCREEN_WIDTH.get(), 200);
 
         this.text = new HBox();
-        text.setPrefSize(480, 24); // max length = 552px, || 1 char = 24px || 20x char = 480px
+        text.setPrefSize(480, 24);
         text.setMaxSize(480, 24);
         text.setMinSize(480, 24);
         CursorAndCharBox cb = new CursorAndCharBox();
@@ -88,25 +88,7 @@ public class UserRegistrationScreen extends VBox {
         enterPane.getChildren().add(enterPaneImageView);
 
 
-        /*
-        imagePane.setStyle(
-                "-fx-background-color: blue;"
-        );
-
-
-        nameTextPane.setStyle(
-                "-fx-background-color: green;"
-        );
-        enterPane.setStyle(
-                "-fx-background-color: yellow;"
-        );
-
-         */
-
-
-
         this.getChildren().addAll(imagePane, nameTextPane, enterPane);
-
 
 
     }
@@ -145,6 +127,9 @@ public class UserRegistrationScreen extends VBox {
 
     }
 
+    /**
+     * This method removes all characters typed into the text box
+     */
     public void resetTypedName(){
 
         List<CursorAndCharBox> allTypedCharacters = new ArrayList<>();

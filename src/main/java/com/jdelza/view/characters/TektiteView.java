@@ -3,14 +3,20 @@ package com.jdelza.view.characters;
 import com.jdelza.utils.enums.Directions;
 import javafx.scene.image.Image;
 
+/**
+ * This class represents the Tektite enemy graphics.
+ */
 public class TektiteView extends EnemyView{
 
     private final Image[] walkingImage;
 
+    /**
+     * Tektite constructor
+     * @param enemyViewID
+     */
     public TektiteView(String enemyViewID) {
         super(enemyViewID);
         String path = "com/jdelza/view/assets/enemies/tektite/TEKTITE_0.png";
-        //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/tektite";
 
         this.walkingImage = new Image[2];
 
@@ -19,13 +25,6 @@ public class TektiteView extends EnemyView{
 
             walkingImage[i] = tek;
         };
-
-        /*
-        tileImageView = new ImageView();
-        tileImageView.setFitWidth(super.getTileWidth());
-        tileImageView.setFitHeight(super.getTileHeight());
-        tileImageView.setSmooth(false);
-         */
 
         tileImageView.setImage(new Image(path));
         this.getChildren().add(tileImageView);

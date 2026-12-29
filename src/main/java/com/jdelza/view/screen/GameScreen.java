@@ -5,10 +5,12 @@ import com.jdelza.model.characters.Player;
 import com.jdelza.model.entities.Position;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.*;
+import com.jdelza.utils.events.ContinueTheGame;
+import com.jdelza.utils.events.EnemyDeath;
+import com.jdelza.utils.events.IncrementItems;
 import com.jdelza.utils.events.PlayerMovement;
-import com.jdelza.view.characters.EnemyView;
-import com.jdelza.view.characters.PlayerView;
-import com.jdelza.view.characters.TektiteView;
+import com.jdelza.view.AudioManager;
+import com.jdelza.view.characters.*;
 import com.jdelza.view.items_objects.ItemView;
 import com.jdelza.view.status.GameOverStatus;
 import com.jdelza.view.status.StatusBar;
@@ -21,10 +23,16 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.*;
 import javafx.util.Duration;
-
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.jdelza.utils.enums.ItemType.*;
+
+
+/**
+ * This class represents the graphics for the game screen.
+ * It therefore handles the animations for everything that happens during a match.
+ */
 public class GameScreen extends VBox {
 
     private final int gameScreenHeight = Dimensions.RENDER_SCREEN_HEIGHT.get();
@@ -125,6 +133,11 @@ public class GameScreen extends VBox {
         this.currentEnvironment = currentEnvironment;
     }
 
+
+    /**
+     * This method sets the starting graphics for a game
+     * @param player player
+     */
     public void startGameView(Player player){
 
         //Set environment to overwold
@@ -165,17 +178,15 @@ public class GameScreen extends VBox {
         }
 
         //Reset status bar rupies
-        //getStatusBar().getItemsBar().getRupie().incrementItemQuantity(player.getNumberOfRupies());
-        getStatusBar().getItemsBar().getRupie().incrementItemQuantity(player.getPlayerRupie().getQuantity());
+        getStatusBar().getItemsBar().getRupie().changeItemQuantity(player.getPlayerRupie().getQuantity());
 
         //Reset status bar score
-        getStatusBar().getStatusScoreBar().incrementPlayerScore(player.getScore());
+        getStatusBar().getStatusScoreBar().drawPlayerScore(player.getScore());
     }
 
 
     /**
      * Player movement and zone changing
-     *
      * @param playerMovement is the player move event
      */
     public void movePlayer(PlayerMovement playerMovement) {
@@ -222,6 +233,10 @@ public class GameScreen extends VBox {
 
     }
 
+    /**
+     * This method moves an enemy to the specified cell
+     * @param enemy enemy
+     */
     public void moveEnemy(Enemy enemy) {
         if (enemy == null) {
             return;
@@ -246,65 +261,43 @@ public class GameScreen extends VBox {
         }
     }
 
-    /*
-    public void moveEnemies(List<Enemy> enemies){
-
-        List<String> ids = enemies.stream().map(e-> e.getEnemyID()).collect(Collectors.toCollection(ArrayList::new));
-
-        overworldWrapper.getChildren().forEach(
-                node ->{
-                    if (node instanceof EnemyView ew && ids.contains(ew.getEnemyViewID())) {
-
-                        Enemy currentEnemy = enemies.stream().filter(enemy -> enemy.getEnemyID().equals(ew.getEnemyViewID())).findFirst().get();
 
 
-                        if (!(ew.getClass() == TektiteView.class)) ew.setEnemyDirection(currentEnemy .getEnemyDirection());
+    /**
+     * This method is used to place a group of enemies on the map
+     * @param enemies enemies
+     */
+    public void placeEnemiesInToTheMap(List<Enemy> enemies){
+        enemies.forEach(
+                enemy -> {
+                    EnemyView newEnemy = null;
 
-                        int x = currentEnemy .getPosition().getCellCoordinates().getX();
-                        int y = currentEnemy .getPosition().getCellCoordinates().getY();
+                    int x = enemy.getPosition().getCellCoordinates().getX()*Dimensions.TILE_WIDTH.get();
+                    int y = enemy.getPosition().getCellCoordinates().getY()*Dimensions.TILE_HEIGT.get();
 
-                        x = ew.getTileWidth() * x;
-                        y = ew.getTileHeight() * y;
-
-                        double newX = x - ew.getTranslateX();
-                        double newY = y - ew.getTranslateY();
-
-                        if (ew.getClass() == TektiteView.class) {
-                            TektiteView tk = (TektiteView) ew;
-
-                            //Transition creation
-                            TranslateTransition transition = new TranslateTransition();
-
-                            transition.setDuration(Duration.millis(300.0));
-                            transition.setToX(x);
-                            transition.setToY(y);
-                            transition.setNode(tk);
-
-                            //Start transition
-                            transition.play();
-
-
-                        } else {
-                            TranslateTransition transition = new TranslateTransition();
-                            transition.setNode(ew);
-
-                            transition.setToX(x);
-                            transition.setToY(y);
-
-                            //Setting transition duration
-                            transition.setDuration(Duration.millis(250));
-
-                            //Start transition
-                            transition.play();
-                        }
-
+                    switch (enemy.getEnemyType()){
+                        case OCTOROK -> newEnemy = new OctorockView(enemy.getEnemyID());
+                        case TEKTITE -> newEnemy = new TektiteView(enemy.getEnemyID());
+                        case GORYA -> newEnemy = new GoryaView(enemy.getEnemyID());
                     }
+
+                    if (newEnemy != null){
+                        newEnemy.setTranslateY(y);
+                        newEnemy.setTranslateX(x);
+
+                        getOverworldWrapper().getChildren().add(newEnemy);
+                    }
+
                 }
         );
     }
 
-     */
 
+    /**
+     * This method adds an enemy’s weapon to the screen
+     * @param weapon weapon
+     * @param enemyWeaponId weapon id
+     */
     public void addWeapon(Weapon weapon, String enemyWeaponId){
 
       getEnemyViewById(enemyWeaponId).setEnemyDirection(weapon.getWeaponDirection());
@@ -323,49 +316,14 @@ public class GameScreen extends VBox {
       weaponView.setTranslateX(Dimensions.TILE_WIDTH.get()*x);
       weaponView.setTranslateY(Dimensions.TILE_HEIGT.get()*y);
 
-      weaponView.setWeaponDirection(weapon.getWeaponDirection());
-      //this.overworld.getChildren().add(weaponView);
+
         overworldWrapper.getChildren().add(weaponView);
   }
 
-    /*
-    public void moveWeapons(List<Weapon> weapons) {
-
-
-      if (!weapons.isEmpty()) {
-          overworldWrapper.getChildren().forEach(node -> {
-              if (node instanceof WeaponView wv) {
-
-                  // Find the weapon with the same ID directly in the list
-                  weapons.stream()
-                          .filter(w -> w.getWeaponID().equals(wv.getWeaponID()))
-                          .findFirst()
-                          .ifPresent(updatedWeapon -> {
-
-                              // Create transition
-                              TranslateTransition transition = new TranslateTransition(Duration.millis(100), wv);
-
-                              System.out.println(wv.getWeaponDirection());
-                              //Apply the changes
-                              switch (wv.getWeaponDirection()) {
-                                  case UP -> transition.setByY(-Dimensions.TILE_HEIGT.get());
-                                  case DOWN -> transition.setByY(Dimensions.TILE_HEIGT.get());
-                                  case LEFT -> transition.setByX(-Dimensions.TILE_WIDTH.get());
-                                  case RIGHT -> transition.setByX(Dimensions.TILE_WIDTH.get());
-                              }
-
-                              //Play the transition
-                              transition.play();
-                          });
-              }
-          });
-      }
-
-
-  }
-
+    /**
+     * This method moves an enemy’s weapon according to its movement type
+     * @param weapon weapon
      */
-
     public void moveEnemyWeapon(Weapon weapon){
         if (weapon == null) {
             return;
@@ -393,34 +351,6 @@ public class GameScreen extends VBox {
         }
     }
 
-  /*
-   * This function allows you to remove the required weapons
-   * @param weapons      weapons from model
-
-    public void removeEnemyWeapon(List<Weapon> weapons){
-
-        //list of IDs from the model’s weapons to be removed
-        List<String> removeIDs = weapons.stream().map(Weapon::getWeaponID).toList();
-
-        //list of WeaponView to be removed
-        List<WeaponView> removeWeaponViews = new ArrayList<>();
-
-        //Find the weapons to be removed by their ID
-        overworldWrapper.getChildren().forEach(node-> {
-            //cast node into a weapon
-            if (node instanceof WeaponView) {
-                WeaponView w = (WeaponView)node;
-                //Add to the list of enemies to be removed
-                if (removeIDs.contains(w.getWeaponID())){
-                    removeWeaponViews.add(w);
-                }
-            }
-        });
-
-        // if list of enemies to be removed in not empty, remove the weapons contained
-        if (!removeWeaponViews.isEmpty()){overworldWrapper.getChildren().removeAll(removeWeaponViews);}
-    }
-     */
 
     /**
      * This function allows you to remove the required weapons
@@ -437,6 +367,9 @@ public class GameScreen extends VBox {
 
     }
 
+    /**
+     * This method removes an enemy’s weapon from the screen
+     */
     public void removeEnemyWeapon(){
 
         List<WeaponView> removeWeaponViews = new ArrayList<>();
@@ -476,6 +409,9 @@ public class GameScreen extends VBox {
 
     }
 
+    /**
+     * This method removes all enemies from the map on the screen
+     */
     public void removeAllEnemies(){
 
         List<EnemyView> enemies = new ArrayList<>();
@@ -485,6 +421,19 @@ public class GameScreen extends VBox {
         overworldWrapper.getChildren().removeAll(enemies);
     }
 
+    /**
+     * This method triggers graphical events when an enemy dies
+     * @param enemyDeath enemy death class event
+     */
+    public void enemyDeath(EnemyDeath enemyDeath){
+        removeDeadEnemies(enemyDeath.getDeathEnemy());
+        getStatusBar().getStatusScoreBar().drawPlayerScore(enemyDeath.getPlayerScore());
+        addItemInToTheMap(enemyDeath.getDeathEnemyPosition(), RUPEE);
+    }
+
+    /**
+     * This method removes all enemies weapons from the map on the screen
+     */
     public void removeAllWeapons(){
         List<WeaponView> weapons = new ArrayList<>();
 
@@ -494,7 +443,17 @@ public class GameScreen extends VBox {
         overworldWrapper.getChildren().removeAll(weapons);
     }
 
+    /**
+     * This method changes the screen to show the overworld
+     * @param position overworld position
+     * @param direction player direction
+     */
     public void enterOverworld(Position position, Directions direction){
+
+        if(currentEnvironment instanceof DungeonScreen){
+            AudioManager.getInstance().getSoundTrackClip().close();
+            AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/overworld.wav");
+        }
 
         getOverworldWrapper().getChildren().remove(getCurrentEnvironment());
         getOverworldWrapper().getChildren().add(getOverworld());
@@ -509,6 +468,14 @@ public class GameScreen extends VBox {
 
     }
 
+    /**
+     * This method changes the screen to show the shop
+     * @param playerEntryPosition entry position
+     * @param npcType npc
+     * @param itemType item
+     * @param direction player direction
+     * @param itemCost price of the item
+     */
     public void enterTheShopView(Position playerEntryPosition, NPCType npcType, ItemType itemType, Directions direction, int itemCost){
 
         Pane newEnvironment = new ShopScreen(npcType, itemType);
@@ -526,7 +493,14 @@ public class GameScreen extends VBox {
         player.changePlayerDirection(direction);
     }
 
-
+    /**
+     * This method changes the screen to show the dungeon
+     * @param playerEntryPosition entry position
+     * @param dungeonLevel level
+     * @param direction player direction
+     * @param YLength dungeon height
+     * @param XLength dungeon width
+     */
     public void enterDungeon(Position playerEntryPosition, Level dungeonLevel, Directions direction, int YLength, int XLength){
 
         Pane newEnvironment = new DungeonScreen(dungeonLevel, YLength, XLength);
@@ -547,7 +521,11 @@ public class GameScreen extends VBox {
 
     }
 
-
+    /**
+     * This method adds an item to the screen
+     * @param position item position
+     * @param itemType item
+     */
     public void addItemInToTheMap(Position position, ItemType itemType){
 
         ItemView itemView = new ItemView(itemType);
@@ -563,6 +541,23 @@ public class GameScreen extends VBox {
         itemView.toFront();
     }
 
+    /**
+     * This method sets the new quantity of an item
+     * @param incItem event
+     */
+    public void incrementItem(IncrementItems incItem){
+        switch(incItem.getItemType()){
+            case LIFE -> getStatusBar().getStatusLifeBar().drawHearts(incItem.getMaxQuantity(), incItem.getFinalItemQuantity());
+            case RUPEE -> getStatusBar().getItemsBar().getRupie().changeItemQuantity((int)incItem.getFinalItemQuantity());
+            case KEY -> getStatusBar().getItemsBar().getKey().changeItemQuantity((int)incItem.getFinalItemQuantity());
+
+        }
+    }
+
+    /**
+     * This method removes an item from the screen
+     * @param position
+     */
     public void deleteItem(Position position){
 
             List<ItemView> items = new ArrayList<>();
@@ -585,10 +580,17 @@ public class GameScreen extends VBox {
     }
 
     /**
-     *
-     * @param gameStatus
+     * This method stops all player animations because the game has been paused
+     * @param gameStatus status
      */
     public void pauseTheGameView(GameStatus gameStatus){
+
+        if (gameStatus == GameStatus.PAUSE){
+            AudioManager.getInstance().getSoundTrackClip().stop();
+
+        }else{
+            AudioManager.getInstance().getSoundTrackClip().start();
+        }
 
 
         overworldWrapper.getChildren().stream()
@@ -596,10 +598,53 @@ public class GameScreen extends VBox {
                 .map(node -> (EnemyView)node).forEach(enemyView -> {
                     //
                     switch (gameStatus){
-                        case PAUSE -> enemyView.getMovementAnimation().stop();
-                        case PLAY -> enemyView.getMovementAnimation().start();
+                        case PAUSE -> {
+                            enemyView.getMovementAnimation().stop();
+
+
+                        }
+                        case PLAY -> {
+                            enemyView.getMovementAnimation().start();
+
+                        }
                     }
                 });
+    }
+
+    /**
+     * This method runs all the graphical animations when ‘continue the game’ is selected
+     * @param continueTheGame event
+     */
+    public void continueTheGame(ContinueTheGame continueTheGame){
+
+        AudioManager.getInstance().getSoundTrackClip().close();
+        AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/overworld.wav");
+
+        setCurrentEnvironment(getOverworld());
+
+        getOverworldWrapper().getChildren().remove(getGameOverStatus());
+
+        getOverworldWrapper().getChildren().remove(getCurrentEnvironment());
+        getOverworldWrapper().getChildren().add(getOverworld());
+
+        getStatusBar().getStatusMap().drawMap(
+                Dimensions.MAP_ROWS.get(),
+                Dimensions.MAP_COLUMNS.get(),
+                continueTheGame.getPlayer().getPosition().getZoneCoordinates().getX(),
+                continueTheGame.getPlayer().getPosition().getZoneCoordinates().getY()
+        );
+
+        placeEnemiesInToTheMap(continueTheGame.getEnemies());
+
+        getPlayer().getTileImageView().setImage(getPlayer().getWalkingImage().get(continueTheGame.getPlayer().getPlayerDirection())[0]);
+        getOverworldWrapper().getChildren().add(getPlayer());
+
+
+        mapPlacement(continueTheGame.getPlayer().getPosition());
+        playerPlacement(continueTheGame.getPlayer().getPosition());
+        getStatusBar().getStatusLifeBar().drawHearts(continueTheGame.getPlayer().getTotalLives(),continueTheGame.getPlayer().getLivesLeft());
+        getStatusBar().getItemsBar().getRupie().changeItemQuantity(continueTheGame.getPlayer().getPlayerRupie().getQuantity());
+
     }
 
     /**

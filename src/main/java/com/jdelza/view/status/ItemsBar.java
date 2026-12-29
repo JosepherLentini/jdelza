@@ -4,6 +4,9 @@ import com.jdelza.utils.enums.Dimensions;
 import javafx.geometry.Pos;
 import javafx.scene.layout.VBox;
 
+/**
+ * This class represents the container in which the ItemLines are placed
+ */
 public class ItemsBar extends VBox {
 
 
@@ -21,18 +24,6 @@ public class ItemsBar extends VBox {
         this.setPrefSize(273, Dimensions.STATUS_BAR_HEIGT.get());
         this.setMinSize(273, Dimensions.STATUS_BAR_HEIGT.get());
         this.setMaxSize(273, Dimensions.STATUS_BAR_HEIGT.get());
-
-        /*
-        this.setStyle(
-
-                "-fx-border-color: yellow; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 2px; "
-        );
-
-         */
-
-
 
 
         this.getChildren().addAll(rupie, key);

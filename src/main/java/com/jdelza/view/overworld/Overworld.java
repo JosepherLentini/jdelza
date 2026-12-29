@@ -3,29 +3,19 @@ package com.jdelza.view.overworld;
 
 import com.jdelza.model.entities.Position;
 import com.jdelza.utils.enums.Dimensions;
-import com.jdelza.utils.enums.ItemType;
-import com.jdelza.view.items_objects.ItemView;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
+/**
+ * This class represents the graphics for the entire overworld map
+ */
 public class Overworld extends Pane {
 
-    private final int tileSize = 16;
-
-    // Definiamo la scala (moltiplicatore x4) e le dimensioni
-    private final int scala = 4;
     private final double larghezzaMappa = Dimensions.MAP_WIDTH.get();
     private final double altezzaMappa = Dimensions.MAP_HEIGHT.get();
 
     public Overworld(){
 
-        // Aggiungi la mappa al Pane
-        this.setStyle(
-                "-fx-border-color: red; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 3px; "
-
-        );
 
         OverworldMap m = new OverworldMap();
         ImageView[][] t = m.getOverworldMap();
@@ -41,27 +31,22 @@ public class Overworld extends Pane {
         }
 
 
-
         this.setPrefSize(larghezzaMappa, altezzaMappa);
 
-        //If you set minimum and maximum dimensions, the component will not adapt to its parent
+
         this.setMinSize(this.larghezzaMappa, this.altezzaMappa);
         this.setMaxSize(this.larghezzaMappa, this.altezzaMappa);
 
 
-
-
     }
 
+    /**
+     * This method is used to move the overworld map in order to change the view of a particular area
+     * @param position Position indicating the area to be displayed
+     */
     public void changeOverWorldPosition(Position position){
         int x = position.getZoneCoordinates().getX();
         int y = position.getZoneCoordinates().getY();
-
-        //this.setLayoutX(-x * Dimensions.MAP_WIDTH.get());
-        //this.setLayoutY(-y * Dimensions.MAP_HEIGHT.get());
-
-        //this.setTranslateX(0);
-        //this.setTranslateY(0);
 
         this.setTranslateX(-x * Dimensions.MAP_WIDTH.get());
         this.setTranslateY(-y * Dimensions.MAP_HEIGHT.get());

@@ -6,11 +6,18 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
+/**
+ * This class represents the class of the item specified as an input to the constructor
+ */
 public class ItemView extends Pane {
 
     private ImageView itemImage;
     private String imagePath;
 
+    /**
+     * ItemView constructor
+     * @param itemType item type
+     */
     public ItemView(ItemType itemType) {
         this.itemImage = new ImageView();
 
@@ -31,7 +38,11 @@ public class ItemView extends Pane {
     }
 
 
-
+    /**
+     * This method is used to position the item at a specified location in pixels
+     * @param x X-axis pixels
+     * @param y Y-axis pixels
+     */
     public void setPosition(double x, double y){
         this.setLayoutX(Dimensions.TILE_WIDTH.get()*x);
         this.setLayoutY(Dimensions.TILE_HEIGT.get()*y);

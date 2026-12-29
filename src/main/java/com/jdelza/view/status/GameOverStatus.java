@@ -9,13 +9,14 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.shape.Shape;
 import javafx.util.Duration;
 
 import java.awt.*;
 
+/**
+ * This class represents a rectangle where the ‘game over’ animation is played
+ */
 public class GameOverStatus extends StackPane{
 
     private HBox gameOverWord;
@@ -110,9 +111,8 @@ public class GameOverStatus extends StackPane{
         }
     }
 
-    //Get method
+    //Get methods
     public HBox getGameOverWord() {return gameOverWord;}
-
     public Rectangle getBackGround() {
         return backGround;
     }

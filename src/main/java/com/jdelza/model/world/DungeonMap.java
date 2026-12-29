@@ -116,7 +116,7 @@ public class DungeonMap extends GameMap implements Environment {
 
                 //String path = "C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/dungeons/FIRST_LEVEL/FIRST_LEVEL_LOGIC_MAP_"+y+x+".txt";
 
-                String path = "src/main/java/com/jdelza/model/model_assets/dungeons/level_"
+                String path = "src/main/java/com/jdelza/model/model_game_constructions/dungeons/level_"
                         + this.dungeonLevel.getLevel()
                         + "/" +
                         this.dungeonLevel.name() +
@@ -185,8 +185,8 @@ public class DungeonMap extends GameMap implements Environment {
                 addClosedDoor(1,2);
             }
             case THIRD -> {
-                addZoneWithKey(3,1);
-                addClosedDoor(3,1);
+                addZoneWithKey(1,3);
+                addClosedDoor(1,3);
             }
 
             case FOURTH -> {
@@ -195,7 +195,7 @@ public class DungeonMap extends GameMap implements Environment {
             }
 
             case FIFTH -> {
-                addZoneWithKey(1,0);
+                addZoneWithKey(0,1);
                 addClosedDoor(1,2);
             }
 
@@ -205,8 +205,13 @@ public class DungeonMap extends GameMap implements Environment {
             }
 
             case SEVENTH -> {
-                addZoneWithKey(3,2);
+                addZoneWithKey(3,3);
                 addClosedDoor(2,2);
+            }
+
+            case EIGHTH -> {
+                addZoneWithKey(0,3);
+                addClosedDoor(1,3);
             }
 
         }
@@ -299,6 +304,8 @@ public class DungeonMap extends GameMap implements Environment {
         getZone(currentPLayerZone).setZoneWithKey(false);
 
     }
+
+
 
 
 

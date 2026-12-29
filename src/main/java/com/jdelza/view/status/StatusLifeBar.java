@@ -7,6 +7,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+/**
+ * This class represents the part of the status bar where the player’s remaining lives are displayed
+ */
 public class StatusLifeBar extends VBox {
 
 
@@ -32,22 +35,6 @@ public class StatusLifeBar extends VBox {
         this.setMinSize(273, Dimensions.STATUS_BAR_HEIGT.get());
         this.setMaxSize(273, Dimensions.STATUS_BAR_HEIGT.get());
 
-        /*
-        this.setStyle(
-
-                "-fx-border-color: yellow; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 2px; "
-        );
-
-        lifeBarTitle.setStyle(
-
-                "-fx-border-color: green; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 2px; "
-        );
-
-         */
 
         //Current class settings
         this.setAlignment(Pos.CENTER);
@@ -57,7 +44,11 @@ public class StatusLifeBar extends VBox {
     }
 
 
-
+    /**
+     * This method is used to draw the hearts on the status bar that indicate the number of lives remaining
+     * @param totalLives max lives
+     * @param livesLeft  remaining lives
+     */
     public void drawHearts(double totalLives, double livesLeft){
 
         //remove all children to reset
@@ -76,7 +67,7 @@ public class StatusLifeBar extends VBox {
 
             if(notEmptyLives >= 1){
                 lifeTobeAdded.setImage(new Image("com/jdelza/view/assets/items_objects/hearth/FULL_HEARTH.png"));
-                //com/jdelza/view/assets/items_objects/hearth/FULL_HEARTH.png
+
 
             } else if (notEmptyLives == 0.5 ) {
                 lifeTobeAdded.setImage(new Image("com/jdelza/view/assets/items_objects/hearth/MIDDLE_HEARTH.png"));

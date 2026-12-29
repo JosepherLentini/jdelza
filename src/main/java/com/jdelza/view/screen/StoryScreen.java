@@ -2,19 +2,16 @@ package com.jdelza.view.screen;
 
 import com.jdelza.utils.enums.Dimensions;
 import javafx.animation.TranslateTransition;
-import javafx.event.EventHandler;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 
 import java.util.Objects;
 
-
+/**
+ * This class represents the graphics for the screen on which the game’s story is presented
+ */
 public class StoryScreen extends Pane {
 
 
@@ -38,16 +35,15 @@ public class StoryScreen extends Pane {
 
         this.getChildren().add(storyImageView);
 
-        //storyScreenAnimation();
     }
 
-    public ImageView getStoryImageView() {
-        return storyImageView;
-    }
 
+    /**
+     * This method creates and runs the animation for the story screen’s fade-in effect
+     */
     public void storyScreenAnimation(){
         TranslateTransition transition = new TranslateTransition();
-        System.out.println("e qua che inizia l'animazione");
+
         transition.setDuration(Duration.seconds(5));
 
 

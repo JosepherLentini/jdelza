@@ -4,13 +4,10 @@ import com.jdelza.utils.enums.Dimensions;
 import com.jdelza.utils.enums.GameKey;
 import com.jdelza.view.user.UserRegistrationScreen;
 import com.jdelza.view.user.UserSelect;
-import javafx.event.EventHandler;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -35,8 +32,6 @@ public class UserScreen extends VBox {
 
 
     public UserScreen() {
-
-        //this.setFocusTraversable(true);
 
         //Initialise userSelect instance
         keysImages = new HashMap<>();
@@ -114,6 +109,18 @@ public class UserScreen extends VBox {
 
         this.userSelcet.requestFocus();
         this.setFocusTraversable(true);
+    }
+
+    /**
+     * This method displays the player’s new name in the user bar
+     * @param playerName player name
+     * @param playerIndex selected player index
+     */
+    public void saveNewPlayerName(String playerName, int playerIndex){
+        getUserRegistrationScreen().resetTypedName();
+        getUserSelect().addNameToSelectedUSer(playerName, playerIndex);
+        getUserSelect().getUsersLine().get(playerIndex-1).initializeLifeAndPoints();
+        goToSelectScreen();
     }
 
 }

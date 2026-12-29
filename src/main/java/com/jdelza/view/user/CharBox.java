@@ -33,7 +33,10 @@ public class CharBox extends Pane {
 
     }
 
-
+    /**
+     * This method sets the image associated with the character you want to display
+     * @param key character
+     */
     protected void setCharImage(GameKey key){
         //then it will give the char image
         this.charImageView.setImage(UserScreen.getKeysImages().get(key));

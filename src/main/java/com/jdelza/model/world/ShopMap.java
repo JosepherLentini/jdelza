@@ -87,7 +87,7 @@ public class ShopMap extends GameMap implements Environment {
     @Override
     public void setLogicMap() {
 
-        String logicMapPath = "src/main/java/com/jdelza/model/model_assets/Shop_walkable.txt";
+        String logicMapPath = "src/main/java/com/jdelza/model/model_game_constructions/Shop_walkable.txt";
         List<List<Integer>> logicMap = new ArrayList<>();
         String[][] loma = new String[11][16];
 

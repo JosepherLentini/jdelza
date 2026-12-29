@@ -1,20 +1,22 @@
 package com.jdelza.view.status;
-
-import com.jdelza.utils.enums.Dimensions;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 
-import java.awt.*;
-import java.util.Arrays;
-
+/**
+ * This class represents the graphic for a row in the item bar, which forms part of the status bar.
+ * The row contains information about the quantity of an item.
+ */
 public class ItemLine extends HBox {
 
     private Pane itemImage;
     private HBox itemQuantity;
 
-
+    /**
+     * ItemLine constructor
+     * @param path item image path
+     */
     public ItemLine(String path) {
         this.itemImage = new Pane();
 
@@ -49,8 +51,11 @@ public class ItemLine extends HBox {
 
     }
 
-
-    public void incrementItemQuantity(int newQuantity){
+    /**
+     * This method displays the new quantity of the item on screen
+     * @param newQuantity new item quantity
+     */
+    public void changeItemQuantity(int newQuantity){
         itemQuantity.getChildren().clear();
 
         String[] scoreString = Integer.toString(newQuantity).split("");

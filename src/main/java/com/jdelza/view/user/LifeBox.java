@@ -6,6 +6,9 @@ import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 
+/**
+ *This class is the container that holds the graphics for displaying the player’s lives
+ */
 public class LifeBox extends StackPane {
 
 
@@ -42,7 +45,7 @@ public class LifeBox extends StackPane {
     }
 
     /**
-     * This function allows to display the lifeLine when user is registered.
+     * This method allows to display the lifeLine when user is registered.
      */
     public void addLifeLine(){
         initializeLifes();

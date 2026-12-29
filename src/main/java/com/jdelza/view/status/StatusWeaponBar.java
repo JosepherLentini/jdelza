@@ -7,8 +7,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+/**
+ * This class represents the container in which the player’s weapon is displayed
+ */
 public class StatusWeaponBar extends StackPane {
-
 
     private VBox swordBox;
     private ImageView swordImageVIew;
@@ -22,16 +24,6 @@ public class StatusWeaponBar extends StackPane {
         this.setPrefSize(125.5, Dimensions.STATUS_BAR_HEIGT.get());
         this.setMinSize(125.5, Dimensions.STATUS_BAR_HEIGT.get());
         this.setMaxSize(125.5, Dimensions.STATUS_BAR_HEIGT.get());
-
-        /*
-        this.setStyle(
-
-                "-fx-border-color: green; " +
-                        "-fx-border-style: solid; " +
-                        "-fx-border-width: 2px; "
-        );
-
-         */
 
 
         //SwordBox dimensions
@@ -63,6 +55,9 @@ public class StatusWeaponBar extends StackPane {
         if(!swordBox.getChildren().contains(swordImageVIew))swordBox.getChildren().add(swordImageVIew);
     }
 
+    /**
+     * This method is used to remove the weapon displayed in the status bar from the bar
+     */
     public void removeSword(){
          swordBox.getChildren().remove(swordImageVIew);
     }

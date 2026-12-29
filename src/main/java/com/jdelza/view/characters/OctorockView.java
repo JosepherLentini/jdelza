@@ -1,55 +1,28 @@
 package com.jdelza.view.characters;
 
-
 import com.jdelza.utils.enums.Directions;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 
+/**
+ * This class represents the Octorock enemy graphics.
+ */
 public class OctorockView extends EnemyView{
 
     private final Map<Directions, Image[]> walkingImage = new HashMap<>();
 
-
+    /**
+     * OctorockView constructor
+     * @param enemyViewID enemy id
+     */
     public OctorockView(String enemyViewID) {
         super(enemyViewID);
 
-
-
-
-
-        for (Directions dir : Directions.values()) {
-
-            String path = "com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_";
-            //"file:///"C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/oktorok/OKTOROCK_BLUE_DOWN_0.png";
-            Image[] images = new Image[2];
-
-            for (int i = 0; i < 2; i++) {
-
-                images[i] = new Image(path + dir.name()+ "_" + i + ".png");
-
-            }
-
-            walkingImage.put(dir, images);
-
-        }
+        addImagesOfOrientedCharacters("com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_", 0, walkingImage);
 
 
         String path = "com/jdelza/view/assets/enemies/oktorock/OKTOROCK_BLUE_" + enemyDirection.name() +"_0.png";
-        //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/OKTOROCK_BLUE_DOWN_0.png";
-
-        /*
-        tileImageView = new ImageView();
-        tileImageView.setImage(new Image(path));
-
-        tileImageView.setFitWidth(super.getTileWidth());
-        tileImageView.setFitHeight(super.getTileHeight());
-        tileImageView.setSmooth(false);
-
-         */
 
         tileImageView.setImage(new Image(path));
         this.getChildren().add(tileImageView);
@@ -65,12 +38,6 @@ public class OctorockView extends EnemyView{
         frame = !frame;
 
     }
-
-
-
-
-
-
 
 
 }

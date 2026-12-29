@@ -2,28 +2,25 @@ package com.jdelza.view.weapons;
 
 import com.jdelza.utils.enums.Dimensions;
 import com.jdelza.utils.enums.Directions;
-import com.jdelza.view.characters.PlayerView;
-import com.jdelza.view.overworld.Overworld;
 import javafx.animation.ParallelTransition;
 import javafx.animation.TranslateTransition;
-import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
-
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * This class represents the graphic of a sword
+ */
 public class SwordView extends WeaponView{
 
     private ImageView swordImageView;
 
     private boolean throwingFrame = true;
-    private boolean throwing = false;
+
 
     //Images
     private Map<Directions, Image[]> throwingImages = new HashMap<>();
@@ -38,7 +35,7 @@ public class SwordView extends WeaponView{
         for (Directions dir : Directions.values()) {
 
             String path = "com/jdelza/view/assets/weapons/sword/attack_sword/SWORD_THROWING_";
-            //"file:///C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/player/";
+
             Image[] images = new Image[2];
 
             for (int i = 0; i < 2; i++) {
@@ -63,32 +60,18 @@ public class SwordView extends WeaponView{
     public ImageView getSwordImageView() {
         return swordImageView;
     }
-    public boolean isThrowingFrame() {
-        return throwingFrame;
-    }
 
-    //Set methods
-    public void setSwordImageView(ImageView swordImageView) {
-        this.swordImageView = swordImageView;
-    }
-    public void setThrowing(boolean throwing) {
-        this.throwing = throwing;
-    }
-    public void setThrowingFrame(boolean throwingFrame) {
-        this.throwingFrame = throwingFrame;
-    }
-
-
-
-
-    public boolean isThrowing() {
-        return throwing;
-    }
-
+    /**
+     * This method is used to change the image representing the sword
+     * @param image new sword image
+     */
     public void changeSwordImage(Image image){swordImageView.setImage(image);}
 
-    public void initializeThrowingImage(Directions direction){swordImageView.setImage(throwingImages.get(direction)[0]);}
 
+    /**
+     * This method changes the sword’s appearance when it is thrown to simulate the flashing animation
+     * @param direction sword direction
+     */
     public void swordThrowingToggleImage(Directions direction){
 
         if (throwingFrame){
@@ -107,8 +90,11 @@ public class SwordView extends WeaponView{
     }
 
 
-
-    public void swordCollision(Pane ow,/* WeaponView wv*/PlayerView player){
+    /**
+     * This method creates and plays the sword animation when it collides with the edges
+     * @param ow current map
+     */
+    public void swordCollision(Pane ow){
         String leftUpCollisionPath = "com/jdelza/view/assets/weapons/sword/SWORD_COLLISION_LEFT_UP_1.png";
         String leftDownCollisionPath = "com/jdelza/view/assets/weapons/sword/SWORD_COLLISION_LEFT_DOWN_1.png";
         String rightUpCollisionPath = "com/jdelza/view/assets/weapons/sword/SWORD_COLLISION_RIGHT_UP_1.png";
@@ -135,7 +121,6 @@ public class SwordView extends WeaponView{
 
 
         this.getChildren().addAll(leftUp, leftDown, rightUp, rightDown);
-        //this.getChildren().addAll(lU, lD, rU, rD);
         this.getChildren().remove(this.getSwordImageView());
 
 
