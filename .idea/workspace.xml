@@ -4,87 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ea1cf717-d1a5-4c4e-b4fe-dc6545168066" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/controller/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/GameModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/GameModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/GameOverModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/GameOverModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/StartModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/StartModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/UserModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/UserModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Enemy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/characters/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Gorya.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Gorya.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Octorock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/enemies/Octorock.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/game_data/GameDataStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/game_data/GameDataStorage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/game_data/PlayerData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/game_data/PlayerData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Key.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Key.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Life.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Life.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Rupie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Rupie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Sword.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/items/Sword.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Boomerang.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Boomerang.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Rock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Rock.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Weapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/weapons/Weapon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/DungeonMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/DungeonMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/GameMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/GameMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/ShopMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/ShopMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Tile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Tile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/WorldMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/WorldMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Zone.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/model/world/Zone.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Action.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Action.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/DamageType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/DamageType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Dimensions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Dimensions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Directions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Directions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/EnemyType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/EnemyType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/EnvironmentType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/EnvironmentType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Events.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Events.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/GameColor.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/GameKey.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/GameKey.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/GameOverOptions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/GameOverOptions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/GameStatus.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/GameStatus.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/ItemType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/ItemType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Level.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Level.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/NPCType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/NPCType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/PlayerID.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/PlayerID.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Positions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Positions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Screen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/Screen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/UserSectionState.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/WeaponType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/enums/WeaponType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/AddEnemyWeapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/AddEnemyWeapon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/Attack.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/Attack.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/ChangeScreen.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/ChangeZone.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/ChangeZone.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/ContinueTheGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/ContinueTheGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/DeleteItems.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/DeleteItems.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyDeath.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyDeath.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyMovement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnemyMovement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterDungeon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterDungeon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterEnvironment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterEnvironment.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterOverworld.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/EnterOverworld.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/InitializeGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/InitializeGame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerAttack.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerAttack.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerMovement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerMovement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerTakeDamage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerTakeDamage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerTakeItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/PlayerTakeItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/RemoveWeapons.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/RemoveWeapons.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/SaveGameData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/SaveGameData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/SwordThrowing.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/SwordThrowing.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/WalkMovement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/events/WalkMovement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Buyable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Buyable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Damageable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Damageable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Damager.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Environment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Environment.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/EnvironmentSwitcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/EnvironmentSwitcher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Storable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Storable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/utils/interfaces/Usable.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/GameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/GameView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/MainView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/MainView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/EnemyView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/characters/EnemyView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/GameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/UserScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/screen/UserScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/jdelza/view/user/NameBar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/jdelza/view/user/NameBar.java" afterDir="false" />
-    </list>
+    <list default="true" id="ea1cf717-d1a5-4c4e-b4fe-dc6545168066" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -111,27 +31,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Debug",
-    "Application.TestFX.executor": "Coverage",
-    "Application.jdelza.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "javadoc",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Giuseppe Lentini/Documents/Progetti universitari Java/jdelza/src/main/java/com/jdelza/view/assets/audio_sample",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.intentionPowerPack"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Debug&quot;,
+    &quot;Application.TestFX.executor&quot;: &quot;Coverage&quot;,
+    &quot;Application.jdelza.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;javadoc&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Giuseppe Lentini/Documents/Progetti universitari Java/jdelza/src/main/java/com/jdelza/view/assets/audio_sample&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.intentionPowerPack&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Giuseppe Lentini\Documents\Progetti universitari Java\jdelza\src\main\java\com\jdelza\view\assets\audio_sample" />
