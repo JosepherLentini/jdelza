@@ -8,6 +8,9 @@ import com.jdelza.model.items.Rupie;
 import com.jdelza.utils.enums.*;
 import com.jdelza.utils.interfaces.Environment;
 
+/**
+ * This class represents a typical map in the game
+ */
 public abstract class GameMap {
 
     protected Zone[][] map;
@@ -100,8 +103,12 @@ public abstract class GameMap {
     }
 
 
-
-
+    /**
+     * This method determines whether you need to change areas within a dungeon
+     * @param direction typed direction
+     * @param player current player
+     * @return true if player should change dungeon zone
+     */
     public boolean shouldPlayerChangeDungeonZone(Directions direction, Player player){
 
         //top border
@@ -125,18 +132,28 @@ public abstract class GameMap {
         return false;
     }
 
-
+    /**
+     * This method determines whether the player should return to the overworld
+     * if the current coordinates correspond to an exit from the current environment
+     * @param player current player
+     * @return true if player should return to overworld
+     */
     public boolean hasPlayerShouldReturnToOverworld(Player player){
 
         if(this instanceof Environment env){
             boolean isExit = env.getExitPosition().stream().anyMatch(p-> p.equals(new Position(player.getPosition().getZoneCoordinates(), player.getPosition().getCellCoordinates())));
-            return isExit && player.getPlayerDirection() == Directions.DOWN;
+            return isExit &&  player.getDirection() == Directions.DOWN;
         }
 
         return false;
     }
 
-
+    /**
+     * This method returns an environment, if present, in the box indicated below by the player’s direction
+     * @param player current player
+     * @param direction player direction
+     * @return environment on the next cell
+     */
     public Environment getEnvironment(Player player, Directions direction){
 
         int newX = player.getPosition().getCellCoordinates().getX()+direction.getX();
@@ -169,37 +186,14 @@ public abstract class GameMap {
     }
 
 
-
+    /**
+     * This method adds an item to the list in a cell
+     */
     public void addItemToACell(Position position, Item item){
         getZone(position.getZoneCoordinates())
                 .getTile(position.getCellCoordinates()).getCellItems().add(item);
     }
 
-    /*
-    public void addRupies(int quantity, Position enemyLastPosition){
-
-        boolean rupieWasAlreadyThere = getZone(enemyLastPosition.getZoneCoordinates())
-                .getTile(enemyLastPosition.getCellCoordinates()).getItem() != null;
-
-            //if there is am item in enemyLastPOsition
-            if(rupieWasAlreadyThere ) {
-
-                //if item is a Rupie
-                if (getZone(enemyLastPosition.getZoneCoordinates()).getTile(enemyLastPosition.getCellCoordinates()).getItem() instanceof Rupie rupie) {
-                    rupie.setQuantity(rupie.getQuantity() + quantity);
-                }
-
-            }else{
-                getZone(enemyLastPosition.getZoneCoordinates())
-                        .getTile(enemyLastPosition.getCellCoordinates()).setItem(new Rupie(enemyLastPosition, quantity));
-            }
-
-
-
-
-    }
-
-     */
 
 
 

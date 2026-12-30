@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class EnemyDeath {
 
-    //private List<Enemy> deathEnemies;
+
     private Enemy deathEnemy;
     private int playerScore;
     private Position deathEnemyPosition;
@@ -18,7 +18,7 @@ public class EnemyDeath {
 
 
     public EnemyDeath(Enemy deathEnemy, int playerScore, Position deathEnemyPosition) {
-        //this.deathEnemies = deathEnemies;
+
         this.deathEnemy = deathEnemy;
         this.playerScore = playerScore;
         this.deathEnemyPosition = deathEnemyPosition;

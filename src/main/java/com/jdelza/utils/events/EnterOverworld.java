@@ -10,12 +10,15 @@ import com.jdelza.utils.interfaces.Environment;
 
 import java.util.List;
 
-
+/**
+ * This class is used when entering the overworld.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ * in order to display graphical effects on screen.
+ */
 public class EnterOverworld extends EnterEnvironment {
 
     private EnvironmentType environmentType;
     private Position playerEntryPosition;
-
 
 
     public EnterOverworld(WorldMap overworld, Directions playerDirection, List<Enemy> enemies) {
@@ -26,12 +29,10 @@ public class EnterOverworld extends EnterEnvironment {
     }
 
 
-
     @Override
     public EnvironmentType getEnvironmentType() {
         return this.environmentType;
     }
-
     public Position getPlayerEntryPosition() {
         return playerEntryPosition;
     }

@@ -19,6 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * This class contains data for a single user
+ */
 public class PlayerData {
 
     private WorldMap worldMap;
@@ -48,9 +51,19 @@ public class PlayerData {
         placeDungeons();
         placeShops();
 
-        generate(EnemyType.OCTOROK, 3, 4, 4, 7, 14);
-        generate(EnemyType.TEKTITE, 3, 0, 2, 3, 9);
-
+        createAndPlaceEnemiesInAnArea(EnemyType.OCTOROK, 3, 4, 4, 6, 14);
+        createAndPlaceEnemiesInAnArea(EnemyType.TEKTITE, 3, 0, 2, 3, 9);
+        createAndPlaceEnemiesInAnArea(EnemyType.TEKTITE, 2, 0, 0, 1, 15);
+        createAndPlaceEnemiesInAnArea(EnemyType.OCTOROK, 2, 2, 0, 7, 3);
+        createAndPlaceEnemiesInAnArea(EnemyType.TEKTITE, 2, 2, 2, 7, 3);
+        createAndPlaceEnemiesInAnArea(EnemyType.TEKTITE, 2, 7, 9, 7, 11);
+        createAndPlaceEnemiesInAnArea(EnemyType.TEKTITE, 2, 3, 15, 7, 15);
+        createAndPlaceEnemiesInAnArea(EnemyType.OCTOROK, 2, 2, 10, 3, 11);
+        createAndPlaceEnemiesInAnArea(EnemyType.TEKTITE, 1, 2, 10, 3, 11);
+        createAndPlaceEnemiesInAnArea(EnemyType.OCTOROK, 1, 0, 0, 1, 15);
+        createAndPlaceEnemiesInAnArea(EnemyType.OCTOROK, 2, 7, 12, 7, 15);
+        createAndPlaceEnemiesInAnArea(EnemyType.OCTOROK, 3, 7, 5, 7, 5);
+        createAndPlaceEnemiesInAnArea(EnemyType.OCTOROK, 2, 7, 4, 7, 4);
     }
 
     //Get methods
@@ -63,7 +76,7 @@ public class PlayerData {
     public Weapon getPlayerWeapon() {return playerWeapon;}
     public double getPlayerLives() {return playerLives;}
     public Position getPlayerPosition() {return playerPosition;}
-
+    public WorldMap getWorldMap() {return worldMap;}
 
     //Set methods
     public void setPlayerName(String playerName) {
@@ -74,7 +87,6 @@ public class PlayerData {
     public void setNumberOfRupies(int numberOfRupies) {this.numberOfRupies = numberOfRupies;}
     public void setPlayerScore(int playerScore) {this.playerScore = playerScore;}
     public void setWorldMap(WorldMap worldMap) {this.worldMap = worldMap;}
-    public void setPlayerLives(double playerLives) {this.playerLives = playerLives;}
     public void setPlayerPosition(Position playerPosition) {this.playerPosition = playerPosition;}
 
     /**
@@ -109,12 +121,21 @@ public class PlayerData {
     }
 
 
+    /**
+     * This method places the desired number of enemies within a group of areas bounded by the columns and rows of the map specified in the input
+     * @param enemyType enemy type
+     * @param quantity enemy quantity
+     * @param startRow start map row
+     * @param startColumn start map column
+     * @param endRow end map row
+     * @param endColumn end map column
+     *
+     */
+    public void createAndPlaceEnemiesInAnArea(EnemyType enemyType, int quantity, int startRow, int startColumn, int endRow, int endColumn){
 
-    public void generate(EnemyType enemyType, int quantity,  int startRow, int startColumn, int endRow, int endColumn){
 
-
-        for (int y = startRow; y < endRow; y++){
-            for (int x = startColumn; x < endColumn; x++){
+        for (int y = startRow; y <= endRow; y++){
+            for (int x = startColumn; x <= endColumn; x++){
 
                 Coordinates currentCoordinates = new Coordinates(x, y);
 
@@ -190,14 +211,9 @@ public class PlayerData {
     }
 
 
-    public WorldMap getWorldMap() {
-        return worldMap;
-    }
-
-
-
-
-
+    /**
+     * This method creates and places all the dungeons in the game on the map
+     */
     private void placeDungeons(){
 
         //Create and add FIRST dungeon
@@ -322,7 +338,9 @@ public class PlayerData {
 
     }
 
-
+    /**
+     * This method creates and places all the shops in the game on the map
+     */
     private void placeShops(){
 
         worldMap.addEnvironment(

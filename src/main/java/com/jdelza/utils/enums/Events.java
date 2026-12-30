@@ -1,5 +1,8 @@
 package com.jdelza.utils.enums;
 
+/**
+ * Events to be provided primarily for the observer-observable pattern
+ */
 public enum Events {
     START_GAME,
     GO_TO_REGISTER_SCREEN,

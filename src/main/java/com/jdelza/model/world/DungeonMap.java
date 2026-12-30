@@ -1,8 +1,7 @@
 package com.jdelza.model.world;
 
-import com.jdelza.model.characters.Enemy;
+
 import com.jdelza.model.enemies.Gorya;
-import com.jdelza.model.enemies.Octorock;
 import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Position;
 import com.jdelza.utils.enums.*;
@@ -10,13 +9,15 @@ import com.jdelza.utils.interfaces.Environment;
 
 import java.io.BufferedReader;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * This class represents a dungeon
+ */
 public class DungeonMap extends GameMap implements Environment {
 
     //Dungeon position
@@ -68,12 +69,14 @@ public class DungeonMap extends GameMap implements Environment {
 
     }
 
-
+    //Get method
     public Level getDungeonLevel() {
         return dungeonLevel;
     }
 
-
+    /**
+     * This method creates a map based on the dungeon level
+     */
     private void generateDungeonMap(){
         switch (dungeonLevel){
             case FIRST, SECOND -> super.map = new Zone[3][3];
@@ -103,10 +106,7 @@ public class DungeonMap extends GameMap implements Environment {
         return EnvironmentType.DUNGEON;
     }
 
-    @Override
-    public Directions getExitDirection() {
-        return Directions.DOWN;
-    }
+
 
     @Override
     public void setLogicMap() {
@@ -114,7 +114,6 @@ public class DungeonMap extends GameMap implements Environment {
         for (int y = 0; y < this.getMap().length; y++){
             for (int x = 0; x < this.getMap()[0].length; x++){
 
-                //String path = "C:/Users/Giuseppe Lentini/OneDrive/Immagini/Zelda/dungeons/FIRST_LEVEL/FIRST_LEVEL_LOGIC_MAP_"+y+x+".txt";
 
                 String path = "src/main/java/com/jdelza/model/model_game_constructions/dungeons/level_"
                         + this.dungeonLevel.getLevel()
@@ -131,13 +130,10 @@ public class DungeonMap extends GameMap implements Environment {
 
                         String[] line = currentLine.split("");
 
-                        //System.out.println(Arrays.toString(line));
-                        //System.out.println(row);
-                        //logicMap[row]  = currentLine.split("");
+
 
                         for (int column = 0; column < line.length; column++){
-                            //System.out.println(this.getMap()[y][x] + " | " + "(" + column + "," + row + ")");
-                            //this.getMap()[y][x].getTile(new Coordinates(column, row));
+
                             this.getMap()[y][x].getTile(new Coordinates(column, row)).setWalkable(Objects.equals(line[column], "0"));
 
                         }
@@ -156,8 +152,6 @@ public class DungeonMap extends GameMap implements Environment {
             }
         }
 
-        //System.out.println(Arrays.deepToString(logicMap));
-
     }
 
 
@@ -170,14 +164,20 @@ public class DungeonMap extends GameMap implements Environment {
         getZone(x, y).getTile(new Coordinates(7, 1)).setClosedDoor(true);
         getZone(x, y).getTile(new Coordinates(8, 1)).setClosedDoor(true);
 
-        //getZone(x, y).setClosedDoor(true);
     }
 
+    /**
+     * This method sets a zone to a zone that has the key
+     * @param x zone x coordinate
+     * @param y zone y coordinate
+     */
     private void addZoneWithKey(int x, int y){
         getZone(x, y).setZoneWithKey(true);
     }
 
-
+    /**
+     * This method defines, for each level of the dungeon, the zones with a key and the zones containing a locked door
+     */
     public void setClosedDoor(){
         switch(dungeonLevel){
             case FIRST, SECOND -> {
@@ -217,18 +217,22 @@ public class DungeonMap extends GameMap implements Environment {
         }
     }
 
-
+    /**
+     * This method tells us whether the dungeon has a locked door
+     * @return closed door?
+     */
     public boolean hasClosedDoor(){
-        /*
-        return Arrays.stream(getMap()).flatMap(Arrays::stream).anyMatch(Zone::hasClosedDoor);
 
-         */
         return Arrays.stream(getMap())
                 .flatMap(Arrays::stream)
                 .flatMap(zone -> Arrays.stream(zone.getZone()))
                 .flatMap(Arrays::stream).anyMatch(Tile::isClosedDoor);
     }
 
+    /**
+     *
+     * @return
+     */
     public Coordinates getClosedDoorCoordinates(){
         return Arrays.stream(getMap())
                 .flatMap(Arrays::stream)
@@ -237,6 +241,9 @@ public class DungeonMap extends GameMap implements Environment {
                 }).findFirst().get().getZoneMapPosition();
     }
 
+    /**
+     * This method returns the coordinates of a closed door
+     */
     private void addEnemies(){
         for (int y = 0; y < this.getMap().length; y++) {
             for (int x = 0; x < this.getMap()[0].length; x++) {
@@ -262,7 +269,10 @@ public class DungeonMap extends GameMap implements Environment {
         }
     }
 
-
+    /**
+     * This method creates and places enemies in a zone of dungeon
+     * @param zoneCoordinates zone coordinates
+     */
     private void dungeonEnemyMaker(Coordinates zoneCoordinates){
         Random random = new Random();
 
@@ -291,6 +301,10 @@ public class DungeonMap extends GameMap implements Environment {
 
     }
 
+    /**
+     * This method removes a closed door
+     * @param currentPLayerZone current zone
+     */
     public void removeClosedDoor(Coordinates currentPLayerZone){
         Arrays.stream(getZone(currentPLayerZone).getZone())
                 .flatMap(Arrays::stream)

@@ -49,7 +49,6 @@ public class NameBar extends StackPane {
             CharBox charBox = new CharBox();
             charBox.setCharImage(currentKey);
 
-            System.out.println(currentKey);
 
             nameBox.getChildren().add(charBox);
 

@@ -1,23 +1,22 @@
 package com.jdelza.model;
 
-import com.jdelza.model.world.WorldMap;
 import com.jdelza.utils.enums.Directions;
 import com.jdelza.utils.enums.Events;
 import com.jdelza.utils.enums.GameOverOptions;
 import com.jdelza.utils.enums.Positions;
 import java.util.Observable;
 
+/**
+ * This class handles all the events that occur during the ‘game over’ sequence
+ */
 public class GameOverModel extends Observable {
 
     private int selectorPositionIndex = 0;
     private Positions selectorPosition;
 
-
     public GameOverModel() {
 
-
     }
-
 
     /**
      * This function set the selector position and selector index
@@ -43,7 +42,9 @@ public class GameOverModel extends Observable {
 
     }
 
-
+    /**
+     * This method allows you to select the options from the ‘Game Over’ menu based on the current index
+     */
     public void chooseOption(){
         setChanged();
         switch (GameOverOptions.values()[selectorPositionIndex]){

@@ -1,6 +1,5 @@
 package com.jdelza.model.items;
 
-import com.jdelza.model.entities.Coordinates;
 import com.jdelza.model.entities.Position;
 import com.jdelza.utils.enums.ItemType;
 

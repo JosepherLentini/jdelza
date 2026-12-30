@@ -8,7 +8,9 @@ import com.jdelza.utils.enums.EnvironmentType;
 import java.util.List;
 
 /**
- *
+ *This class is used when entering a new environment.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ * in order to display graphical effects on screen.
  */
 public abstract class EnterEnvironment {
 

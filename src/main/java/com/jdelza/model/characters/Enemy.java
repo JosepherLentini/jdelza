@@ -12,11 +12,11 @@ import java.util.Random;
 /**
  * This class represent a game enemy
  */
-public abstract class Enemy extends Entity implements Damageable {
+public abstract class Enemy extends Character {
 
     protected String enemyID;
 
-    protected double lifePoints;
+   // protected double lifePoints;
     protected DamageType damageType;
 
     //Weapon settings
@@ -24,9 +24,6 @@ public abstract class Enemy extends Entity implements Damageable {
 
     //Enemy type
     protected EnemyType enemyType;
-
-    //Direction
-    protected Directions enemyDirection;
 
     //Steps
     protected int steps;
@@ -47,7 +44,10 @@ public abstract class Enemy extends Entity implements Damageable {
      */
     public Enemy(Position enemyPosition, EnemyType enemyType) {
         super(enemyPosition);
-        this.lifePoints = enemyType.getLifePoints();
+
+        super.lives = enemyType.getLifePoints();
+
+        //this.lifePoints = enemyType.getLifePoints();
         this.damageType = enemyType.getCollisionDamage();
         this.enemyType = enemyType;
         this.hasKey = false;
@@ -67,24 +67,20 @@ public abstract class Enemy extends Entity implements Damageable {
     }
 
     //Get methods
-    public double getLifePoints() {return lifePoints;}
     public DamageType getDamageType() {return damageType;}
     public EnemyType getEnemyType() {return enemyType;}
     public String getEnemyID() {return enemyID;}
-    public Directions getEnemyDirection() {return enemyDirection;}
     public int getSteps() {return steps;}
     public Action getEnemyAction() {return enemyAction;}
     public int getAmountOfRupies() {return amountOfRupies;}
-    public boolean hasKey (){return this.hasKey;}
+
 
     //Set methods
-    public void setLifePoints(double lifePoints) {this.lifePoints = lifePoints;}
-    public Enemy setEnemyID(String enemyID) {this.enemyID = enemyID;return this;}
     public Enemy setEnemyID() {this.enemyID = generateID();return this;}
     public void setSteps(int steps) {this.steps = steps;}
     public void setEnemyAction(Action enemyAction) {this.enemyAction = enemyAction;}
     public void setWeaponType(WeaponType weaponType) {this.weaponType = weaponType;}
-    public void setHasKey(boolean hasKey) {this.hasKey = hasKey;}
+
 
 
 //Abstract methods
@@ -104,7 +100,7 @@ public abstract class Enemy extends Entity implements Damageable {
 
         Coordinates newCellCoordinates = new Coordinates(0,0);
 
-        switch (enemyDirection){
+        switch (/*enemyDirection*/getDirection()){
             case UP    -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()-1);
             case DOWN  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()+1);
             case LEFT  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX()-1, this.getPosition().getCellCoordinates().getY());
@@ -137,7 +133,7 @@ public abstract class Enemy extends Entity implements Damageable {
     protected Coordinates nextCellMovement(){
         Coordinates newCellCoordinates = new Coordinates(0,0);
 
-        switch (enemyDirection){
+        switch (/*enemyDirection*/getDirection()){
             case UP    -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()-1);
             case DOWN  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX(), this.getPosition().getCellCoordinates().getY()+1);
             case LEFT  -> newCellCoordinates =  new Coordinates(this.getPosition().getCellCoordinates().getX()-1, this.getPosition().getCellCoordinates().getY());
@@ -157,7 +153,7 @@ public abstract class Enemy extends Entity implements Damageable {
         //a random number within a range from 0 up to the number of elements in the direction enumeration
         int i = random.nextInt(Directions.values().length);
         //set enemy direction
-        this.enemyDirection = Directions.values()[i];
+        super.direction = Directions.values()[i];
     }
 
 
@@ -170,13 +166,12 @@ public abstract class Enemy extends Entity implements Damageable {
         //a random number within a range from 0 up to the number of elements in the direction enumeration
 
         Directions[] availableDirections = Arrays.stream(Directions.values())
-                .filter(directions -> directions != getEnemyDirection())
+                .filter(directions -> directions != /*getEnemyDirection()*/ getDirection())
                 .toArray(Directions[]::new);
 
         int i = random.nextInt(availableDirections.length);
         //set enemy direction
-        this.enemyDirection = availableDirections[i];
-
+        super.direction = availableDirections[i];
     }
 
 
@@ -211,7 +206,7 @@ public abstract class Enemy extends Entity implements Damageable {
 
     @Override
     public void takeDamage(DamageType damage){
-        setLifePoints(getLifePoints() - damage.getDamage());
+        setLives(getLives() - damage.getDamage());
     }
 
     @Override

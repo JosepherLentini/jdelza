@@ -6,9 +6,12 @@ import com.jdelza.model.world.Zone;
 import com.jdelza.utils.enums.Directions;
 import com.jdelza.utils.enums.WeaponType;
 
+/**
+ * This class represents the boomerang weapon
+ */
 public class Boomerang extends Weapon{
 
-    private boolean comingBack;
+
     private Position startingPosition;
 
     /**
@@ -21,13 +24,10 @@ public class Boomerang extends Weapon{
     }
 
     //Get methods
-    public boolean isComingBack() {return comingBack;}
     public Position getStartingPosition() {return startingPosition;}
 
 
-
     //Set methods
-    public void setComingBack(boolean comingBack) {this.comingBack = comingBack;}
     public void setStartingPosition(Position startingPosition) {this.startingPosition = startingPosition;}
 
 

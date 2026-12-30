@@ -91,10 +91,12 @@ public class Gorya extends ArmedEnemy {
         setEnemyAction(Action.STATIONARY);
 
         getWeapon().getPosition().getCellCoordinates().setCoordinates(
-                getPosition().getCellCoordinates().getX()+getEnemyDirection().getX(),
-                getPosition().getCellCoordinates().getY()+getEnemyDirection().getY()
+                getPosition().getCellCoordinates().getX()+/*getEnemyDirection().getX()*/getDirection().getX(),
+                getPosition().getCellCoordinates().getY()+ /*getEnemyDirection().getY()*/getDirection().getY()
         );
-        getWeapon().setWeaponDirection(getEnemyDirection());
+
+
+        getWeapon().setWeaponDirection(/*getEnemyDirection()*/getDirection());
 
         Boomerang boomerang = (Boomerang) getWeapon();
         boomerang.setStartingPosition(getPosition());

@@ -51,7 +51,7 @@ public class GameView extends Observable implements Observer{
      */
     public void injuring(){
 
-        //gamescreen.getPlayer().setInjuring(true);
+
         AnimationTimer injureAnimation = new AnimationTimer() {
 
             final long period = 200_000_000;
@@ -69,7 +69,7 @@ public class GameView extends Observable implements Observer{
                     stop();
 
                     gamescreen.getPlayer().setTileImageView(gamescreen.getPlayer().getWalkingImage().get(gamescreen.getPlayer().getPlayerDirection())[0]);
-                    //gamescreen.getPlayer().setInjuring(false);
+
 
                     setChanged();
                     notifyObservers(new PlayerTakeDamage(false));
@@ -388,7 +388,6 @@ public class GameView extends Observable implements Observer{
     public void update(Observable o, Object arg) {
 
         if (arg instanceof InitializeGame ig){
-
             gamescreen.placeEnemiesInToTheMap(ig.getStartMapEnemies());
             gamescreen.startGameView(ig.getPlayer());
         }

@@ -86,7 +86,6 @@ public abstract class EnemyView extends CharacterView{
                     if (count < 5){
                         tileImageView.setImage(new Image(path+count+".png"));
 
-                        System.out.println(path+count+".png");
                         current = l;
                         count++;
 

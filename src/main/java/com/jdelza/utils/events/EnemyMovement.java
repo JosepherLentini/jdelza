@@ -4,29 +4,22 @@ import com.jdelza.model.characters.Enemy;
 
 import java.util.List;
 
+/**
+ * This class is used when an enemy moves.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ * in order to display graphical effects on screen.
+ */
 public class EnemyMovement {
 
-    private List<Enemy> enemies;
 
     private Enemy enemy;
 
-    public EnemyMovement(List<Enemy> enemies) {
-        this.enemies = enemies;
-    }
-
     public EnemyMovement(Enemy enemy) {
         this.enemy = enemy;
-    }
-
-    public List<Enemy> getEnemies() {
-        return enemies;
     }
 
     public Enemy getEnemy() {
         return enemy;
     }
 
-    public void setEnemies(List<Enemy> enemies) {
-        this.enemies = enemies;
-    }
 }

@@ -5,6 +5,8 @@ import com.jdelza.model.weapons.Weapon;
 /**
  * This is a class which is used when an enemy initialize his attack and
  * collocates his weapon in to the map.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ * in order to display graphical effects on screen.
  */
 public class AddEnemyWeapon {
 

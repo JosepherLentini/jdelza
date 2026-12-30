@@ -3,16 +3,16 @@ package com.jdelza.model.world;
 import com.jdelza.model.characters.Enemy;
 import com.jdelza.model.characters.Player;
 import com.jdelza.model.entities.Coordinates;
-import com.jdelza.model.entities.Position;
 import com.jdelza.model.items.Item;
 import com.jdelza.model.weapons.Weapon;
 import com.jdelza.utils.enums.Dimensions;
 import com.jdelza.utils.enums.Directions;
-
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
+/**
+ * This class represents an area on the map
+ */
 public class Zone {
 
     private Tile[][] zone;
@@ -67,12 +67,11 @@ public class Zone {
         return this.getZone()[coordinates.getY()][coordinates.getX()];
     }
     public List<Weapon> getWeapons() {return weapons;}
-    //public List<Environment> getEnvironments() {return environments;}
     public boolean isZoneWithKey() {return zoneWithKey;}
     public Coordinates getZoneMapPosition() {
         return zoneMapPosition;
     }
-    public boolean hasClosedDoor() {return closedDoor;}
+
 
     //set methods
     public void setWeapons(List<Weapon> weapons) {
@@ -96,28 +95,17 @@ public class Zone {
 
         if (isInBound) {
             return this.getTile(new Coordinates(newX, newY)).getItem();
-            //return this.getTile(new Coordinates(newX, newY)).getCellItems().getFirst();
         }
 
         return null;
 
     }
-    /*
-    public Item itemInTheSamePlayerCell(Player player){
 
-        boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
-                player.getPosition().getCellCoordinates().getY() >= 0 && player.getPosition().getCellCoordinates().getY() < Dimensions.ZONE_ROWS.get();
-
-        if (isInBound) {
-            return this.getTile(new Coordinates(player.getPosition().getCellCoordinates().getX(), player.getPosition().getCellCoordinates().getY())).getItem();
-        }
-
-        return null;
-    }
-
+    /**
+     * This method tells us whether an item is present on the same player cell
+     * @param player current player
+     * @return true if there is an item
      */
-
-
     public boolean thereAreItemsInPlayerCell(Player player){
         boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
                 player.getPosition().getCellCoordinates().getY() >= 0 && player.getPosition().getCellCoordinates().getY() < Dimensions.ZONE_ROWS.get();
@@ -130,85 +118,22 @@ public class Zone {
         return false;
     }
 
-    /*
-    public void removeItem(Player player){
-
-        boolean isInBound = player.getPosition().getCellCoordinates().getX() >= 0 && player.getPosition().getCellCoordinates().getX() < Dimensions.ZONE_COLUMNS.get() &&
-                player.getPosition().getCellCoordinates().getY() >= 0 && player.getPosition().getCellCoordinates().getY() < Dimensions.ZONE_ROWS.get();
-
-
-        if (isInBound) {
-
-            Item itemInTheNextCell = this.getTile(new Coordinates(player.getPosition().getCellCoordinates().getX(),player.getPosition().getCellCoordinates().getY())).getItem();
-
-            Arrays.stream(this.getZone()).flatMap(Arrays::stream).forEach(t-> {
-                if(itemInTheNextCell != null && t.getItem() != null){
-
-                    if(t.getItem().equals(itemInTheNextCell)){
-
-                        t.setItem(null);
-                    }
-
-                }
-            });
-
-
-        }
-    }
-
-     */
 
     /**
-     * This function allows to add new environment to the list of environments
-     * @param environment new environment to insert
+     * This method tells us whether an object is within the boundaries of a zone
+     * @param coordinates object coordinates
+     * @return true if an object is within the border
      */
-    //public void addEnvironment(Environment environment){environments.add(environment);}
-
-    /**
-     * Methods to add or set a Tile objent placed in y, coordinates in to the zone
-     * @param tile
-     * @param y
-     * @param x
-     */
-    public void addTile(Tile tile, int y, int x){
-        zone[y][x] = tile;
-    }
-
-    /**
-     * This method allow to add new weapon in the zone
-     * @param newWeapon
-     */
-    public void addWeapon(Weapon newWeapon){
-        this.weapons.add(newWeapon);
-    }
-
-
-    public int countWalkableCell(){
-        return Arrays.stream(getZone())
-                .flatMap(Arrays::stream)
-                .map(t-> t.isWalkable() ? 1:0).reduce(Integer::sum).get();
-    }
-
-    /**
-     * This method allow to remove a weapon
-     * @param weapon
-     */
-    public void removeWeapon(Weapon weapon){
-        this.weapons.remove(weapon);
-    }
-
-
-    public boolean isIsideBorders(int x, int y){
-        return x >= 0 && x < getZone()[0].length
-                && y >= 0 && y< getZone().length;
-    }
-
     public boolean isInsideBorders(Coordinates coordinates){
         return coordinates.getX() >= 0 && coordinates.getX() < getZone()[0].length
                 && coordinates.getY() >= 0 && coordinates.getY() < getZone().length;
     }
 
-
+    /**
+     * This method tells us whether an object is at the edge of the area
+     * @param coordinates object coordinates
+     * @return true if an object is at the border
+     */
     public boolean isAtBorders(Coordinates coordinates){
         return coordinates.getX() == 0 || coordinates.getX() == getZone()[0].length-1
          || coordinates.getY() == 0 || coordinates.getY() == getZone().length-1;

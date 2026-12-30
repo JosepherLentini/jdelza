@@ -58,7 +58,7 @@ public class UserController {
         String permittedKeys = "abcdefghijklmnopqrstuvwxyz-.0123456789";
 
         if (event.getCode() == KeyCode.BACK_SPACE){
-            System.out.println(event.getText());
+
             userModel.cancelKeys();
         }else if(permittedKeys.contains(event.getCode().getChar().toLowerCase())){
 

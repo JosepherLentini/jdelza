@@ -5,7 +5,6 @@ import com.jdelza.model.entities.Position;
 import com.jdelza.model.items.Item;
 import com.jdelza.model.items.Life;
 import com.jdelza.model.items.Sword;
-import com.jdelza.utils.enums.Directions;
 import com.jdelza.utils.enums.EnvironmentType;
 import com.jdelza.utils.enums.ItemType;
 import com.jdelza.utils.enums.NPCType;
@@ -38,8 +37,6 @@ public class ShopMap extends GameMap implements Environment {
     //Item
     private ItemType itemType;
 
-    //Exit direction
-    private final Directions exitDirection = Directions.DOWN;
 
     //Cost
     private int cost;
@@ -55,19 +52,13 @@ public class ShopMap extends GameMap implements Environment {
             this.cost = buyable.getCost();
         }
 
-
         //exit coordinates
         this.entryExitPosition = new Position(new Coordinates(0,0), new Coordinates(7,10));
-
 
         super.map = new Zone[1][1];
         Coordinates zoneCoordinates = new Coordinates(0,0);
 
         super.map[0][0] = new Zone(zoneCoordinates);
-
-        //!!!BISOGNA SETTARE ANCHE ENVIRONMENT DI RITORNO QUANDO SI ESCE DA UNO SHOP O DA UN DUNGEON !!!
-        //getMap()[0][0].getTile(new Coordinates(7,10)).setEnvironment(overworld);
-        //getMap()[0][0].getTile(new Coordinates(8,10)).setEnvironment(overworld);
 
         exitPositions =  new ArrayList<>(List.of(
                 new Position(new Coordinates(0,0), new Coordinates(7, 10)),
@@ -80,8 +71,6 @@ public class ShopMap extends GameMap implements Environment {
         setLogicMap();
     }
 
-    //Get methods
-    public Directions getExitDirection() {return exitDirection;}
 
 
     @Override
@@ -117,7 +106,6 @@ public class ShopMap extends GameMap implements Environment {
     }
 
     //Get methods
-    public Position getEntryExitPortal() {return entryExitPosition;}
     public NPCType getNpcType() {return npcType;}
     public ItemType getItemType() {
 
@@ -130,16 +118,17 @@ public class ShopMap extends GameMap implements Environment {
     public int getCost() {return cost;}
 
     //Set methods
-    public void setEntryExitPosition(Position entryExitPosition) {this.entryExitPosition = entryExitPosition;}
-    public void setNpcType(NPCType npcType) {this.npcType = npcType;}
     public void setItemType(ItemType itemType) {this.itemType = itemType;}
 
 
     public void removeItem(){
         Arrays.stream(getMap()[0][0].getZone()).flatMap(Arrays::stream).forEach(tile -> tile.setItem(null));
-        //Arrays.stream(getMap()[0][0].getZone()).flatMap(Arrays::stream).forEach(tile -> tile.getCellItems().clear());
     }
 
+    /**
+     * This method places items within the shop
+     * @param itemType item
+     */
     public void addItemIntoTheShop(ItemType itemType){
 
         Position leftitemPosition = new Position(
@@ -157,16 +146,13 @@ public class ShopMap extends GameMap implements Environment {
                 getMap()[0][0].getTile(new Coordinates(7,5)).setItem(new Sword(leftitemPosition));
                 getMap()[0][0].getTile(new Coordinates(8,5)).setItem(new Sword(rightItemPosition));
 
-                //getMap()[0][0].getTile(new Coordinates(7,5)).getCellItems().add(new Sword(leftitemPosition));
-                //getMap()[0][0].getTile(new Coordinates(8,5)).getCellItems().add(new Sword(rightItemPosition));
+
             }
             case LIFE -> {
 
                 getMap()[0][0].getTile(new Coordinates(7,5)).setItem(new Life(leftitemPosition));
                 getMap()[0][0].getTile(new Coordinates(8,5)).setItem(new Life(rightItemPosition));
 
-                //getMap()[0][0].getTile(new Coordinates(7,5)).getCellItems().add(new Life(leftitemPosition));
-                //getMap()[0][0].getTile(new Coordinates(8,5)).getCellItems().add(new Life(rightItemPosition));
             }
 
         }

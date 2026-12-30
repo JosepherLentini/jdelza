@@ -4,6 +4,11 @@ import com.jdelza.model.weapons.Weapon;
 
 import java.util.List;
 
+/**
+ * This class is used when an attack occurs in the game.
+ * It is an event class primarily designed to pass data via the observer-observable pattern
+ * in order to display the graphical effects on screen.
+ */
 public class Attack {
 
     private List<Weapon> weapons;

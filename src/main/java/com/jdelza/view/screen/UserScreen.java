@@ -40,7 +40,7 @@ public class UserScreen extends VBox {
         //Add all game permitted keys
         for(GameKey key : GameKey.values()){
 
-            //System.out.println("charboxç " + key.getValue().toUpperCase());
+
             String path = "com/jdelza/view/assets/user_section/alphabet_font/CHAR_";
 
             keysImages.putIfAbsent(key, new Image(path + key.getValue().toUpperCase() + ".png"));

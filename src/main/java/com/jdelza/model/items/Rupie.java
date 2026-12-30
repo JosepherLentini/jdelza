@@ -1,10 +1,12 @@
 package com.jdelza.model.items;
 
-import com.jdelza.model.characters.Player;
 import com.jdelza.model.entities.Position;
 import com.jdelza.utils.enums.ItemType;
 import com.jdelza.utils.interfaces.Storable;
 
+/**
+ * This class represents a rupee
+ */
 public class Rupie extends Item implements Storable {
 
     protected int quantity;
@@ -25,20 +27,6 @@ public class Rupie extends Item implements Storable {
 
     @Override
     public int getQuantity() {return quantity;}
-
-    /**
-     * Method that allow increments rupies
-     * @param rupiesToAdd amount of rupies to add
-     */
-    public void incrementRupiesQuantity(int rupiesToAdd){
-
-        this.quantity += rupiesToAdd;
-
-    }
-
-
-
-
 
 
 }

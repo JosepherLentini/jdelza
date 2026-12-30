@@ -1,5 +1,8 @@
 package com.jdelza.utils.enums;
 
+/**
+ * Types of enemies
+ */
 public enum EnemyType {
 
     OCTOROK("OKTOROK",0.5, DamageType.LIGHT, WeaponType.ROCK),

@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * This class define the player of the game
  */
-public class Player extends Entity implements Damageable {
+public class Player extends Character implements Damageable {
 
 
     //Instance
@@ -28,19 +28,16 @@ public class Player extends Entity implements Damageable {
 
 
     //Direction
-    private Directions playerDirection;
     private boolean isMoving;
 
     //Health
     private double totalLives;              //Player maximum number of lives
-    private double livesLeft;               //Player number of lives remaining
+
 
     //Score
     private int score;
 
     //Items
-    //private int numberOfRupies;
-
     private Rupie playerRupie;
     private Key playerKey;
 
@@ -65,19 +62,19 @@ public class Player extends Entity implements Damageable {
         super(playerPosition);
 
         //Direction initialization
-        this.playerDirection = Directions.DOWN;
+        //this.playerDirection = Directions.DOWN;
+        super.direction = Directions.DOWN;
+
         this.isMoving = false;
 
         //Health initialization
         this.totalLives = 3;
-        this.livesLeft = 3;
+        super.lives = 3;
 
         //Score initialization
         this.score = 0;
 
         //Items initialization
-        //this.numberOfRupies = 0;
-
         this.playerRupie = new Rupie(Position.clonePosition(getPosition()), 0);
         this.playerKey = new Key(Position.clonePosition(getPosition()));
 
@@ -106,33 +103,23 @@ public class Player extends Entity implements Damageable {
     }
 
     //Get methods
-    //public int getNumberOfRupies() {return numberOfRupies;}
-    public Directions getPlayerDirection() {return playerDirection;}
     public boolean isHasPlayerInjuring() {return hasPlayerInjuring;}
     public boolean isAttacking() {return attacking;}
     public Weapon getPlayerWeapon() {return playerWeapon;}
     public boolean isWeaponThrowing() {return weaponThrowing;}
     public boolean isTakingItem() {return takingItem;}
     public double getTotalLives() {return totalLives;}
-    public double getLivesLeft() {return livesLeft;}
     public int getScore() {return this.score;}
     public Rupie getPlayerRupie() {return playerRupie;}
     public Key getPlayerKey() {return playerKey;}
 
     //Set methods
-    //public void setNumberOfRupies(int numberOfRupies) {this.numberOfRupies = numberOfRupies;}public void setPlayerDirection(Directions playerDirection) {this.playerDirection = playerDirection;}
-    //public void setMoving(boolean moving) { isMoving = moving; }
+
     public void setHasPlayerInjuring(boolean hasPlayerInjuring) {this.hasPlayerInjuring = hasPlayerInjuring;}
-
-    public void setPlayerDirection(Directions playerDirection) {
-        this.playerDirection = playerDirection;
-    }
-
     public void setAttacking(boolean attacking) {this.attacking = attacking;}
     public void setPlayerWeapon(Weapon playerWeapon) {this.playerWeapon = playerWeapon;}
     public void setWeaponThrowing(boolean weaponThrowing) {this.weaponThrowing = weaponThrowing;}
     public void setTakingItem(boolean takingItem) {this.takingItem = takingItem;}
-    public void setLivesLeft(double livesLeft) {this.livesLeft = livesLeft;}
     public void setScore(int score) {this.score = score;}
 
 
@@ -225,7 +212,7 @@ public class Player extends Entity implements Damageable {
                 (e)-> {
                     if (getPlayerWeapon().getPosition().getCellCoordinates().equals(e.getPosition().getCellCoordinates())) {
                         e.takeDamage(getPlayerWeapon().getAttackPoints());
-                        if (e.getLifePoints() <= 0){
+                        if (/*e.getLifePoints()*/ e.getLives() <= 0){
                             killedEnemy.set(e);
                         }
                     }
@@ -303,19 +290,6 @@ public class Player extends Entity implements Damageable {
     public void takeItem(Item item) {
         if (item != null) {
 
-            /*
-            if (item instanceof Sword) {
-                setTakingItem(true);
-                playerWeapon = new com.jdelza.model.weapons.Sword(getPosition());
-            } else if (item instanceof Rupie rupie) {
-
-                //this.setNumberOfRupies(getNumberOfRupies() + rupie.getQuantity());
-
-
-
-                this.playerRupie.incrementRupiesQuantity(rupie.getQuantity());
-            }
-            */
 
             switch(item.getItemType()){
                 case SWORD -> {
@@ -342,12 +316,14 @@ public class Player extends Entity implements Damageable {
      */
     public void incrementsLeftLives(double numberOfLives){
 
-        double livesSum = numberOfLives + getLivesLeft();
+        double livesSum = numberOfLives + getLives();
 
         if (livesSum > totalLives){
-            setLivesLeft(getTotalLives());
+
+            setLives(getTotalLives());
         }else{
-            setLivesLeft(livesSum);
+
+            setLives(livesSum);
         }
     }
 
@@ -357,7 +333,8 @@ public class Player extends Entity implements Damageable {
      */
     public void movePlayer(Directions direction) {
         //set player direction
-        setPlayerDirection(direction);
+        //setPlayerDirection(direction);
+        setDirection(direction);
 
         //Calculate next player position
         Coordinates newPlayerPosition = new Coordinates(
@@ -378,13 +355,15 @@ public class Player extends Entity implements Damageable {
     @Override
     public void takeDamage(DamageType damageType) {
         if (!isHasPlayerInjuring()){
-            double newLives = this.getLivesLeft() - damageType.getDamage();
+            double newLives = /*getLivesLeft()*/ getLives()- damageType.getDamage();
             setHasPlayerInjuring(true);
 
             if (newLives < 0) {
-                this.setLivesLeft(0.0);
+
+                setLives(0.0);
             } else {
-                this.setLivesLeft(newLives);
+
+                setLives(newLives);
             }
         }
 

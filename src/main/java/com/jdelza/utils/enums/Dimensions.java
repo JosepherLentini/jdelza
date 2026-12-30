@@ -1,5 +1,8 @@
 package com.jdelza.utils.enums;
 
+/**
+ * Standard game dimensions
+ */
 public enum Dimensions {
 
     // 1. LOGICAL CONSTANTS (Used by both Model and View)

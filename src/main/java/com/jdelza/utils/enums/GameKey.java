@@ -1,5 +1,8 @@
 package com.jdelza.utils.enums;
 
+/**
+ * All the characters on the keyboard that can be typed and written in the game
+ */
 public enum GameKey {
 
     ONE("1"),
@@ -47,14 +50,18 @@ public enum GameKey {
         this.value = value;
     }
 
-
+    /**
+     * This function takes a character as input and returns its type
+     * @param s char
+     * @return Key type corresponding to the character entered
+     */
     public static GameKey fromValue(String s) {
         for (GameKey k : values()) {
             if (k.value.equals(s)) {
                 return k;
             }
         }
-        throw new IllegalArgumentException("Nessun tasto per: " + s);
+        throw new IllegalArgumentException("No key for: " + s);
     }
 
 

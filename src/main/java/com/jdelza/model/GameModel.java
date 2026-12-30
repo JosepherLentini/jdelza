@@ -23,7 +23,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Observable;
 
-
+/**
+ * This class is responsible for managing all the actions that take place during a game
+ */
 public class GameModel extends Observable {
 
     private final Player player;
@@ -46,10 +48,9 @@ public class GameModel extends Observable {
     private void initializeMap(){this.overworld = storage.getSelectedPlayerData().getWorldMap();this.currentMap = overworld;}
 
     /**
-     * This function calls the view to launch the game screen
+     * This method initialises all the data when the game starts
      */
     public void startGame(){
-
 
         initializeMap();
 
@@ -59,31 +60,35 @@ public class GameModel extends Observable {
 
         player.setScore(storage.getSelectedPlayerData().getPlayerScore());
         player.setPlayerWeapon(storage.getSelectedPlayerData().getPlayerWeapon());
-        player.setLivesLeft(storage.getSelectedPlayerData().getPlayerLives());
-        player.setPlayerDirection(Directions.DOWN);
+        player.setLives(storage.getSelectedPlayerData().getPlayerLives());
+        player.setDirection(Directions.DOWN);
 
         setChanged();
         notifyObservers(new InitializeGame(currentMap, player));
 
     }
 
-
+    /**
+     * This method resets the data when the user wishes to continue the game
+     */
     public void continueGame(){
         currentMap = overworld;
 
         player.setPosition(new Position(new Coordinates(7,7), new Coordinates(7,7)));
-        player.setLivesLeft(3.0);
-        player.setPlayerDirection(Directions.DOWN);
+        player.setLives(3.0);
+        player.setDirection(Directions.DOWN);
 
         setChanged();
         notifyObservers(new ContinueTheGame(player, currentMap.getZone(player.getPosition().getZoneCoordinates()).getEnemies()));
     }
 
-
+    /**
+     * This method saves the data to the data storage
+     */
     public void saveGame(){
 
 
-        player.setPlayerDirection(Directions.DOWN);
+        player.setDirection(Directions.DOWN);
 
         storage.saveGame(player, overworld);
 
@@ -94,7 +99,10 @@ public class GameModel extends Observable {
         notifyObservers(Events.SAVE_THE_GAME);
     }
 
-
+    /**
+     * This method resets the data when the ‘retry’ option is selected from the menu
+     * @throws IOException
+     */
     public void retry() throws IOException {
         storage.retry();
 
@@ -105,7 +113,9 @@ public class GameModel extends Observable {
     }
 
 
-
+    /**
+     * This method is called when the game over menu needs to be enabled.
+     */
     public void goToGameOverMenu(){setChanged();notifyObservers(Events.GO_TO_GAME_OVER_MENU);}
 
     /**
@@ -123,7 +133,7 @@ public class GameModel extends Observable {
      * @param direction player movement direction
      */
     public void movePlayer(Directions direction){
-        player.setPlayerDirection(direction);
+        player.setDirection(direction);
 
         Environment env = currentMap.getEnvironment(player, direction);
 
@@ -165,13 +175,6 @@ public class GameModel extends Observable {
             setChanged();
             notifyObservers(new EnterOverworld(overworld, direction, enemies));
 
-            //player.setPlayerMapPosition(overworld.getEntryPosition().getZoneCoordinates());
-            //player.setPosition(overworld.getEntryPosition().getCellCoordinates());
-
-
-
-
-
     }
 
     /**
@@ -190,10 +193,8 @@ public class GameModel extends Observable {
         //If player go from overworld to another environment
         if (currentMap instanceof WorldMap wm){
             //set player position before entry in an environment
-            //wm.setEntryPosition(new Position(player.getPlayerMapPosition(), player.getCoordinates()));
             wm.setEntryPosition(Position.clonePosition(player.getPosition()));
 
-            System.out.println(player.getPosition());
 
         }
 
@@ -256,6 +257,9 @@ public class GameModel extends Observable {
             notifyObservers(new ChangeZone(player.getPosition().getZoneCoordinates(),direction, currentMap.getZone(player.getPosition().getZoneCoordinates())));
     }
 
+    /**
+     * This method updates the status when the zone change action is complete
+     */
     public void endOfSwitchZone(){
         Arrays.stream(currentMap.getZone(player.getPosition().getZoneCoordinates()).getZone())
                 .flatMap(Arrays::stream)
@@ -278,43 +282,12 @@ public class GameModel extends Observable {
 
             Position currentPlayerPosition = player.getPosition();
 
-            /*
-            Item itemInTheSameCell = currentZone.itemInTheSamePlayerCell(player);
-            if (itemInTheSameCell != null) {
-
-                player.takeItem(itemInTheSameCell);
-                currentZone.removeItem(player);
-
-                if (itemInTheSameCell instanceof Rupie) {
-                    setChanged();
-                    notifyObservers(new PlayerTakeItem(itemInTheSameCell.getItemType(), player.getNumberOfRupies(), false, currentPlayerPosition));
-                } else {
-                    setChanged();
-                    notifyObservers(new PlayerTakeItem(itemInTheSameCell.getItemType(), false, currentPlayerPosition));
-                }
-
-            }
-
-             */
-
 
             if(currentZone.thereAreItemsInPlayerCell(player)){
 
                 currentZone.getTile(player.getPosition().getCellCoordinates()).getCellItems().forEach( item -> {
                     player.takeItem(item);
 
-                    /*
-                    if (item instanceof Rupie) {
-                        setChanged();
-                        //notifyObservers(new PlayerTakeItem(item.getItemType(), player.getNumberOfRupies(), false, currentPlayerPosition));
-                        notifyObservers(new PlayerTakeItem(item.getItemType(), player.getPlayerRupie().getQuantity(), false, currentPlayerPosition));
-                    } else {
-                        setChanged();
-                        notifyObservers(new PlayerTakeItem(item.getItemType(), false, currentPlayerPosition));
-
-                    }
-
-                     */
 
                     if (item instanceof Storable){
                         setChanged();
@@ -327,9 +300,6 @@ public class GameModel extends Observable {
                         notifyObservers(new PlayerTakeItem(item.getItemType(), false, currentPlayerPosition));
 
                     }
-
-                    //currentZone.removeItem(player);
-
 
                 });
 
@@ -362,10 +332,9 @@ public class GameModel extends Observable {
 
             }else if(itemInTheZone instanceof Buyable buyable){
 
-                if(/*player.getNumberOfRupies()*/ player.getPlayerRupie().getQuantity() >= buyable.getCost()){
+                if(player.getPlayerRupie().getQuantity() >= buyable.getCost()){
 
                     //Decrements rupies
-                    //player.setNumberOfRupies(player.getNumberOfRupies()-buyable.getCost());
                     player.getPlayerRupie().setQuantity(player.getPlayerRupie().getQuantity()-buyable.getCost());
 
                     //remove item from shop
@@ -388,7 +357,7 @@ public class GameModel extends Observable {
 
                             //view incremented lives
                             setChanged();
-                            notifyObservers(new IncrementItems(itemInTheZone.getItemType(), player.getTotalLives(), player.getLivesLeft()));
+                            notifyObservers(new IncrementItems(itemInTheZone.getItemType(), player.getTotalLives(), /*player.getLivesLeft()*/ player.getLives()));
                         }
                     }
 
@@ -405,8 +374,6 @@ public class GameModel extends Observable {
      * @param direction direction pressed
      */
     private void playerWalk(Directions direction) {
-        //System.out.println("player position "+ player.getPosition());
-
 
         if(!currentMap.isZoneChanging()){
             Zone currentZone = currentMap.getZone(player.getPosition().getZoneCoordinates());
@@ -425,6 +392,11 @@ public class GameModel extends Observable {
                 if(player.getPlayerKey().getQuantity() > 0 ){
 
                     dungeonMap.removeClosedDoor(player.getPosition().getZoneCoordinates());
+                    player.getPlayerKey().setQuantity( player.getPlayerKey().getQuantity() - 1);
+
+                    setChanged();
+                    notifyObservers(new IncrementItems(ItemType.KEY,player.getPlayerKey().getQuantity() ));
+
                     setChanged();
                     notifyObservers(Events.OPEN_DUNGEON_DOOR);
 
@@ -444,7 +416,6 @@ public class GameModel extends Observable {
 
                 }
 
-                //player.move(direction);
                 player.movePlayer(direction);
 
 
@@ -493,7 +464,7 @@ public class GameModel extends Observable {
                 }
 
                 //if enemy lost all his life points
-                if(enemy.getLifePoints() <= 0){
+                if( enemy.getLives() <= 0){
 
                     //Increment the player score
                     player.setScore(player.getScore()+1);
@@ -542,7 +513,6 @@ public class GameModel extends Observable {
     private void armedEnemyActions(ArmedEnemy armedEnemy){
 
         if(armedEnemy.getEnemyAction() == Action.ATTACK){
-            //System.out.println("attacca" + armedEnemy.getPosition());
 
             armedEnemy.endAttack();
 
@@ -577,6 +547,10 @@ public class GameModel extends Observable {
             notifyObservers(new EnemyMovement(enemy));
     }
 
+
+    /**
+     * This method carries out the attack for each enemy that is due to carry out an attack action
+     */
     public void enemyAttack(){
 
         List<Enemy> enemiesInCurrentZone = currentMap.getZone(player.getPosition().getZoneCoordinates()).getEnemies();
@@ -590,23 +564,9 @@ public class GameModel extends Observable {
 
             //If enemy collides with player
             if(enemy.getWeapon().isWeaponCollidedWithPlayer(player) && !player.isHasPlayerInjuring()){
-                //System.out.println("collide col player");
 
                 playerHurts(enemy.getWeapon().getWeaponType().getDamageType());
 
-                //Player damage
-                /*
-                player.takeDamage(enemy.getWeapon().getWeaponType().getDamageType());
-
-                if (player.getLivesLeft() <= 0){
-                    System.out.println(GameStatus.GAME_OVER);
-                }
-
-                //Notify the changes to the view
-                setChanged();
-                notifyObservers(new PlayerTakeDamage(player.getPlayerDirection(), player.getTotalLives(), player.getLivesLeft()));
-
-                 */
 
                 //Reset enemy attack
                 enemy.resetAttack();
@@ -616,19 +576,16 @@ public class GameModel extends Observable {
 
 
             }else if(enemy.getWeapon().isWeaponEndsAction(currentMap.getZone(player.getPosition().getZoneCoordinates()))){
-                //System.out.println("termina azione");
 
                 //Reset enemy attack
                 enemy.resetAttack();
 
                 //Notify observer
                 setChanged();
-                //si potrebbe anche far solo passare ID di weapon
+
+
                 notifyObservers(new RemoveWeapons(enemy.getWeapon()));
             }else{
-                //System.out.println("posizione weapon  " + enemy.getEnemyWeapon().getPosition() + " " + enemy.getEnemyWeapon().getWeaponDirection());
-
-                //if(enemy.getEnemyWeapon() instanceof Boomerang bo)System.out.println("starting position " + bo.getStartingPosition());
 
 
                 enemy.getWeapon().moveWeapon(currentMap.getZone(player.getPosition().getZoneCoordinates()));
@@ -639,62 +596,9 @@ public class GameModel extends Observable {
                 notifyObservers(at);
             }
 
-
-
-
         });
 
     }
-
-    /*
-    public void moveWeapons(){
-        List<Enemy> enemiesInCurrentZone = currentMap.getZone(player.getPosition().getZoneCoordinates()).getEnemies();
-
-        enemiesInCurrentZone.stream().filter(Enemy::isAttacking).forEach(enemy -> {
-            if (enemy.isAttacking()){
-
-                if(enemy.getEnemyWeapon().getWeaponRange() > 0){
-                    enemy.getEnemyWeapon().moveWeapon(currentMap.getZone(player.getPosition().getZoneCoordinates()));
-
-                    setChanged();
-                    notifyObservers(new Attack(enemy.getEnemyWeapon()));
-                }else{
-                    enemy.setAttacking(false);
-                    enemy.getEnemyWeapon().setPosition(Position.clonePosition(enemy.getPosition()));
-                    enemy.getEnemyWeapon().setWeaponRange(10);
-
-                    List<Weapon> wep = new ArrayList<>();
-
-                    wep.add(enemy.getEnemyWeapon());
-                    setChanged();
-                    notifyObservers(new RemoveWeapons(wep));
-
-                }
-
-
-            }
-        });
-    }
-
-     */
-
-    /*
-        if (enemy.getEnemyAction() == Action.ATTACK ){
-                //gorya poserebbe la sua arma se non la sta aspettando e se ce l'ha
-                //generalmente qui si posa l'arma
-
-                Weapon attackWeapon = enemy.enemyAttack();
-                enemy.setEnemyAction(Action.WALK);
-
-                if(attackWeapon != null){
-                    setChanged();
-                    notifyObservers(attackWeapon);
-                }
-                //System.out.println("attacco" + enemy.getEnemyID());
-
-            }
-     */
-
 
 
     /**
@@ -705,7 +609,8 @@ public class GameModel extends Observable {
 
        if (player.getPlayerWeapon() != null && !player.isAttacking() && !player.isWeaponThrowing()){
 
-           player.attack(player.getPlayerDirection());
+           //player.attack(player.getPlayerDirection());
+           player.attack(player.getDirection());
 
            //Store the enemy that was hit and killed in the variable
            Enemy removeEnemy = player.killedEnemy(currentMap);
@@ -743,7 +648,7 @@ public class GameModel extends Observable {
 
            PlayerAttack attack = new PlayerAttack(
                    player.getPlayerWeapon(),
-                   player.getTotalLives() == player.getLivesLeft(),
+                  player.getTotalLives() ==player.getLives(),
                    GameStatus.START
            );
 
@@ -773,7 +678,6 @@ public class GameModel extends Observable {
 
             //Store the enemy that was hitted and killed
             List<Enemy> killedEnemy = new ArrayList<>();
-            //System.out.println(player.getPlayerWeapon().getPosition());
 
             //for each enemy in the current zone
             currentPlayerZone.getEnemies().forEach(
@@ -786,10 +690,10 @@ public class GameModel extends Observable {
                             e.takeDamage(player.getPlayerWeapon().getAttackPoints());
 
                             //if enemy lost all lives
-                            if (e.getLifePoints() <= 0) killedEnemy.add(e);
+                            if (e.getLives() <= 0) killedEnemy.add(e);
 
-                            //The weapon throw ends
-                            //player.endPlayerWeaponThrowing();
+
+
 
                             //Show weapon collision on the view
                             setChanged();
@@ -805,15 +709,7 @@ public class GameModel extends Observable {
                 //remove killed enemy from the zone
                 getCurrentMap().getZone(player.getPosition().getZoneCoordinates()).getEnemies().removeAll(killedEnemy);
 
-                Position deathEnemyPosition = killedEnemy.getFirst().getPosition();
 
-                /*
-                currentMap.addRupies(
-                        killedEnemy.getFirst().getAmountOfRupies(),
-                        deathEnemyPosition
-                );
-
-                 */
 
                 Position itemPosition = Position.getRandomWalkablePositionByZone(currentMap.getZone(player.getPosition().getZoneCoordinates()));
 
@@ -840,15 +736,8 @@ public class GameModel extends Observable {
                 addDungeonKey();
 
 
-
             }
 
-
-            //System.out.println(player.getPlayerWeapon().getPosition() + " " + nextPlayerWeaponCoordinates);
-
-        /*
-         If no enemy at the weapon’s current coordinates is hit, the next line of code is executed
-         */
 
             //If, at the next coordinate, the weapon is within the zone
             if (nextX > -1 && nextX < Dimensions.ZONE_COLUMNS.get()  && nextY > -1 && nextY < Dimensions.ZONE_ROWS.get()){
@@ -870,16 +759,19 @@ public class GameModel extends Observable {
             }
     }
 
+    /**
+     * This method updates the player’s status when they are injured
+     * @param damageType type of damage
+     */
     public void playerHurts(DamageType damageType){
-        //player.setHasPlayerInjuring(true);
 
         //Player damage
         player.takeDamage(damageType);
 
-        if (player.getLivesLeft() <= 0){
+        if (player.getLives() <= 0){
 
             setChanged();
-            notifyObservers(new PlayerTakeDamage(player.getPlayerDirection(), player.getTotalLives(), player.getLivesLeft()));
+            notifyObservers(new PlayerTakeDamage(player.getDirection(), player.getTotalLives(), player.getLives()));
 
             setChanged();
             notifyObservers(GameStatus.GAME_OVER);
@@ -888,7 +780,7 @@ public class GameModel extends Observable {
 
             //Notify the changes to the view
             setChanged();
-            notifyObservers(new PlayerTakeDamage(player.getPlayerDirection(), player.getTotalLives(), player.getLivesLeft()));
+            notifyObservers(new PlayerTakeDamage(player.getDirection(), player.getTotalLives(), player.getLives()));
 
         }
 

@@ -3,10 +3,11 @@ package com.jdelza.model;
 import com.jdelza.controller.GameController;
 import com.jdelza.utils.enums.Events;
 import com.jdelza.view.MainView;
-
 import java.util.Observable;
-import java.util.Observer;
 
+/**
+ * This class handles events during the start state
+ */
 public class StartModel extends Observable  {
 
     private boolean storyScreen = false;
@@ -18,7 +19,9 @@ public class StartModel extends Observable  {
 
     }
 
-
+    /**
+     * This method allows you to change the screen according to the screen required
+     */
     public void changeScreenAndScene(){
         if (!storyScreen){
             goToStoryScene();
@@ -27,22 +30,25 @@ public class StartModel extends Observable  {
         }
     }
 
+    /**
+     * This method allows you to switch to user management mode
+     */
     private void goToUsersScene(){
         setChanged();
-
-        //notifyObservers("USER");
         notifyObservers(Events.GO_TO_USER_SCREEN);
 
     }
 
+    /**
+     * This method allows you to switch to story mode
+     */
     private void goToStoryScene(){
         setChanged();
-        //notifyObservers("STORY");
         notifyObservers(Events.GO_TO_STORY_SCREEN);
 
     }
 
-
+    //Set method
     public void setStoryScreen(boolean storyScreen) {
         this.storyScreen = storyScreen;
     }

@@ -10,7 +10,11 @@ import com.jdelza.utils.enums.Level;
 
 import java.util.List;
 
-
+/**
+ * This class is used when entering a dungeon.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ * in order to display graphical effects on screen.
+ */
 public class EnterDungeon extends EnterEnvironment {
 
     private Level dungeonLevel;
@@ -19,14 +23,7 @@ public class EnterDungeon extends EnterEnvironment {
     private int XLength;
     private Coordinates closedDoorZone;
 
-    public EnterDungeon(DungeonMap dungeon, Directions playerDirection, List<Enemy> enemies) {
-        super(dungeon, playerDirection, enemies);
-        this.dungeonLevel = dungeon.getDungeonLevel();
-        this.entryPosition = Position.clonePosition(dungeon.getEntryPosition());
-        this.YLength = dungeon.getMap().length;
-        this.XLength = dungeon.getMap()[0].length;
 
-    }
 
     public EnterDungeon(DungeonMap dungeon, Directions playerDirection, List<Enemy> enemies, Coordinates closedDoorZone ) {
         super(dungeon, playerDirection, enemies);

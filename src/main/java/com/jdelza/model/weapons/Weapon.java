@@ -8,19 +8,17 @@ import com.jdelza.model.world.Zone;
 import com.jdelza.utils.enums.DamageType;
 import com.jdelza.utils.enums.Directions;
 import com.jdelza.utils.enums.WeaponType;
-import com.jdelza.utils.interfaces.Damageable;
-import com.jdelza.utils.interfaces.Damager;
+
 
 /**
  * Weapon represent the type of weapon used by enemies or player
  */
-public abstract class Weapon extends Entity implements Damager {
+public abstract class Weapon extends Entity {
 
     protected DamageType attackPoints;
     protected WeaponType weapon;
 
-    //Map position
-    private Coordinates weaponMapPosition;
+
 
     //Type
     protected final WeaponType weaponType;
@@ -54,14 +52,11 @@ public abstract class Weapon extends Entity implements Damager {
 
     //Get methods
     public DamageType getAttackPoints() {return attackPoints;}
-    //public Coordinates getWeaponMapPosition() {return weaponMapPosition;}
     public Directions getWeaponDirection() {return weaponDirection;}
-    public int getWeaponRange() {return this.weaponRange;}
     public String getWeaponID() {return weaponID;}
     public WeaponType getWeaponType() {return weaponType;}
 
     //Set methods
-    //public void setWeaponMapPosition(Coordinates weaponMapPosition) {this.weaponMapPosition = weaponMapPosition;}
     public void setWeaponDirection(Directions weaponDirection) {this.weaponDirection = weaponDirection;}
 
     public Weapon setWeaponID() {
@@ -71,13 +66,6 @@ public abstract class Weapon extends Entity implements Damager {
         return this;
     }
 
-    public static Weapon createFromType(WeaponType type, Position pos, Directions dir) {
-        return switch (type) {
-            case ROCK -> new Rock(pos, dir);
-            case BOOMERANG -> new Boomerang(pos, dir);
-            default -> throw new IllegalArgumentException("Tipo arma non supportato: " + type);
-        };
-    }
 
     /**
      * Returns a boolean value depending on whether the weapon is located at the edges of the map
@@ -105,14 +93,13 @@ public abstract class Weapon extends Entity implements Damager {
         this.weaponRange = weaponRange;
     }
 
-
+    /**
+     * This method implements the movement logic for a weapon
+     * @param zone zone of operation
+     */
     public abstract void moveWeapon(Zone zone);
 
-    @Override
-    public void toDamage(Damageable damageable) {
-        //When a collision occurs between sword and game characters, points are deducted
-        damageable.takeDamage(attackPoints);
-    }
+
 
 
 }

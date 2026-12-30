@@ -1,5 +1,8 @@
 package com.jdelza.utils.enums;
 
+/**
+ * Gameplay directions
+ */
 public enum Directions {
     UP(0,-1), RIGHT(1,0), DOWN(0,1), LEFT(-1,0);
 
@@ -19,7 +22,11 @@ public enum Directions {
         return y;
     }
 
-
+    /**
+     * This method returns the opposite direction based on the current direction
+     * @param direction current direction
+     * @return opposite direction
+     */
     public static Directions getOpposite(Directions direction){
         switch (direction){
             case UP -> {return DOWN;}

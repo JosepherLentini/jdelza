@@ -1,5 +1,8 @@
 package com.jdelza.utils.enums;
 
+/**
+ * Gameplay damage types
+ */
 public enum DamageType {
     NULL(0.0),
     LIGHT(0.5),

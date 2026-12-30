@@ -60,6 +60,8 @@ public class MainView extends Observable implements Observer{
      */
     public void switchToStoryScene(){
 
+        AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/start_press_enter.wav");
+
         TranslateTransition transition = new TranslateTransition();
         transition.setDuration(Duration.seconds(1));
         transition.setNode(startView.getStartScreen());
@@ -70,8 +72,6 @@ public class MainView extends Observable implements Observer{
         transition.setOnFinished(actionEvent -> {
 
             startView.getStartScreen().goToStorySection();
-
-            AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/story_screen.wav");
 
             setChanged();
             notifyObservers(Events.GO_TO_STORY_SCREEN);
@@ -99,7 +99,7 @@ public class MainView extends Observable implements Observer{
 
                 }
                 case GO_TO_STORY_SCREEN -> {
-                    AudioManager.getInstance().play("src/main/java/com/jdelza/view/assets/audio_sample/start_press_enter.wav");
+
                     switchToStoryScene();
 
                 }
@@ -127,6 +127,7 @@ public class MainView extends Observable implements Observer{
             }
 
             if(o instanceof GameModel && events == Events.SAVE_THE_GAME){
+                AudioManager.getInstance().getSoundTrackClip().close();
                 mainScreen.getChildren().setAll(userView.getUserScreen());
                 userView.getUserScreen().getUserSelect().requestFocus();
             }

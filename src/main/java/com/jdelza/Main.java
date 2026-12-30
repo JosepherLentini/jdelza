@@ -104,6 +104,8 @@ public class Main extends Application{
 
         });
 
+        AudioManager.getInstance().getSoundTrackClip().close();
+        AudioManager.getInstance().playSoundtrack("src/main/java/com/jdelza/view/assets/audio_sample/story_screen.wav");
 
         stage.show();
 

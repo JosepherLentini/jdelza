@@ -149,7 +149,8 @@ public class GameScreen extends VBox {
         mapPlacement(player.getPosition());
 
         //Reset player image
-        getPlayer().changePlayerImageView(player.getPlayerDirection());
+        //getPlayer().changePlayerImageView(player.getPlayerDirection());
+        getPlayer().changePlayerImageView(player.getDirection());
 
         //add player if not removed
         if(!getOverworldWrapper().getChildren().contains(getPlayer())){
@@ -168,7 +169,7 @@ public class GameScreen extends VBox {
         );
 
         //Reset status bar lives
-        getStatusBar().getStatusLifeBar().drawHearts(player.getTotalLives(), player.getLivesLeft());
+        getStatusBar().getStatusLifeBar().drawHearts(player.getTotalLives(), /*player.getLivesLeft()*/ player.getLives());
 
         //reset status bar weapon
         if(player.getPlayerWeapon() == null){
@@ -247,7 +248,7 @@ public class GameScreen extends VBox {
         if (enemyView != null) {
 
             if (!(enemyView instanceof TektiteView)) {
-                enemyView.setEnemyDirection(enemy.getEnemyDirection());
+                enemyView.setEnemyDirection(/*enemy.getEnemyDirection()*/enemy.getDirection());
             }
 
             int x = enemyView.getTileWidth() * enemy.getPosition().getCellCoordinates().getX();
@@ -636,15 +637,16 @@ public class GameScreen extends VBox {
 
         placeEnemiesInToTheMap(continueTheGame.getEnemies());
 
-        getPlayer().getTileImageView().setImage(getPlayer().getWalkingImage().get(continueTheGame.getPlayer().getPlayerDirection())[0]);
+
+        getPlayer().getTileImageView().setImage(getPlayer().getWalkingImage().get(continueTheGame.getPlayer().getDirection())[0]);
         getOverworldWrapper().getChildren().add(getPlayer());
 
 
         mapPlacement(continueTheGame.getPlayer().getPosition());
         playerPlacement(continueTheGame.getPlayer().getPosition());
-        getStatusBar().getStatusLifeBar().drawHearts(continueTheGame.getPlayer().getTotalLives(),continueTheGame.getPlayer().getLivesLeft());
+        getStatusBar().getStatusLifeBar().drawHearts(continueTheGame.getPlayer().getTotalLives(),continueTheGame.getPlayer().getLives());
         getStatusBar().getItemsBar().getRupie().changeItemQuantity(continueTheGame.getPlayer().getPlayerRupie().getQuantity());
-
+        getStatusBar().getItemsBar().getKey().changeItemQuantity(continueTheGame.getPlayer().getPlayerKey().getQuantity());
     }
 
     /**
@@ -683,10 +685,5 @@ public class GameScreen extends VBox {
         getPlayer().setTranslateY(getPlayer().getTileHeight() * playerPosition.getCellCoordinates().getY());
 
     }
-
-
-
-
-
 
 }

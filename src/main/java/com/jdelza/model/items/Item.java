@@ -5,12 +5,19 @@ import com.jdelza.model.entities.Position;
 import com.jdelza.utils.enums.ItemType;
 import java.util.Objects;
 
+/**
+ * This class represents an item in the game
+ */
 public abstract class Item extends Entity {
 
     protected Position zoneCellposition;
     protected ItemType itemType;
 
-
+    /**
+     * Item constructor
+     * @param zoneCellposition position in the map
+     * @param itemType type of item
+     */
     public Item(Position zoneCellposition, ItemType itemType) {
 
         super(zoneCellposition);
@@ -21,8 +28,6 @@ public abstract class Item extends Entity {
 
     //Get methods
     public ItemType getItemType() {return itemType;}
-
-    public Position getZoneCellPosition(){return this.zoneCellposition;}
 
 
 

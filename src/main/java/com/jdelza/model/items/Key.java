@@ -4,6 +4,9 @@ import com.jdelza.model.entities.Position;
 import com.jdelza.utils.enums.ItemType;
 import com.jdelza.utils.interfaces.Storable;
 
+/**
+ * This class represents a key
+ */
 public class Key extends Item implements Storable {
 
     private int keyQuantity;
@@ -20,13 +23,5 @@ public class Key extends Item implements Storable {
     @Override
     public void setQuantity(int keyQuantity) {this.keyQuantity = keyQuantity;}
 
-    /**
-     * Method that allow increments rupies
-     * @param keysToAdd amount of rupies to add
-     */
-    public void incrementKeysQuantity(int keysToAdd){
 
-        this.keyQuantity += keysToAdd;
-
-    }
 }

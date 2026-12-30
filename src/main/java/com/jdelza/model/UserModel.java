@@ -11,6 +11,9 @@ import java.util.List;
 import java.util.Observable;
 import java.util.stream.Collectors;
 
+/**
+ * This class manages the events and status of the users section
+ */
 public class UserModel extends Observable {
 
     private int selectedUser = 1;
@@ -27,7 +30,10 @@ public class UserModel extends Observable {
 
     }
 
-
+    /**
+     * This method updates the selected user according to the direction indicated by the keys
+     * @param direction typed direction
+     */
     public void selectUser(Directions direction){
 
         if (direction == Directions.UP && this.selectedUser > 1 ){
@@ -47,35 +53,27 @@ public class UserModel extends Observable {
 
     }
 
-    /*
-    public void goToGame(){
-        setChanged();
-        notifyObservers("START_GAME");
-    }
 
+    /**
+     * This method launches the game if the name has been saved; otherwise, it displays the name registration screen
      */
-
-
-
     public void registerOrPlay(){
         if (gameDataStaorage.getPlayerData(selectedUser).isPlayerRegistered()){
 
             setChanged();
-            //notifyObservers("START_GAME");
-
             notifyObservers(Events.START_GAME);
 
         }else{
             //Register selected player
             setChanged();
-            //notifyObservers("REGISTER");
             notifyObservers(Events.GO_TO_REGISTER_SCREEN);
         }
 
-        System.out.println("lo user che è selezionato " + gameDataStaorage.getPlayerData(selectedUser).getPlayerName());
     }
 
-
+    /**
+     * This method sets the name entered by the user as the current player’s name
+     */
     public void nameRegistration(){
         //set registered
         gameDataStaorage.getPlayerData(selectedUser).setPlayerRegistered(true);
@@ -91,7 +89,7 @@ public class UserModel extends Observable {
         //reset number of typed keys
         this.numberOfTypedKeys = 0;
 
-        System.out.println(name);
+
         setChanged();
         notifyObservers(new SaveNewPlayerName(name, selectedUser));
 
@@ -110,7 +108,6 @@ public class UserModel extends Observable {
             currentName.add(currentKey.getValue());
         }
 
-      System.out.println(this.currentName.toString() + " " + numberOfTypedKeys);
 
     }
 
@@ -120,7 +117,6 @@ public class UserModel extends Observable {
     public void cancelKeys(){
         if(numberOfTypedKeys > 0){
             setChanged();
-            //notifyObservers("CANCEL");
             notifyObservers(Events.DELETE_CHAR);
 
             numberOfTypedKeys--;
@@ -128,14 +124,9 @@ public class UserModel extends Observable {
 
         }
 
-        System.out.println(this.currentName.toString() + " " + numberOfTypedKeys);
+
     }
 
-
-    public void saveTheGame(){
-        System.out.println(gameDataStaorage.getPlayerData(selectedUser).getPlayerName());
-        System.out.println(gameDataStaorage.getSelectedPlayerData().getPlayerName());
-    }
 
 
 

@@ -4,6 +4,11 @@ import com.jdelza.model.weapons.Weapon;
 
 import java.util.List;
 
+/**
+ * This class is used when you want to remove a weapon from the map.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ * in order to display graphical effects on screen.
+ */
 public class RemoveWeapons {
 
     private List<Weapon> deleteWeapons;
@@ -26,7 +31,6 @@ public class RemoveWeapons {
     }
 
     //Get methods
-    public List<Weapon> getDeleteWeapons() {return deleteWeapons;}
     public Weapon getDeleteWeapon() {return deleteWeapon;}
 
 

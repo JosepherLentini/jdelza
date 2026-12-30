@@ -2,6 +2,11 @@ package com.jdelza.utils.events;
 
 import com.jdelza.utils.enums.Directions;
 
+/**
+ * This class is used when damage is inflicted on the player.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ in order to display graphical effects on screen.
+ */
 public class PlayerTakeDamage {
     private Directions playerDirection;
     private boolean playerInjuring;

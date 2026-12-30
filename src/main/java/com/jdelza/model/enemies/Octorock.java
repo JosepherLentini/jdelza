@@ -31,15 +31,16 @@ public class Octorock extends ArmedEnemy {
     public void chooseAndSetDirection(){
         Random random = new Random();
         int i = random.nextInt(4);
-        this.enemyDirection = Directions.values()[i];
+        //this.enemyDirection = Directions.values()[i];
+        super.direction = Directions.values()[i];
     }
 
     @Override
     public void attack(){
         setAttacking(true);
 
-        int newX = getPosition().getCellCoordinates().getX()+getEnemyDirection().getX();
-        int newY = getPosition().getCellCoordinates().getY()+getEnemyDirection().getY();
+        int newX = getPosition().getCellCoordinates().getX()+/*getEnemyDirection().getX()*/getDirection().getX();
+        int newY = getPosition().getCellCoordinates().getY()+/*getEnemyDirection().getY()*/getDirection().getY();
 
 
         getWeapon().setPosition(new Position(
@@ -48,7 +49,7 @@ public class Octorock extends ArmedEnemy {
         ));
 
         //Direct the weapon in the same direction as the enemy
-        getWeapon().setWeaponDirection(getEnemyDirection());
+        getWeapon().setWeaponDirection(/*getEnemyDirection()*/getDirection());
     }
 
     @Override

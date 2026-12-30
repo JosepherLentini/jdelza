@@ -4,6 +4,11 @@ import com.jdelza.model.entities.Position;
 import com.jdelza.utils.enums.ItemType;
 import com.jdelza.utils.enums.GameStatus;
 
+/**
+ * This class is used when an item is collected.
+ * It is an event class used primarily to pass data via the observer-observable pattern
+ * in order to display graphical effects on screen.
+ */
 public class PlayerTakeItem {
 
     private ItemType itemType;
@@ -11,6 +16,7 @@ public class PlayerTakeItem {
     private boolean isShop;
     private Position position;
     private int itemQuantity;
+
     public PlayerTakeItem(ItemType itemType, GameStatus status, boolean isShop) {
         this.itemType = itemType;
         this.status = status;
@@ -48,7 +54,6 @@ public class PlayerTakeItem {
     public Position getPosition() {
         return position;
     }
-    public int getItemQuantity(){return itemQuantity;}
 
 
 }
